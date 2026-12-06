@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import type { Lead } from '@/components/LeadMap';
 import { apiFetch } from '@/lib/api';
+import SignOutButton from '@/components/SignOutButton';
 
 const LeadMap = dynamic(() => import('@/components/LeadMap'), { ssr: false });
 
@@ -28,7 +29,10 @@ apiFetch("/api/me")
 }, []);
 
   return (
-    <main style={{ height: '100vh' }}>
+    <main style={{ height: '100vh', position: 'relative' }}>
+      <div style={{ position: 'absolute', top: 16, right: 16, zIndex: 1000 }}>
+        <SignOutButton />
+      </div>
       {error && <p>{error}</p>}
       <LeadMap leads={leads} />
     </main>
