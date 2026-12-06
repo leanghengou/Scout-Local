@@ -1,7 +1,10 @@
+import "dotenv/config"
+
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { readFile } from 'node:fs/promises';
+import { requireAuth } from './middleware/requireAuth.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -76,7 +79,7 @@ app.post('/api/scans', async (req, res) => {
     res.status(500).json({ error: 'Scan failed' });
   }
 });
-
+app.get("/api/me", requireAuth, (req, res) => res.json({ id: req.user.id, email: req.user.email }));
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

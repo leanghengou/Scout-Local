@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import type { Lead } from '@/components/LeadMap';
+import { apiFetch } from '@/lib/api';
 
 const LeadMap = dynamic(() => import('@/components/LeadMap'), { ssr: false });
 
@@ -20,6 +21,11 @@ export default function Home() {
       .then((data) => setLeads(data.leads ?? []))
       .catch(() => setError('Could not reach the API'));
   }, []);
+
+  useEffect(() => {
+apiFetch("/api/me")
+.then((res) => res.json())
+}, []);
 
   return (
     <main style={{ height: '100vh' }}>
