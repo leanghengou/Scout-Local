@@ -2,17 +2,43 @@
 
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter } from 'next/navigation';
+
 
 type Mode = "signin" | "signup";
 
 export default function LoginForm() {
+  const router = useRouter();
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [username, setUsername] = useState("");
+  const [phone, setPhone] = useState("");
 
   // UI only: no Supabase or API call yet.
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const supabase = createClient();
+    if (isSignIn){
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) return alert(error.message);
+    router.push('/');
+    } else{
+
+      if(confirmPassword === password){
+
+const { error } = await supabase.auth.signUp({ email, options: { data: { display_name: username, phone } }, password });  
+        
+    if (error) return alert(error.message);
+    alert('Check your email to confirm your account.');
+    }else{
+      alert("Passwords don't match")
+    }
+
+      }
+      
   };
 
   const isSignIn = mode === "signin";
@@ -72,6 +98,38 @@ export default function LoginForm() {
                   className="h-10 rounded-lg border border-neutral-200 px-3 text-sm placeholder:text-neutral-400 outline-none transition focus:border-[#1F7A72] focus:ring-2 focus:ring-[#1F7A72]/20"
                 />
               </label>
+ 
+
+
+        {!isSignIn && 
+             (
+             <>
+             <label className="flex flex-col gap-1.5">
+                <span className="text-xs font-medium text-neutral-700">Username</span>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Write your name"
+                  autoComplete="name"
+                  className="h-10 rounded-lg border border-neutral-200 px-3 text-sm placeholder:text-neutral-400 outline-none transition focus:border-[#1F7A72] focus:ring-2 focus:ring-[#1F7A72]/20"
+                />
+              </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs font-medium text-neutral-700">Phone</span>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Your phone number"
+                  autoComplete="tel"
+                  className="h-10 rounded-lg border border-neutral-200 px-3 text-sm placeholder:text-neutral-400 outline-none transition focus:border-[#1F7A72] focus:ring-2 focus:ring-[#1F7A72]/20"
+                />
+              </label>
+              
+     </>
+            
+            )}
 
               <label className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
@@ -91,6 +149,31 @@ export default function LoginForm() {
                   className="h-10 rounded-lg border border-neutral-200 px-3 text-sm placeholder:text-neutral-400 outline-none transition focus:border-[#1F7A72] focus:ring-2 focus:ring-[#1F7A72]/20"
                 />
               </label>
+
+                {!isSignIn && 
+             (
+
+              <label className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-neutral-700">Password</span>
+                  {isSignIn && (
+                    <a href="#" className="text-xs text-neutral-500 underline-offset-2 hover:text-[#111] hover:underline">
+                      Forgot password?
+                    </a>
+                  )}
+                </div>
+                <input
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Your comfirm password"
+                  autoComplete={isSignIn ? "current-password" : "new-password"}
+                  className="h-10 rounded-lg border border-neutral-200 px-3 text-sm placeholder:text-neutral-400 outline-none transition focus:border-[#1F7A72] focus:ring-2 focus:ring-[#1F7A72]/20"
+                />
+              </label>
+             )
+             
+             }
 
               <motion.button
                 type="submit"
