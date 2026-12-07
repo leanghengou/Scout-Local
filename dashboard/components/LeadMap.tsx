@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { MapContainer, CircleMarker, Popup, useMap } from 'react-leaflet';
 import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
 import { setWorkerUrl } from 'maplibre-gl';
+import StoreCard from './StoreCard';
 
 // Colored copy of OpenFreeMap "positron" (street names, no shop/POI icons).
 // Generated into public/ from the Positron style with tweaked colors.
@@ -24,6 +25,9 @@ export type Lead = {
   leadScore: number;
   lat: number;
   lng: number;
+  // Optional until the API provides them. Missing = unknown, so nothing is shown.
+  phone?: string | null;
+  status?: 'not_contacted' | 'called';
 };
 
 function scoreColor(score: number) {
@@ -46,7 +50,23 @@ function Basemap() {
   return null;
 }
 
+// Popup content for one lead. Lives inside the map so it can close its own popup.
+function LeadPopup({ lead }: { lead: Lead }) {
+  const map = useMap();
+  return (
+    <Popup
+      closeButton={false}
+      className="store-card-popup"
+      minWidth={300}
+      maxWidth={300}
+    >
+      <StoreCard lead={lead} onClose={() => map.closePopup()} />
+    </Popup>
+  );
+}
+
 export default function LeadMap({ leads }: { leads: Lead[] }) {
+  console.log(leads)
   return (
     <MapContainer
      center={[45.5019, -73.5674]}
@@ -61,13 +81,7 @@ export default function LeadMap({ leads }: { leads: Lead[] }) {
           radius={8}
           pathOptions={{ color: scoreColor(lead.leadScore), fillOpacity: 0.8 }}
         >
-          <Popup>
-            <strong>{lead.name}</strong>
-            <br />
-            {lead.address}
-            <br />
-            Score: {lead.leadScore} · {lead.website ? 'Has website' : 'No website'}
-          </Popup>
+          <LeadPopup lead={lead} />
         </CircleMarker>
       ))}
     </MapContainer>

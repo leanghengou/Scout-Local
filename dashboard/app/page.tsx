@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import type { Lead } from '@/components/LeadMap';
 import { apiFetch } from '@/lib/api';
 import SignOutButton from '@/components/SignOutButton';
+import Sidebar from '@/components/Sidebar';
+import LeadTable from '@/components/LeadTable';
 
 const LeadMap = dynamic(() => import('@/components/LeadMap'), { ssr: false });
 
@@ -23,18 +25,24 @@ export default function Home() {
       .catch(() => setError('Could not reach the API'));
   }, []);
 
-  useEffect(() => {
-apiFetch("/api/me")
-.then((res) => res.json())
-}, []);
+
 
   return (
-    <main style={{ height: '100vh', position: 'relative' }}>
-      <div style={{ position: 'absolute', top: 16, right: 16, zIndex: 1000 }}>
-        <SignOutButton />
+    <main style={{ height: '100vh', display: 'flex' }}>
+      <Sidebar />
+
+      <div className="flex min-w-0 flex-1 gap-4 p-4">
+        <div className="relative min-w-0 flex-1 overflow-hidden rounded-2xl border border-neutral-200">
+          <div style={{ position: 'absolute', top: 16, right: 16, zIndex: 1000 }}>
+            <SignOutButton />
+          </div>
+          {error && <p>{error}</p>}
+          <LeadMap leads={leads} />
+        </div>
+        <div className="flex min-h-0 w-[440px] shrink-0 flex-col">
+          <LeadTable leads={leads} />
+        </div>
       </div>
-      {error && <p>{error}</p>}
-      <LeadMap leads={leads} />
     </main>
   );
 }
