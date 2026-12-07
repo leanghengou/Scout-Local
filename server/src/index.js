@@ -79,7 +79,14 @@ app.post('/api/scans', async (req, res) => {
     res.status(500).json({ error: 'Scan failed' });
   }
 });
-app.get("/api/me", requireAuth, (req, res) => res.json({ id: req.user.id, email: req.user.email }));
+
+
+// -----------Middleware - RequireAuth-------
+app.get("/api/me", requireAuth, (req, res) => res.json({ 
+  id: req.user.id, 
+  email: req.user.email 
+}));
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

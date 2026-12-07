@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { createClient } from "@/lib/supabase/client";
+import {  supabaseClientData } from "@/lib/supabase/client";
 import { useRouter } from 'next/navigation';
 
 
@@ -20,7 +20,7 @@ export default function LoginForm() {
   // UI only: no Supabase or API call yet.
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const supabase = createClient();
+    const supabase = supabaseClientData();
     if (isSignIn){
       const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) return alert(error.message);

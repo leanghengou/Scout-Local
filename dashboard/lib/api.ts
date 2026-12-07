@@ -1,15 +1,18 @@
-import { createClient } from "./supabase/client";
+import { supabaseClientData } from "./supabase/client";
 
 export async function apiFetch(path: string, options: RequestInit = {}) {
-const supabase = createClient();
-const { data: { session } } = await supabase.auth.getSession();
+const supabase = supabaseClientData();
 
-return fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
-...options,
-headers: {
-"Content-Type": "application/json",
-...options.headers,
-Authorization: `Bearer ${session?.access_token}`,
-},
-});
+const { data: { session } } = await supabase.auth.getSession();
+console.log(session, "wassup")
+ const requestOptions: RequestInit = {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+      Authorization: `Bearer ${session?.access_token}`,
+    },
+  };
+
+return fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, requestOptions);
 }
