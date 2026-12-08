@@ -14,18 +14,33 @@ export default function Home() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/scans`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query: 'hair salons in Toronto' }),
-    })
-      .then((res) => res.json())
-      .then((data) => setLeads(data.leads ?? []))
-      .catch(() => setError('Could not reach the API'));
-  }, []);
 
 
+
+// useEffect(() => {
+//   apiFetch("/api/testing", {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({
+//       texttest: "hair salons",
+//       numbertest: 123 // Must be a number to match your SQL column
+//     }),
+//   })
+//     .then((res) => res.json())
+//     .then((data) => console.log(data)) // Or setLeads(data.data)
+//     .catch(() => setError("Could not reach the APIdadas"));
+// }, []);
+
+useEffect(()=>{
+  apiFetch("/api/scans", 
+    { 
+method: "POST",
+body: JSON.stringify({
+ industry: "hair salons", location: "Montreal"
+})}).then((res) => res.json())
+  .then((data) => setLeads(data.leads))
+  .catch(() => setError("Could not reach the API"));
+}, [])
 
   return (
     <main style={{ height: '100vh', display: 'flex' }}>

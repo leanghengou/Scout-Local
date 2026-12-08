@@ -1,11 +1,9 @@
 import "dotenv/config"
-
-import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { readFile } from 'node:fs/promises';
 import { requireAuth } from './middleware/requireAuth.js';
-
+import { supabaseForUser } from './lib/supabase.js';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -25,24 +23,47 @@ const PLACES_FIELDS = [
 
 // Placeholder scoring: businesses without a website score higher (better leads),
 // and lower-rated businesses get a small bump. Adjust to your real criteria.
-function scoreLead(place) {
-  let score = place.websiteUri ? 20 : 70;
-  if (typeof place.rating === 'number' && place.rating < 4) score += 10;
-  return Math.min(100, score);
-}
+function scoreLead(p) {
+  let score = 0;
 
-function toLead(place) {
-  const website = place.websiteUri ?? null;
+  // Website (35)
+  const site = p.websiteUri;
+  if (!site) score += 35;
+  else if (/facebook\.com|instagram\.com|linktr\.ee/i.test(site)) score += 25;
+  else if (site.startsWith('http://')) score += 15;
+
+  // Reviews (25): fewer reviews = more points
+  const reviews = p.userRatingCount ?? 0;
+  score += Math.round(25 * Math.max(0, 1 - Math.log10(reviews + 1) / Math.log10(501)));
+
+  // Rating (20): lower rating = more points
+  const rating = p.rating ?? 3;
+  score += Math.round(20 * Math.min(1, Math.max(0, (5 - rating) / 2)));
+
+  // Hours and phone (10 each)
+  if (!p.regularOpeningHours) score += 10;
+  if (!p.nationalPhoneNumber) score += 10;
+
+  return Math.min(score, 100);
+}
+function toLead(p, industry) {
   return {
-    googlePlaceId: place.id,
-    name: place.displayName?.text ?? 'Unknown',
-    address: place.formattedAddress ?? '',
-    website,
-    rating: place.rating ?? null,
-    reviewCount: place.userRatingCount ?? 0,
-    leadScore: scoreLead(place),
-    lat: place.location?.latitude,
-    lng: place.location?.longitude,
+    google_place_id: p.id ?? p.name,
+    name: p.displayName?.text ?? 'Unknown',
+    name_language: p.displayName?.languageCode ?? null,
+    address: p.formattedAddress ?? null,
+    phone: p.nationalPhoneNumber ?? null,
+    website: p.websiteUri ?? null,
+    maps_url: p.googleMapsUri ?? null,
+    rating: p.rating ?? null,
+    review_count: p.userRatingCount ?? 0,
+    category: industry,
+    types: p.types ?? [],
+    primary_type: p.primaryType ?? null,
+    lat: p.location.latitude,
+    lng: p.location.longitude,
+    lead_score: scoreLead(p),
+    last_fetched_at: new Date().toISOString(),
   };
 }
 
@@ -66,13 +87,18 @@ async function fetchPlaces(query) {
   return data.places ?? [];
 }
 
-app.post('/api/scans', async (req, res) => {
-  const query = req.body?.query ?? 'hair salons in Toronto';
+
+
+// ---------------------Send fetch data to supabase SQL-------------------
+app.post('/api/scans', requireAuth ,async (req, res) => {
+  const industry =  req.body?.industry ?? 'hair salons';
+  const location =  req.body?.location ?? 'Montreal';
+  const query = `${industry} in ${location}`;
   try {
     const places = await fetchPlaces(query);
     const leads = places
       .filter((p) => typeof p.location?.latitude === 'number' && typeof p.location?.longitude === 'number')
-      .map(toLead);
+     .map((p) => toLead(p, industry));
     res.json({ query, leads });
   } catch (err) {
     console.error('Scan failed:', err.message);
@@ -90,3 +116,23 @@ app.get("/api/me", requireAuth, (req, res) => res.json({
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+
+
+
+
+app.post('/api/testing', requireAuth, async (req, res) => {
+  const { texttest, numbertest } = req.body;
+
+  const { data, error } = await supabaseForUser(req.accessToken)
+    .from('testing')
+    .insert([{ texttest, numbertest }])
+ // Returns the newly created row (including its generated id)
+
+  if (error) {
+    return res.status(400).json({ error: error.message });
+  }
+
+  res.status(201).json({ message: 'Saved successfully', data });
+});
+

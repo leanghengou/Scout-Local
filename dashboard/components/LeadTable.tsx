@@ -53,7 +53,7 @@ export default function LeadTable({ leads }: LeadTableProps) {
   const [mode, setMode] = useState<Mode>('leads');
 
   // Highest-scoring leads first.
-  const ranked = [...leads].sort((a, b) => b.leadScore - a.leadScore);
+  const ranked = [...leads].sort((a, b) => b.lead_score - a.lead_score);
 
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white font-sans text-neutral-900">
@@ -96,10 +96,10 @@ export default function LeadTable({ leads }: LeadTableProps) {
         {ranked.length === 0 && <p className="py-4 text-center text-xs text-neutral-500">No leads yet.</p>}
 
         {ranked.map((lead) => {
-          const selected = lead.googlePlaceId === selectedId;
+          const selected = lead.google_place_id === selectedId;
           const tags = [
             !lead.website && 'No website',
-            lead.reviewCount > 0 && `${lead.reviewCount} reviews`,
+            lead.review_count > 0 && `${lead.review_count} reviews`,
             lead.rating != null && `${lead.rating} rating`,
           ].filter(Boolean) as string[];
 
@@ -108,21 +108,21 @@ export default function LeadTable({ leads }: LeadTableProps) {
 
           return (
             <div
-              key={lead.googlePlaceId}
+              key={lead.google_place_id}
               role="button"
               tabIndex={0}
-              onClick={() => setSelectedId(lead.googlePlaceId)}
+              onClick={() => setSelectedId(lead.google_place_id)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') setSelectedId(lead.googlePlaceId);
+                if (e.key === 'Enter' || e.key === ' ') setSelectedId(lead.google_place_id);
               }}
               className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-2 py-2 transition-colors ${
                 selected ? 'border-[#B5DCD6] bg-[#E9F5F3]' : 'border-transparent hover:bg-neutral-50'
               }`}
             >
               <div
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(lead.leadScore)}`}
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(lead.lead_score)}`}
               >
-                {lead.leadScore}
+                {lead.lead_score}
               </div>
 
               <div className="min-w-0 flex-1">

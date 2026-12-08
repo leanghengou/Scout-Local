@@ -40,20 +40,20 @@ const ICONS = {
 export default function StoreCard({ lead, onClose }: StoreCardProps) {
   const talkingPoints = [
     !lead.website && 'No website',
-    lead.reviewCount > 0 && `${lead.reviewCount} reviews`,
+    lead.review_count > 0 && `${lead.review_count} reviews`,
     lead.rating != null && `${lead.rating} rating`,
   ].filter(Boolean) as string[];
 
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lead.name)}&query_place_id=${lead.googlePlaceId}`;
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lead.name)}&query_place_id=${lead.google_place_id}`;
 
   return (
     <div className="w-[300px] p-5 bg-white font-sans text-neutral-900">
       {/* Header: score, name + address, close */}
       <div className="flex items-start gap-3">
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-semibold ${getBadgeClasses(lead.leadScore)}`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-semibold ${getBadgeClasses(lead.lead_score)}`}
         >
-          {lead.leadScore}
+          {lead.lead_score}
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-[15px] font-semibold leading-tight">{lead.name}</div>
@@ -76,7 +76,7 @@ export default function StoreCard({ lead, onClose }: StoreCardProps) {
         <div className="mt-4 flex items-center gap-1.5 text-sm">
           <Icon d={ICONS.star} className="h-3.5 w-3.5 text-neutral-900" />
           <span className="font-semibold">{lead.rating.toFixed(1)}</span>
-          <span className="text-neutral-500">({lead.reviewCount} reviews)</span>
+          <span className="text-neutral-500">({lead.review_count} reviews)</span>
         </div>
       )}
 

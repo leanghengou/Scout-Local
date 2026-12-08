@@ -16,13 +16,13 @@ const BASEMAP_STYLE = '/map-style.json';
 setWorkerUrl('/maplibre-gl-worker.mjs');
 
 export type Lead = {
-  googlePlaceId: string;
+  google_place_id: string;
   name: string;
   address: string;
   website: string | null;
   rating: number | null;
-  reviewCount: number;
-  leadScore: number;
+  review_count: number;
+  lead_score: number;
   lat: number;
   lng: number;
   // Optional until the API provides them. Missing = unknown, so nothing is shown.
@@ -76,10 +76,10 @@ export default function LeadMap({ leads }: { leads: Lead[] }) {
       <Basemap />
       {leads.map((lead) => (
         <CircleMarker
-          key={lead.googlePlaceId}
+          key={lead.google_place_id}
           center={[lead.lat, lead.lng]}
           radius={8}
-          pathOptions={{ color: scoreColor(lead.leadScore), fillOpacity: 0.8 }}
+          pathOptions={{ color: scoreColor(lead.lead_score), fillOpacity: 0.8 }}
         >
           <LeadPopup lead={lead} />
         </CircleMarker>
