@@ -136,3 +136,20 @@ app.post('/api/testing', requireAuth, async (req, res) => {
   res.status(201).json({ message: 'Saved successfully', data });
 });
 
+
+
+
+// -------------------------get business from supabase sql--------------
+
+app.get('/api/businesses', requireAuth, async (req, res) => {
+
+
+  const { data, error } = await supabaseForUser(req.accessToken).from('businesses').select('*')
+  
+
+  if (error) {
+    return res.status(400).json({ error: 'Failed to fetch businesses' });
+  }
+
+  res.status(201).json({ message: 'Saved successfully', data });
+});
