@@ -4,7 +4,6 @@ export async function apiFetch(path: string, options: RequestInit = {}) {
 const supabase = supabaseClientData();
 
 const { data: { session } } = await supabase.auth.getSession();
-console.log(session, "wassup")
  const requestOptions: RequestInit = {
     ...options,
     headers: {

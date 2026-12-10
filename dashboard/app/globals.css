@@ -20,6 +20,12 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Show a pointer on every clickable button. Disabled buttons keep the default cursor. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
 /* Lead popup: StoreCard supplies its own padding and rounded card,
    so strip Leaflet's default popup chrome. */
 .leaflet-popup.store-card-popup .leaflet-popup-content-wrapper {

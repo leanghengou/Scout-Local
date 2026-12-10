@@ -1,4 +1,5 @@
 import type { Lead } from './LeadMap';
+import { callLog } from "../app/action/callLog";
 
 type StoreCardProps = {
   lead: Lead;
@@ -45,6 +46,10 @@ export default function StoreCard({ lead, onClose }: StoreCardProps) {
   ].filter(Boolean) as string[];
 
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lead.name)}&query_place_id=${lead.google_place_id}`;
+
+const clickCall = (lead:{})=>{
+  console.log(lead, "event")
+}
 
   return (
     <div className="w-[300px] p-5 bg-white font-sans text-neutral-900">
@@ -98,6 +103,7 @@ export default function StoreCard({ lead, onClose }: StoreCardProps) {
       <div className="mt-5 flex gap-2">
         <button
           type="button"
+          onClick={() => callLog(lead.id)}
           className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#111] text-sm font-medium text-white transition-transform hover:bg-neutral-800 active:scale-95"
         >
           <Icon d={ICONS.phone} />

@@ -21,51 +21,7 @@ const PLACES_FIELDS = [
   'places.regularOpeningHours', 'places.location', 'places.types',
 ].join(',');
 
-// Placeholder scoring: businesses without a website score higher (better leads),
-// and lower-rated businesses get a small bump. Adjust to your real criteria.
-function scoreLead(p) {
-  let score = 0;
 
-  // Website (35)
-  const site = p.websiteUri;
-  if (!site) score += 35;
-  else if (/facebook\.com|instagram\.com|linktr\.ee/i.test(site)) score += 25;
-  else if (site.startsWith('http://')) score += 15;
-
-  // Reviews (25): fewer reviews = more points
-  const reviews = p.userRatingCount ?? 0;
-  score += Math.round(25 * Math.max(0, 1 - Math.log10(reviews + 1) / Math.log10(501)));
-
-  // Rating (20): lower rating = more points
-  const rating = p.rating ?? 3;
-  score += Math.round(20 * Math.min(1, Math.max(0, (5 - rating) / 2)));
-
-  // Hours and phone (10 each)
-  if (!p.regularOpeningHours) score += 10;
-  if (!p.nationalPhoneNumber) score += 10;
-
-  return Math.min(score, 100);
-}
-function toLead(p, industry) {
-  return {
-    google_place_id: p.id ?? p.name,
-    name: p.displayName?.text ?? 'Unknown',
-    name_language: p.displayName?.languageCode ?? null,
-    address: p.formattedAddress ?? null,
-    phone: p.nationalPhoneNumber ?? null,
-    website: p.websiteUri ?? null,
-    maps_url: p.googleMapsUri ?? null,
-    rating: p.rating ?? null,
-    review_count: p.userRatingCount ?? 0,
-    category: industry,
-    types: p.types ?? [],
-    primary_type: p.primaryType ?? null,
-    lat: p.location.latitude,
-    lng: p.location.longitude,
-    lead_score: scoreLead(p),
-    last_fetched_at: new Date().toISOString(),
-  };
-}
 
 async function fetchPlaces(query) {
   if (process.env.USE_MOCK_PLACES === 'true') {
@@ -143,13 +99,46 @@ app.post('/api/testing', requireAuth, async (req, res) => {
 
 app.get('/api/businesses', requireAuth, async (req, res) => {
 
-
   const { data, error } = await supabaseForUser(req.accessToken).from('businesses').select('*')
-  
-
   if (error) {
     return res.status(400).json({ error: 'Failed to fetch businesses' });
   }
 
   res.status(201).json({ message: 'Saved successfully', data });
+});
+
+app.post('/api/call-log', requireAuth, async (req, res) => {
+  const { lead_id } = req.body ?? {};
+  if (!lead_id) return res.status(400).json({ error: 'lead_id is missing' });
+
+
+// ----------------------Update user_lead----------------
+  const { data: userLead, error:leadError } = await supabaseForUser(req.accessToken)
+    .from('user_leads')
+    .upsert(
+      { user_id: req.user.id, business_id: lead_id, status: 'called' },
+      { onConflict: 'user_id,business_id' }
+    ).select('id')
+  .single();
+
+  if (leadError) {
+    console.error('user_leads upsert failed:', leadError.code, leadError.message);
+    return res.status(400).json({ error: leadError.message });
+  }
+
+// ----------------------Update contact_logs----------------
+  const { error: logError } = await supabaseForUser(req.accessToken)
+    .from('contact_logs')
+    .insert(
+      { user_id: req.user.id, user_lead_id: userLead.id, method:'call' }
+    )
+  
+
+  if (logError) {
+    console.error('contact_logs insert failed:', logError.code, logError.message);
+    return res.status(400).json({ error: logError.message });
+  }
+
+  return res.status(201).json({ message: 'Update lead and contact logs successfully!'});
+
 });

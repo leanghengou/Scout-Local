@@ -113,3 +113,39 @@ alter table user_markets  enable row level security;
 alter table user_leads    enable row level security;
 alter table contact_logs  enable row level security;
 alter table subscriptions enable row level security;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--------Connect profile with Auth supabase -------------------
+
+  create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer set search_path = ''
+as $$
+begin
+  insert into public.profiles (user_id, name, phone)
+  values (
+    new.id,
+    new.raw_user_meta_data ->> 'display_name',
+    new.raw_user_meta_data ->> 'phone'
+  );
+  return new;
+end;
+$$;

@@ -16,6 +16,7 @@ const BASEMAP_STYLE = '/map-style.json';
 setWorkerUrl('/maplibre-gl-worker.mjs');
 
 export type Lead = {
+  id: string;
   google_place_id: string;
   name: string;
   address: string;
@@ -40,10 +41,21 @@ function Basemap() {
   const map = useMap();
 
   useEffect(() => {
-    const layer = maplibreGL({ style: BASEMAP_STYLE }).addTo(map);
-    map.attributionControl.addAttribution('&copy; OpenStreetMap contributors');
+    // Wait until Leaflet has finished setting up the map (panes, container)
+    // before attaching the MapLibre layer; adding it too early on first mount
+    // throws "can't access property _leaflet_pos, el is undefined".
+    let layer: ReturnType<typeof maplibreGL> | null = null;
+    let cancelled = false;
+
+    map.whenReady(() => {
+      if (cancelled) return;
+      layer = maplibreGL({ style: BASEMAP_STYLE }).addTo(map);
+      map.attributionControl.addAttribution('&copy; OpenStreetMap contributors');
+    });
+
     return () => {
-      layer.remove();
+      cancelled = true;
+      layer?.remove();
     };
   }, [map]);
 
@@ -66,7 +78,7 @@ function LeadPopup({ lead }: { lead: Lead }) {
 }
 
 export default function LeadMap({ leads }: { leads: Lead[] }) {
-  console.log(leads)
+
   return (
     <MapContainer
      center={[45.5019, -73.5674]}

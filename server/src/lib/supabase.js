@@ -22,4 +22,3 @@ export function supabaseForUser(accessToken) {
   );
 }
 
-console.log("backend", supabase)
