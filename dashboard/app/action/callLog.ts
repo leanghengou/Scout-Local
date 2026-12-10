@@ -1,5 +1,10 @@
 import { apiFetch } from "../../lib/api";
-export async function callLog(leadId: string | number) {
+// Shape returned by POST /api/call-log.
+export type CallLogResponse = {
+  message: string;
+};
+
+export async function callLog(leadId: string | number): Promise<CallLogResponse> {
   console.log(leadId)
   const response = await apiFetch("/api/call-log", {
     method: "POST",
@@ -8,5 +13,6 @@ export async function callLog(leadId: string | number) {
   })
   console.log(leadId)
   if (!response.ok) throw new Error("Could not log the call")
-  return response.json()
+  const body: CallLogResponse = await response.json()
+  return body
 }

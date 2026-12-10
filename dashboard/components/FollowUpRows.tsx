@@ -1,47 +1,4 @@
-// Static placeholder rows for the layout. Replace with real follow-up data once the API is wired up.
-type FollowUp = {
-  id: string;
-  name: string;
-  score: number;
-  note: string;
-  when: string;
-  overdue: boolean;
-};
-
-export const FOLLOW_UPS: FollowUp[] = [
-  {
-    id: '1',
-    name: 'Électro Pro Rosemont',
-    score: 55,
-    note: 'Electronics · Owner asked to call back end of month',
-    when: '4 days overdue',
-    overdue: true,
-  },
-  {
-    id: '2',
-    name: 'Cycles Duluth',
-    score: 35,
-    note: 'Bike shop · Left voicemail on Nov 28',
-    when: '2 days overdue',
-    overdue: true,
-  },
-  {
-    id: '3',
-    name: 'Coiffure Belle Allure',
-    score: 20,
-    note: 'Hair salon · Sent booking examples, check in',
-    when: 'Today',
-    overdue: false,
-  },
-  {
-    id: '4',
-    name: 'Restaurant Chez Lina',
-    score: 70,
-    note: 'Restaurant · Call after the lunch rush with prices',
-    when: 'Today',
-    overdue: false,
-  },
-];
+import type { FollowUpLead } from '@/app/action/followUps';
 
 // Same score colour buckets as the lead rows.
 function getBadgeClasses(score: number): string {
@@ -58,45 +15,67 @@ function PhoneIcon() {
   );
 }
 
+// Turns a YYYY-MM-DD due date into a label and an overdue flag.
+function whenLabel(dateStr: string): { text: string; overdue: boolean } {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const due = new Date(`${dateStr}T00:00:00`);
+  const days = Math.round((due.getTime() - today.getTime()) / 86400000);
+
+  if (days < 0) return { text: `${-days} day${days === -1 ? '' : 's'} overdue`, overdue: true };
+  if (days === 0) return { text: 'Today', overdue: false };
+  return { text: due.toLocaleDateString(), overdue: false };
+}
+
+type FollowUpRowsProps = {
+  items: FollowUpLead[];
+};
+
 // Follow-up rows only; the surrounding panel (header, toggle, scroll area) lives in LeadTable.
-export default function FollowUpRows() {
-  if (FOLLOW_UPS.length === 0) {
+export default function FollowUpRows({ items }: FollowUpRowsProps) {
+  if (items.length === 0) {
     return <p className="py-4 text-center text-xs text-neutral-500">No follow-ups due.</p>;
   }
 
   return (
     <>
-      {FOLLOW_UPS.map((item) => (
-        <div
-          key={item.id}
-          className={`flex items-center gap-2.5 rounded-lg border px-2 py-2 ${
-            item.overdue ? 'border-[#F9D3CF] bg-[#FDF0EE]' : 'border-transparent'
-          }`}
-        >
+      {items.map((item) => {
+        const business = item.business;
+        const score = business?.lead_score ?? 0;
+        const when = whenLabel(item.follow_up_date);
+
+        return (
           <div
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(item.score)}`}
+            key={item.id}
+            className={`flex items-center gap-2.5 rounded-lg border px-2 py-2 ${
+              when.overdue ? 'border-[#F9D3CF] bg-[#FDF0EE]' : 'border-transparent'
+            }`}
           >
-            {item.score}
+            <div
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(score)}`}
+            >
+              {score}
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-xs font-semibold">{business?.name ?? 'Unknown business'}</div>
+              <div className="truncate text-[10px] text-neutral-500">{item.notes ?? business?.address ?? ''}</div>
+            </div>
+
+            <span className={`shrink-0 text-[11px] font-medium ${when.overdue ? 'text-[#B42318]' : 'text-neutral-700'}`}>
+              {when.text}
+            </span>
+
+            <button
+              type="button"
+              aria-label={`Call ${business?.name ?? 'lead'}`}
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50"
+            >
+              <PhoneIcon />
+            </button>
           </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-xs font-semibold">{item.name}</div>
-            <div className="truncate text-[10px] text-neutral-500">{item.note}</div>
-          </div>
-
-          <span className={`shrink-0 text-[11px] font-medium ${item.overdue ? 'text-[#B42318]' : 'text-neutral-700'}`}>
-            {item.when}
-          </span>
-
-          <button
-            type="button"
-            aria-label={`Call ${item.name}`}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50"
-          >
-            <PhoneIcon />
-          </button>
-        </div>
-      ))}
+        );
+      })}
     </>
   );
 }
