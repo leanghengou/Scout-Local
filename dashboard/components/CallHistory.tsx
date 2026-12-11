@@ -1,4 +1,5 @@
 'use client';
+import SaveButton from './SaveButton';
 
 // Shape returned by GET /api/history (contact_logs joined to user_leads and businesses).
 export type ContactLog = {
@@ -93,6 +94,8 @@ export default function CallHistory({ logs }: CallHistoryProps) {
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#E8F0FE] text-[#1D4ED8]">
               <Icon d={PHONE} />
             </div>
+
+            <SaveButton leadId={business?.id} />
           </div>
         );
       })}

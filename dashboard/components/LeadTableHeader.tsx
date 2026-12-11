@@ -1,4 +1,4 @@
-export type Mode = 'leads' | 'follow-ups' | 'history';
+export type Mode = 'leads' | 'follow-ups' | 'history' | 'saved';
 
 const MODES: { key: Mode; label: string }[] = [
   { key: 'leads', label: 'Leads' },
@@ -6,24 +6,19 @@ const MODES: { key: Mode; label: string }[] = [
   { key: 'history', label: 'History' },
 ];
 
-function Icon({ d, className = 'h-3 w-3' }: { d: string; className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={d} />
-    </svg>
-  );
-}
-
-const ARROW = 'M5 12h14M13 6l6 6-6 6';
+const BOOKMARK = 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z';
 
 type LeadTableHeaderProps = {
   mode: Mode;
   onModeChange: (tab: { key: Mode }) => void;
   countFor: (mode: Mode) => number;
+  onSavedClick: () => void;
 };
 
-// Mode toggle + "View all" link. The table body lives in LeadTable.
-export default function LeadTableHeader({ mode, onModeChange, countFor }: LeadTableHeaderProps) {
+// Mode toggle + "Saved" button. The table body lives in LeadTable.
+export default function LeadTableHeader({ mode, onModeChange, countFor, onSavedClick }: LeadTableHeaderProps) {
+  const savedActive = mode === 'saved';
+
   return (
     <div className="flex items-center justify-between gap-2 px-3 pt-3 pb-2">
       <div role="tablist" aria-label="Table mode" className="inline-flex rounded-lg bg-neutral-100 p-0.5">
@@ -48,12 +43,29 @@ export default function LeadTableHeader({ mode, onModeChange, countFor }: LeadTa
           );
         })}
       </div>
+
       <button
         type="button"
-        className="flex items-center gap-1 text-xs text-neutral-900 underline underline-offset-2 hover:text-neutral-600"
+        onClick={onSavedClick}
+        aria-pressed={savedActive}
+        className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+          savedActive ? 'bg-[#0F766E] text-white' : 'bg-[#E9F5F3] text-[#0F766E] hover:bg-[#D6EFEA]'
+        }`}
       >
-        View all {countFor(mode)}
-        <Icon d={ARROW} />
+        <svg
+          viewBox="0 0 24 24"
+          className="h-3 w-3"
+          fill="currentColor"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d={BOOKMARK} />
+        </svg>
+        Saved
+        <span className="text-[10px] opacity-80">{countFor('saved')}</span>
       </button>
     </div>
   );

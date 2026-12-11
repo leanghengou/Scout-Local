@@ -1,4 +1,5 @@
 import type { Lead } from './LeadMap';
+import SaveButton from './SaveButton';
 
 // Score colour buckets, matching the map markers and popup badges.
 function getBadgeClasses(score: number): string {
@@ -110,6 +111,7 @@ export default function LeadRows({ leads, selectedId, onSelect }: LeadRowsProps)
                 Call
               </button>
             )}
+            <SaveButton leadId={lead.id} />
           </div>
         );
       })}

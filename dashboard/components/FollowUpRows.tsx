@@ -1,4 +1,5 @@
 import type { FollowUpLead } from '@/app/action/followUps';
+import SaveButton from './SaveButton';
 
 // Same score colour buckets as the lead rows.
 function getBadgeClasses(score: number): string {
@@ -73,6 +74,8 @@ export default function FollowUpRows({ items }: FollowUpRowsProps) {
             >
               <PhoneIcon />
             </button>
+
+            <SaveButton leadId={business?.id} />
           </div>
         );
       })}
