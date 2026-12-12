@@ -11,10 +11,11 @@ function getBadgeClasses(score: number): string {
 
 type SaveTabProps = {
   items: Lead[];
+  onSelect: (googlePlaceId: string) => void;
 };
 
 // Saved leads only; the surrounding panel (header, toggle, scroll area) lives in LeadTable.
-export default function SaveTab({ items }: SaveTabProps) {
+export default function SaveTab({ items, onSelect }: SaveTabProps) {
   if (items.length === 0) {
     return <p className="py-4 text-center text-xs text-neutral-500">No saved leads yet.</p>;
   }
@@ -30,8 +31,9 @@ export default function SaveTab({ items }: SaveTabProps) {
 
         return (
           <div
-            key={lead.id}
-            className="flex items-center gap-2.5 rounded-lg border border-transparent px-2 py-2 transition-colors hover:bg-neutral-50"
+            key={lead.business_id}
+            onClick={() => onSelect(lead.google_place_id)}
+            className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-transparent px-2 py-2 transition-colors hover:bg-neutral-50"
           >
             <div
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(lead.lead_score)}`}

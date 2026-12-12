@@ -1,5 +1,6 @@
 import type { Lead } from './LeadMap';
 import SaveButton from './SaveButton';
+import { businessDetailPopUp } from '@/app/action/businessDetailPopUp';
 
 // Score colour buckets, matching the map markers and popup badges.
 function getBadgeClasses(score: number): string {
@@ -43,6 +44,8 @@ export default function LeadRows({ leads, selectedId, onSelect }: LeadRowsProps)
   if (leads.length === 0) {
     return <p className="py-4 text-center text-xs text-neutral-500">No leads yet.</p>;
   }
+
+ 
 
   return (
     <>
@@ -111,7 +114,7 @@ export default function LeadRows({ leads, selectedId, onSelect }: LeadRowsProps)
                 Call
               </button>
             )}
-            <SaveButton leadId={lead.id} />
+            <SaveButton leadId={lead.business_id} />
           </div>
         );
       })}

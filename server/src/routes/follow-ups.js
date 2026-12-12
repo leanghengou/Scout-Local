@@ -9,12 +9,13 @@ router.get('/api/follow-ups', requireAuth, async (req, res) => {
   const { data, error } = await supabaseForUser(req.accessToken)
     .from('user_leads')
     .select(`
-      id,
+      id, 
       status,
       notes,
       follow_up_date,
       business:businesses (
         id,
+        google_place_id,
         name,
         address,
         phone,

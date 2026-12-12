@@ -103,7 +103,7 @@ const clickCall = (lead:{})=>{
       <div className="mt-5 flex gap-2">
         <button
           type="button"
-          onClick={() => callLog(lead.id)}
+          onClick={() => callLog(lead.business_id)}
           className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#111] text-sm font-medium text-white transition-transform hover:bg-neutral-800 active:scale-95"
         >
           <Icon d={ICONS.phone} />

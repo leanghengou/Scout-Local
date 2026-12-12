@@ -8,6 +8,7 @@ export type FollowUpLead = {
   follow_up_date: string;
   business: {
     id: string;
+    google_place_id: string
     name: string;
     address: string | null;
     phone: string | null;

@@ -3,7 +3,8 @@
 import 'leaflet/dist/leaflet.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect } from 'react';
-import { MapContainer, CircleMarker, Popup, useMap } from 'react-leaflet';
+import { divIcon } from 'leaflet';
+import { MapContainer, Marker, Popup, useMap } from 'react-leaflet';
 import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
 import { setWorkerUrl } from 'maplibre-gl';
 import StoreCard from './StoreCard';
@@ -16,7 +17,7 @@ const BASEMAP_STYLE = '/map-style.json';
 setWorkerUrl('/maplibre-gl-worker.mjs');
 
 export type Lead = {
-  id: string;
+  business_id: string;
   google_place_id: string;
   name: string;
   address: string;
@@ -35,6 +36,24 @@ function scoreColor(score: number) {
   if (score >= 60) return '#dc2626';
   if (score >= 30) return '#f59e0b';
   return '#16a34a';
+}
+
+const LEGEND = [
+  { label: '60+', color: '#dc2626' },
+  { label: '30–59', color: '#f59e0b' },
+  { label: 'Under 30', color: '#16a34a' },
+];
+
+// Numbered ball marker: the score inside a ring in the score colour.
+function scoreIcon(score: number) {
+  const color = scoreColor(score);
+  return divIcon({
+    className: '',
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    popupAnchor: [0, -14],
+    html: `<div style="width:28px;height:28px;box-sizing:border-box;border-radius:9999px;border:2px solid ${color};background:#fff;color:${color};display:flex;align-items:center;justify-content:center;font:600 11px/1 system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.2)">${score}</div>`,
+  });
 }
 
 function Basemap() {
@@ -78,24 +97,38 @@ function LeadPopup({ lead }: { lead: Lead }) {
 }
 
 export default function LeadMap({ leads }: { leads: Lead[] }) {
-
   return (
-    <MapContainer
-     center={[45.5019, -73.5674]}
-      zoom={12}
-      style={{ height: '100%', width: '100%' }}
-    >
-      <Basemap />
-      {leads.map((lead) => (
-        <CircleMarker
-          key={lead.google_place_id}
-          center={[lead.lat, lead.lng]}
-          radius={8}
-          pathOptions={{ color: scoreColor(lead.lead_score), fillOpacity: 0.8 }}
-        >
-          <LeadPopup lead={lead} />
-        </CircleMarker>
-      ))}
-    </MapContainer>
+    <div className="relative h-full w-full">
+      <MapContainer
+        center={[45.5019, -73.5674]}
+        zoom={12}
+        style={{ height: '100%', width: '100%' }}
+      >
+        <Basemap />
+        {leads.map((lead) => (
+          <Marker
+            key={lead.google_place_id}
+            position={[lead.lat, lead.lng]}
+            icon={scoreIcon(lead.lead_score)}
+          >
+            <LeadPopup lead={lead} />
+          </Marker>
+        ))}
+      </MapContainer>
+
+      {/* Legend */}
+      <div
+        className="absolute bottom-4 left-4 flex items-center gap-3 rounded-lg border border-neutral-200 bg-white/95 px-3 py-2 text-[11px] text-neutral-700 shadow-sm"
+        style={{ zIndex: 1000 }}
+      >
+        <span className="font-semibold">Lead score</span>
+        {LEGEND.map((item) => (
+          <span key={item.label} className="flex items-center gap-1">
+            <span className="h-2.5 w-2.5 rounded-full border-2" style={{ borderColor: item.color }} />
+            {item.label}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }

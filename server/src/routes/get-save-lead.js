@@ -29,7 +29,7 @@ router.get('/api/get-save-lead', requireAuth, async (req, res) => {
   // Without lead_id: every saved lead, with its business fields.
   const { data, error } = await supabase
     .from('user_leads')
-    .select('id, saved, businesses(google_place_id, name, phone, address, website, rating, review_count, lead_score)')
+    .select('id, saved, businesses(id, google_place_id, name, phone, address, website, rating, review_count, lead_score)')
     .eq('user_id', req.user.id)
     .eq('saved', true)
     .order('updated_at', { ascending: false });

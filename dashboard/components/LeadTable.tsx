@@ -1,9 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { Lead } from './LeadMap';
 import LeadRows from './LeadRows';
 import FollowUpRows from './FollowUpRows';
 import SaveTab from './SaveTab';
+import LeadDetail from './LeadDetail/LeadDetail';
 import LeadTableHeader, { type Mode } from './LeadTableHeader';
 import { callHistory } from '@/app/action/callHistory';
 import { followUps, type FollowUpLead } from '@/app/action/followUps';
@@ -15,11 +17,19 @@ type LeadTableProps = {
 };
 
 export default function LeadTable({ leads }: LeadTableProps) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [mode, setMode] = useState<Mode>('leads');
   const [history, setHistory] = useState<ContactLog[]>([]);
   const [followUpItems, setFollowUpItems] = useState<FollowUpLead[]>([]);
   const [savedItems, setSavedItems] = useState<Lead[]>([]);
+
+  // The open lead lives in the URL (?business=<google_place_id>), so refresh and back work.
+  const selectedId = searchParams.get('business');
+  const selectLead = (id: string | null) => {
+    router.push(id ? `${pathname}?business=${encodeURIComponent(id)}` : pathname, { scroll: false });
+  };
 
   // Only accept a list; anything else keeps the saved tab empty instead of crashing it.
   const loadSaved = () => {
@@ -46,8 +56,9 @@ export default function LeadTable({ leads }: LeadTableProps) {
     loadSaved();
   };
 
-  // Highest-scoring leads first.
-  const ranked = [...leads].sort((a, b) => b.lead_score - a.lead_score);
+  // The server already sends leads highest score first.
+  const ranked = leads;
+  const selectedLead = ranked.find((l) => l.google_place_id === selectedId) ?? null;
 
   const countFor = (m: Mode) => {
     if (m === 'leads') return ranked.length;
@@ -63,30 +74,33 @@ export default function LeadTable({ leads }: LeadTableProps) {
       {/* Lead rows */}
       {mode === 'leads' && (
         <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-2 pb-2">
-          <LeadRows leads={ranked} selectedId={selectedId} onSelect={setSelectedId} />
+          <LeadRows leads={ranked} selectedId={selectedId} onSelect={selectLead} />
         </div>
       )}
 
       {/* Follow-up rows */}
       {mode === 'follow-ups' && (
         <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-2 pb-2">
-          <FollowUpRows items={followUpItems} />
+          <FollowUpRows items={followUpItems} onSelect={selectLead} />
         </div>
       )}
 
       {/* History rows */}
       {mode === 'history' && (
         <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-2 pb-2">
-          <CallHistory logs={history} />
+          <CallHistory logs={history} onSelect={selectLead} />
         </div>
       )}
 
       {/* Saved leads */}
       {mode === 'saved' && (
         <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-2 pb-2">
-          <SaveTab items={savedItems} />
+          <SaveTab items={savedItems} onSelect={selectLead} />
         </div>
       )}
+
+      {/* Lead detail panel */}
+      {selectedLead && <LeadDetail lead={selectedLead} onClose={() => selectLead(null)} />}
     </section>
   );
 }

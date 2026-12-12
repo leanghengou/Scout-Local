@@ -6,6 +6,7 @@ type SavedRow = {
   id: string;
   saved: boolean;
   businesses: {
+    id: string;
     google_place_id: string;
     name: string;
     address: string;
@@ -29,7 +30,7 @@ export async function getSaveLead(): Promise<Lead[]> {
   return rows.map((row) => {
     const b = row.businesses;
     return {
-      id: row.id,
+      business_id: b?.id ?? "",
       google_place_id: b?.google_place_id ?? "",
       name: b?.name ?? "Unknown business",
       address: b?.address ?? "",

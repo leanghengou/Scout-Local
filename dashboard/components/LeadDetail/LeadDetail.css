@@ -1,0 +1,47 @@
+/* Lead detail panel: fade-in backdrop and slide-in panel. */
+
+@keyframes lead-detail-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lead-detail-slide {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes lead-detail-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes lead-detail-slide-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.lead-detail-fade {
+  animation: lead-detail-fade 500ms ease-in-out;
+}
+
+.lead-detail-slide {
+  animation: lead-detail-slide 500ms ease-in-out;
+}
+
+/* Close: play in reverse and stay in the end state until the panel is removed. */
+.lead-detail-fade-out {
+  animation: lead-detail-fade-out 500ms ease-in-out forwards;
+}
+
+.lead-detail-slide-out {
+  animation: lead-detail-slide-out 500ms ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-detail-fade,
+  .lead-detail-slide,
+  .lead-detail-fade-out,
+  .lead-detail-slide-out {
+    animation: none;
+  }
+}

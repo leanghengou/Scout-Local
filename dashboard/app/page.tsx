@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import type { Lead } from '@/components/LeadMap';
 import { apiFetch } from '@/lib/api';
 import SignOutButton from '@/components/SignOutButton';
@@ -45,7 +45,9 @@ apiFetch("/api/businesses").then((res)=>{
           <LeadMap leads={leads} />
         </div>
         <div className="flex min-h-0 w-[440px] shrink-0 flex-col">
-          <LeadTable leads={leads} />
+          <Suspense fallback={null}>
+            <LeadTable leads={leads} />
+          </Suspense>
         </div>
       </div>
     </main>

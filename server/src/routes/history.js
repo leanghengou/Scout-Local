@@ -20,6 +20,7 @@ router.get('/api/history', requireAuth, async (req, res) => {
         follow_up_date,
         business:businesses (
           id,
+          google_place_id,
           name,
           address,
           phone,

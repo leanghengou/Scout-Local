@@ -8,7 +8,10 @@ const router = Router();
 
 router.get('/api/businesses', requireAuth, async (req, res) => {
 
-  const { data, error } = await supabaseForUser(req.accessToken).from('businesses').select('*')
+  const { data, error } = await supabaseForUser(req.accessToken)
+    .from('businesses')
+    .select('*')
+    .order('lead_score', { ascending: false });
   if (error) {
     return res.status(400).json({ error: 'Failed to fetch businesses' });
   }

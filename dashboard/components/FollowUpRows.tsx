@@ -30,10 +30,10 @@ function whenLabel(dateStr: string): { text: string; overdue: boolean } {
 
 type FollowUpRowsProps = {
   items: FollowUpLead[];
+  onSelect: (googlePlaceId: string) => void;
 };
-
 // Follow-up rows only; the surrounding panel (header, toggle, scroll area) lives in LeadTable.
-export default function FollowUpRows({ items }: FollowUpRowsProps) {
+export default function FollowUpRows({ items, onSelect }: FollowUpRowsProps) {
   if (items.length === 0) {
     return <p className="py-4 text-center text-xs text-neutral-500">No follow-ups due.</p>;
   }
@@ -42,12 +42,15 @@ export default function FollowUpRows({ items }: FollowUpRowsProps) {
     <>
       {items.map((item) => {
         const business = item.business;
+        
         const score = business?.lead_score ?? 0;
         const when = whenLabel(item.follow_up_date);
 
         return (
           <div
+          
             key={item.id}
+            onClick={() => business && onSelect(business.google_place_id)}
             className={`flex items-center gap-2.5 rounded-lg border px-2 py-2 ${
               when.overdue ? 'border-[#F9D3CF] bg-[#FDF0EE]' : 'border-transparent'
             }`}
@@ -70,6 +73,7 @@ export default function FollowUpRows({ items }: FollowUpRowsProps) {
             <button
               type="button"
               aria-label={`Call ${business?.name ?? 'lead'}`}
+              onClick={(e) => e.stopPropagation()}
               className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50"
             >
               <PhoneIcon />
