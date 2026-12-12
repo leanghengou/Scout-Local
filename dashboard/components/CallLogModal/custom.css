@@ -1,0 +1,47 @@
+/* Call log popup: zooms in on open and zooms out on close.
+   Entrance eases out (fast start, soft landing); exit eases in (slow start, quick finish). */
+
+.call-log-backdrop {
+  animation: call-log-fade-in 200ms ease-out both;
+}
+
+.call-log-backdrop[data-state="closing"] {
+  animation: call-log-fade-out 180ms ease-in both;
+}
+
+.call-log-dialog {
+  transform-origin: center;
+  animation: call-log-zoom-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.call-log-dialog[data-state="closing"] {
+  animation: call-log-zoom-out 200ms cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+@keyframes call-log-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes call-log-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes call-log-zoom-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes call-log-zoom-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.9); }
+}
+
+/* Keep the animation events firing (the popup closes on animationend) but skip the motion. */
+@media (prefers-reduced-motion: reduce) {
+  .call-log-backdrop,
+  .call-log-dialog {
+    animation-duration: 1ms !important;
+  }
+}

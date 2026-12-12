@@ -26,7 +26,8 @@ apiFetch("/api/businesses").then((res)=>{
   }
   return res.json()
 }).then(({data})=>{
-  setLeads(data)
+  // The API returns the business id as `id`; the dashboard uses `business_id`.
+  setLeads(data.map((b: { id: string }) => ({ ...b, business_id: b.id })))
 }).catch(()=> setError("Could not load business"))
 },[])
 

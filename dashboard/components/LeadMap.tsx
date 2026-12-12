@@ -2,12 +2,14 @@
 
 import 'leaflet/dist/leaflet.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { divIcon } from 'leaflet';
+import type { Marker as LeafletMarker } from 'leaflet';
 import { MapContainer, Marker, Popup, useMap } from 'react-leaflet';
 import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
 import { setWorkerUrl } from 'maplibre-gl';
-import StoreCard from './StoreCard';
+import StoreCard from './StoreCard/StoreCard';
 
 // Colored copy of OpenFreeMap "positron" (street names, no shop/POI icons).
 // Generated into public/ from the Positron style with tweaked colors.
@@ -30,6 +32,9 @@ export type Lead = {
   // Optional until the API provides them. Missing = unknown, so nothing is shown.
   phone?: string | null;
   status?: 'not_contacted' | 'called';
+  // Opening and closing time as "HH:MM". Not stored yet, so they're usually missing.
+  open_time?: string | null;
+  close_time?: string | null;
 };
 
 function scoreColor(score: number) {
@@ -96,7 +101,29 @@ function LeadPopup({ lead }: { lead: Lead }) {
   );
 }
 
+// When a lead is picked in the list (?business=<google_place_id>), fly the camera to it
+// and open its popup.
+function FocusSelectedLead({ leads, markers }: { leads: Lead[]; markers: Map<string, LeafletMarker> }) {
+  const map = useMap();
+  const selectedId = useSearchParams().get('business');
+
+  useEffect(() => {
+    if (!selectedId) return;
+    const lead = leads.find((l) => l.google_place_id === selectedId);
+    const marker = markers.get(selectedId);
+    if (!lead || !marker) return;
+
+    map.once('moveend', () => marker.openPopup());
+    map.flyTo([lead.lat, lead.lng], Math.max(map.getZoom(), 16), { duration: 0.8 });
+  }, [selectedId, leads, markers, map]);
+
+  return null;
+}
+
 export default function LeadMap({ leads }: { leads: Lead[] }) {
+  // Leaflet marker per lead, so the list can open a lead's popup.
+  const markers = useRef(new Map<string, LeafletMarker>());
+
   return (
     <div className="relative h-full w-full">
       <MapContainer
@@ -105,11 +132,16 @@ export default function LeadMap({ leads }: { leads: Lead[] }) {
         style={{ height: '100%', width: '100%' }}
       >
         <Basemap />
+        <FocusSelectedLead leads={leads} markers={markers.current} />
         {leads.map((lead) => (
           <Marker
             key={lead.google_place_id}
             position={[lead.lat, lead.lng]}
             icon={scoreIcon(lead.lead_score)}
+            ref={(marker) => {
+              if (marker) markers.current.set(lead.google_place_id, marker);
+              else markers.current.delete(lead.google_place_id);
+            }}
           >
             <LeadPopup lead={lead} />
           </Marker>

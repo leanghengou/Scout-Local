@@ -26,9 +26,18 @@ export default function LeadTable({ leads }: LeadTableProps) {
   const [savedItems, setSavedItems] = useState<Lead[]>([]);
 
   // The open lead lives in the URL (?business=<google_place_id>), so refresh and back work.
+  // ?business=<id> picks the lead for the map and the list highlight.
+  // ?detail=<id> opens the detail panel; only the map popup's "View more detail" sets it.
   const selectedId = searchParams.get('business');
+  const detailId = searchParams.get('detail');
   const selectLead = (id: string | null) => {
     router.push(id ? `${pathname}?business=${encodeURIComponent(id)}` : pathname, { scroll: false });
+  };
+  const closeDetail = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('detail');
+    const query = params.toString();
+    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
   // Only accept a list; anything else keeps the saved tab empty instead of crashing it.
@@ -58,7 +67,7 @@ export default function LeadTable({ leads }: LeadTableProps) {
 
   // The server already sends leads highest score first.
   const ranked = leads;
-  const selectedLead = ranked.find((l) => l.google_place_id === selectedId) ?? null;
+  const detailLead = ranked.find((l) => l.google_place_id === detailId) ?? null;
 
   const countFor = (m: Mode) => {
     if (m === 'leads') return ranked.length;
@@ -100,7 +109,7 @@ export default function LeadTable({ leads }: LeadTableProps) {
       )}
 
       {/* Lead detail panel */}
-      {selectedLead && <LeadDetail lead={selectedLead} onClose={() => selectLead(null)} />}
+      {detailLead && <LeadDetail lead={detailLead} onClose={closeDetail} />}
     </section>
   );
 }
