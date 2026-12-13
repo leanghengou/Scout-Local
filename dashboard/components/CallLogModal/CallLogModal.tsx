@@ -14,6 +14,9 @@ import NoteField from './NoteField';
 import FollowUpPicker from './FollowUpPicker';
 import CallLogFooter from './CallLogFooter';
 import './custom.css';
+import {callReportSubmit} from '../../app/action/callReportSubmit';
+import { saveLead } from '../../app/action/saveLead';
+import { useSavedLeads } from '../SavedLeadsProvider';
 
 type CallLogModalProps = {
   lead: Lead;
@@ -30,6 +33,9 @@ export default function CallLogModal({ lead, onClose }: CallLogModalProps) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [closing, setClosing] = useState(false);
+  // Starts from the saved state on the lead, and turns on once Save succeeds.
+  const [saved, setSaved] = useState(Boolean(lead.saved));
+  const { loadSaved } = useSavedLeads();
 
   // Start the exit animation; onClose runs when it finishes (see handleAnimationEnd).
   function requestClose() {
@@ -59,16 +65,33 @@ export default function CallLogModal({ lead, onClose }: CallLogModalProps) {
     setSaving(true);
     setError(null);
     try {
-      await callLog(lead.business_id, {
-        status: selected.status,
-        outcome,
-        note: note.trim() || null,
-        followUp: followUpDate(followUp, pickedDate),
-      });
+
+      await callReportSubmit({ 
+        business_id: lead.business_id, 
+        outcome, note,
+        followUp: followUpDate(followUp, pickedDate) ?? '',
+        pickedDate: ''
+      
+      })
       setSaving(false);
       setClosing(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not log the call');
+      setSaving(false);
+    }
+  }
+
+  // Save only the lead to the Saved list. No call is logged.
+  async function handleSaveLead() {
+    setSaving(true);
+    setError(null);
+    try {
+      await saveLead(lead.business_id, true);
+      loadSaved();
+      setSaved(true);
+      setSaving(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save the lead');
       setSaving(false);
     }
   }
@@ -125,6 +148,8 @@ export default function CallLogModal({ lead, onClose }: CallLogModalProps) {
           saveDisabled={!outcome || saving}
           onCancel={requestClose}
           onSave={handleSave}
+          onSaveLead={handleSaveLead}
+          savedLead={saved}
         />
       </div>
     </div>,

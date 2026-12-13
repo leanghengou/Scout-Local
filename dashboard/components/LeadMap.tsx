@@ -35,6 +35,8 @@ export type Lead = {
   // Opening and closing time as "HH:MM". Not stored yet, so they're usually missing.
   open_time?: string | null;
   close_time?: string | null;
+  // Whether the lead is in the Saved list. Not returned by the API yet.
+  saved?: boolean | null;
 };
 
 function scoreColor(score: number) {
