@@ -1,12 +1,6 @@
 import type { FollowUpLead } from '@/app/action/followUps';
-import SaveButton from './SaveButton';
-
-// Same score colour buckets as the lead rows.
-function getBadgeClasses(score: number): string {
-  if (score >= 60) return 'bg-[#FDE7E5] text-[#B42318]';
-  if (score >= 30) return 'bg-[#FEEFDD] text-[#A84B06]';
-  return 'bg-[#E3F4E8] text-[#1A7F37]';
-}
+import SaveButton from '../../SaveButton';
+import { getBadgeClasses } from '../../scoreBadge';
 
 function PhoneIcon() {
   return (
@@ -32,6 +26,7 @@ type FollowUpRowsProps = {
   items: FollowUpLead[];
   onSelect: (googlePlaceId: string) => void;
 };
+
 // Follow-up rows only; the surrounding panel (header, toggle, scroll area) lives in LeadTable.
 export default function FollowUpRows({ items, onSelect }: FollowUpRowsProps) {
   if (items.length === 0) {
@@ -42,13 +37,11 @@ export default function FollowUpRows({ items, onSelect }: FollowUpRowsProps) {
     <>
       {items.map((item) => {
         const business = item.business;
-        
         const score = business?.lead_score ?? 0;
         const when = whenLabel(item.follow_up_date);
 
         return (
           <div
-          
             key={item.id}
             onClick={() => business && onSelect(business.google_place_id)}
             className={`flex items-center gap-2.5 rounded-lg border px-2 py-2 ${

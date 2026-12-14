@@ -1,4 +1,4 @@
-import type { Lead } from '../LeadMap';
+import type { Lead } from '../LeadMap/types';
 import Icon from './Icon';
 import { ICONS } from './icons';
 

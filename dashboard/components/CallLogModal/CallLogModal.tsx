@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, type AnimationEvent } from 'react';
 import { createPortal } from 'react-dom';
-import type { Lead } from '../LeadMap';
+import type { Lead, LeadStatus } from '../LeadMap/types';
 import { callLog, type CallOutcome } from '../../app/action/callLog';
 import { OUTCOMES, type FollowUpChoice } from './constants';
 import { followUpDate } from './followUp';
@@ -16,16 +16,18 @@ import CallLogFooter from './CallLogFooter';
 import './custom.css';
 import {callReportSubmit} from '../../app/action/callReportSubmit';
 import { saveLead } from '../../app/action/saveLead';
-import { useSavedLeads } from '../SavedLeadsProvider';
+import { useSavedLeads } from '../Lead/LeadTable/SavedLeadsProvider';
 
 type CallLogModalProps = {
   lead: Lead;
   onClose: () => void;
+  // Called after a call is logged, so the map can gray the lead out.
+  onCalled: (businessId: string, status: LeadStatus) => void;
 };
 
 // Popup for logging one call. Rendered in a portal so the Leaflet popup's overflow and
 // transforms don't clip it. Closing plays the exit animation first, then calls onClose.
-export default function CallLogModal({ lead, onClose }: CallLogModalProps) {
+export default function CallLogModal({ lead, onClose, onCalled }: CallLogModalProps) {
   const [outcome, setOutcome] = useState<CallOutcome | null>(null);
   const [note, setNote] = useState('');
   const [followUp, setFollowUp] = useState<FollowUpChoice>('none');
@@ -73,6 +75,7 @@ export default function CallLogModal({ lead, onClose }: CallLogModalProps) {
         pickedDate: ''
       
       })
+      onCalled(lead.business_id, selected.status);
       setSaving(false);
       setClosing(true);
     } catch (err) {

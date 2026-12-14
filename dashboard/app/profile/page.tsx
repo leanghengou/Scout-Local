@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Sidebar from '@/components/Sidebar';
+import Sidebar from '@/components/Sidebar/Sidebar';
 import ProfileHeader from '@/components/Profile/ProfileHeader';
 import DetailsCard from '@/components/Profile/DetailsCard';
 import WorkspaceCard from '@/components/Profile/WorkspaceCard';

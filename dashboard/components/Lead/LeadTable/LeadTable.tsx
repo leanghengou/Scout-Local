@@ -1,13 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import type { Lead } from './LeadMap';
-import LeadRows from './LeadRows';
-import FollowUpRows from './FollowUpRows';
-import SaveTab from './SaveTab';
-import LeadDetail from './LeadDetail/LeadDetail';
+import type { Lead } from '@/components/LeadMap/types';
+import LeadRows from '../LeadRow/LeadRows';
+import FollowUpRows from './tabs/FollowUpRows';
+import SaveTab from './tabs/SaveTab';
+import CallHistory, { type ContactLog } from './tabs/CallHistory';
 import LeadTableHeader, { type Mode } from './LeadTableHeader';
-import CallHistory, { type ContactLog } from './CallHistory';
 import { useSavedLeads } from './SavedLeadsProvider';
 import { callHistory } from '@/app/action/callHistory';
 import { followUps, type FollowUpLead } from '@/app/action/followUps';
@@ -28,19 +27,10 @@ export default function LeadTable({ leads }: LeadTableProps) {
 
   // URL state, so refresh and back keep it:
   // ?business=<id> selects a lead for the map and the list highlight.
-  // ?detail=<id> opens the detail panel (set only by the map popup's "Details" button).
   const selectedId = searchParams.get('business');
-  const detailId = searchParams.get('detail');
 
   const selectLead = (id: string | null) => {
     router.push(id ? `${pathname}?business=${encodeURIComponent(id)}` : pathname, { scroll: false });
-  };
-
-  const closeDetail = () => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete('detail');
-    const query = params.toString();
-    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
   // Load follow-ups and call history up front so the counts are right before the tabs open.
@@ -61,8 +51,6 @@ export default function LeadTable({ leads }: LeadTableProps) {
     saved: savedItems.length,
   };
 
-  const detailLead = leads.find((l) => l.google_place_id === detailId) ?? null;
-
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white font-sans text-neutral-900">
       <LeadTableHeader
@@ -78,8 +66,6 @@ export default function LeadTable({ leads }: LeadTableProps) {
         {mode === 'history' && <CallHistory logs={history} onSelect={selectLead} />}
         {mode === 'saved' && <SaveTab items={savedItems} onSelect={selectLead} />}
       </div>
-
-      {detailLead && <LeadDetail lead={detailLead} onClose={closeDetail} />}
     </section>
   );
 }

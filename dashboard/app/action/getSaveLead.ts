@@ -1,5 +1,5 @@
 import { apiFetch } from "../../lib/api";
-import type { Lead } from "@/components/LeadMap";
+import type { Lead } from "@/components/LeadMap/types";
 
 // Shape returned by GET /api/get-save-lead without lead_id (user_leads rows joined to businesses).
 type SavedRow = {

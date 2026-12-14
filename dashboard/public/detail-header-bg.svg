@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="300" fill="#eeeee9"/>
+  <!-- parks -->
+  <rect x="520" y="30" width="220" height="110" rx="12" fill="#dde8d8"/>
+  <rect x="60" y="190" width="140" height="80" rx="10" fill="#dde8d8"/>
+  <!-- river -->
+  <path d="M-20 260 C 120 220, 240 290, 420 250 S 680 210, 820 240" fill="none" stroke="#d3dfe8" stroke-width="26" stroke-linecap="round"/>
+  <!-- minor streets -->
+  <g stroke="#ffffff" stroke-width="6" fill="none">
+    <path d="M0 120 H 500"/>
+    <path d="M0 230 H 800"/>
+    <path d="M120 0 V 200"/>
+    <path d="M300 0 V 300"/>
+    <path d="M640 150 V 300"/>
+    <path d="M700 0 V 120"/>
+    <path d="M40 60 L 240 150"/>
+    <path d="M480 180 L 760 40"/>
+  </g>
+  <!-- main streets -->
+  <g stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round">
+    <path d="M-20 170 C 160 140, 320 200, 500 165 S 720 120, 820 140"/>
+    <path d="M430 -20 C 460 90, 400 200, 440 320"/>
+  </g>
+</svg>

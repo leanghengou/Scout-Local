@@ -2,18 +2,22 @@
 
 import dynamic from 'next/dynamic';
 import { Suspense, useEffect, useState } from 'react';
-import type { Lead } from '@/components/LeadMap';
+import type { Lead, LeadStatus } from '@/components/LeadMap/types';
 import { apiFetch } from '@/lib/api';
-import SignOutButton from '@/components/SignOutButton';
-import Sidebar from '@/components/Sidebar';
-import LeadTable from '@/components/LeadTable';
-import { SavedLeadsProvider } from '@/components/SavedLeadsProvider';
+import { markCalled } from '@/app/action/local/markCalled';
+import Sidebar from '@/components/Sidebar/Sidebar';
+import LeadTable from '@/components/Lead/LeadTable/LeadTable';
+import { SavedLeadsProvider } from '@/components/Lead/LeadTable/SavedLeadsProvider';
 
-const LeadMap = dynamic(() => import('@/components/LeadMap'), { ssr: false });
+const LeadMap = dynamic(() => import('@/components/LeadMap/LeadMap'), { ssr: false });
 
 export default function Home() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [error, setError] = useState<string | null>(null);
+
+  // Update the lead right after a call is logged, so no reload is needed.
+  const onCalled = (businessId: string, status: LeadStatus) =>
+    setLeads((current) => markCalled(current, businessId, status));
 
   useEffect(() => {
     apiFetch('/api/businesses')
@@ -34,12 +38,9 @@ export default function Home() {
         <Sidebar />
 
         <div className="flex min-w-0 flex-1 gap-4 p-4">
-          <div className="relative min-w-0 flex-1 overflow-hidden rounded-2xl border border-neutral-200">
-            <div style={{ position: 'absolute', top: 16, right: 16, zIndex: 1000 }}>
-              <SignOutButton />
-            </div>
+          <div className="relative isolate min-w-0 flex-1 overflow-hidden rounded-2xl border border-neutral-200">
             {error && <p>{error}</p>}
-            <LeadMap leads={leads} />
+            <LeadMap leads={leads} onCalled={onCalled} />
           </div>
           <div className="flex min-h-0 w-[440px] shrink-0 flex-col">
             <Suspense fallback={null}>

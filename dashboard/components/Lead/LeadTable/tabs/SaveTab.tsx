@@ -1,13 +1,6 @@
 'use client';
-import type { Lead } from './LeadMap';
-
-// Score colour buckets, matching the lead rows.
-function getBadgeClasses(score: number): string {
-  if (score >= 60) return 'bg-[#FDE7E5] text-[#B42318]';
-  if (score >= 30) return 'bg-[#FEEFDD] text-[#A84B06]';
-  return 'bg-[#E3F4E8] text-[#1A7F37]';
-}
-
+import type { Lead } from '@/components/LeadMap/types';
+import { getBadgeClasses } from '../../scoreBadge';
 
 type SaveTabProps = {
   items: Lead[];
@@ -53,8 +46,6 @@ export default function SaveTab({ items, onSelect }: SaveTabProps) {
                 </div>
               )}
             </div>
-
-        
           </div>
         );
       })}

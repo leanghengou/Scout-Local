@@ -1,4 +1,4 @@
-import type { Lead } from '../LeadMap';
+import type { Lead } from '../LeadMap/types';
 
 // Call and Google Maps buttons.
 export default function LeadActions({ lead }: { lead: Lead }) {
@@ -26,7 +26,7 @@ export default function LeadActions({ lead }: { lead: Lead }) {
         href={mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center rounded-md border border-neutral-200 px-3 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
+        className="flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-3 py-2 text-xs font-medium text-white backdrop-blur-sm hover:bg-white/20"
       >
         Google Maps
       </a>

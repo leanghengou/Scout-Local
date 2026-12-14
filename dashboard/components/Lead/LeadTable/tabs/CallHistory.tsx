@@ -1,5 +1,6 @@
 'use client';
-import SaveButton from './SaveButton';
+import SaveButton from '../../SaveButton';
+import { getBadgeClasses } from '../../scoreBadge';
 
 // Shape returned by GET /api/history (contact_logs joined to user_leads and businesses).
 export type ContactLog = {
@@ -39,13 +40,6 @@ function Icon({ d, className = 'h-3 w-3' }: { d: string; className?: string }) {
       <path d={d} />
     </svg>
   );
-}
-
-// Score colour buckets, matching the lead score badges.
-function getBadgeClasses(score: number): string {
-  if (score >= 60) return 'bg-[#FDE7E5] text-[#B42318]';
-  if (score >= 30) return 'bg-[#FEEFDD] text-[#A84B06]';
-  return 'bg-[#E3F4E8] text-[#1A7F37]';
 }
 
 export default function CallHistory({ logs, onSelect }: CallHistoryProps) {

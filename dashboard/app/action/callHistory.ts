@@ -1,5 +1,5 @@
 import { apiFetch } from "../../lib/api";
-import type { ContactLog } from "@/components/CallHistory";
+import type { ContactLog } from "@/components/Lead/LeadTable/tabs/CallHistory";
 
 // Shape returned by GET /api/history.
 export type CallHistoryResponse = {

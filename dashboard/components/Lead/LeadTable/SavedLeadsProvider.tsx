@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { Lead } from './LeadMap';
+import type { Lead } from '@/components/LeadMap/types';
 import { getSaveLead } from '@/app/action/getSaveLead';
 
 type SavedLeadsValue = {

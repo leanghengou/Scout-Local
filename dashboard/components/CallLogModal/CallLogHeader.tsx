@@ -1,4 +1,4 @@
-import type { Lead } from '../LeadMap';
+import type { Lead } from '../LeadMap/types';
 import { formatAddress } from './formatAddress';
 import { getOpenState, type OpenState } from './hours';
 

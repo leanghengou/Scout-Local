@@ -1,13 +1,13 @@
 'use client';
 import { useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import type { Lead } from '../LeadMap';
+import type { Lead, LeadStatus } from '../LeadMap/types';
 import Icon from './Icon';
 import { ICONS } from './icons';
 import CallLogModal from '../CallLogModal/CallLogModal';
 
 // Log call (opens the call popup) and view more detail (opens the lead detail panel).
-export default function StoreCardActions({ lead }: { lead: Lead }) {
+export default function StoreCardActions({ lead, onCalled }: { lead: Lead; onCalled: (businessId: string, status: LeadStatus) => void }) {
   const [callOpen, setCallOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -40,7 +40,9 @@ export default function StoreCardActions({ lead }: { lead: Lead }) {
         Details
       </button>
 
-      {callOpen && <CallLogModal lead={lead} onClose={() => setCallOpen(false)} />}
+      {callOpen && (
+        <CallLogModal lead={lead} onClose={() => setCallOpen(false)} onCalled={onCalled} />
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import type { Lead } from '../LeadMap';
+import type { Lead } from '../LeadMap/types';
 
 // Short facts about the lead to bring up while calling.
 export function getTalkingPoints(lead: Lead): string[] {
