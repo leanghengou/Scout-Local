@@ -12,6 +12,8 @@ import followUpsRouter from './routes/follow-ups.js';
 import saveLeadRouter from './routes/save-lead.js';
 import getSaveLeadRouter from './routes/get-save-lead.js';
 import callReportSubmit from "./routes/call-report.js"
+import contactBox from "./routes/contactBox.js"
+import contactBoxDetail from "./routes/contactBoxDetail.js"
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -29,6 +31,8 @@ app.use(followUpsRouter);
 app.use(saveLeadRouter);
 app.use(getSaveLeadRouter);
 app.use(callReportSubmit);
+app.use(contactBox);
+app.use(contactBoxDetail);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

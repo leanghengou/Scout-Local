@@ -46,7 +46,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <div className="relative z-1100 h-screen w-14 shrink-0">
+    <div className="sidebar-shell relative z-1100 h-screen shrink-0">
       <aside className="sidebar">
         <div className="sidebar-brand">
           <div className="sidebar-icon">

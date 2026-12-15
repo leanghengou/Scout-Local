@@ -10,6 +10,7 @@ import type { Lead, LeadStatus } from './types';
 import { LEGEND } from './colors';
 import { scoreIcon } from './scoreIcon';
 import Basemap from './Basemap';
+import MapResize from './MapResize';
 import LeadPopup from './LeadPopup';
 import FocusSelectedLead from './FocusSelectedLead';
 import LeadDetail from '../LeadDetail/LeadDetail';
@@ -39,8 +40,16 @@ export default function LeadMap({
 
   return (
     <div className="relative h-full w-full">
-      <MapContainer center={[45.5019, -73.5674]} zoom={12} style={{ height: '100%', width: '100%' }}>
+      {/* Keyed on bfcacheId: Leaflet can't reuse a container Next hid when you left the page,
+          so a new bfcacheId (a fresh navigation to the page) gets a brand-new map. */}
+      <MapContainer
+        key={router.bfcacheId}
+        center={[45.5019, -73.5674]}
+        zoom={12}
+        style={{ height: '100%', width: '100%' }}
+      >
         <Basemap />
+        <MapResize />
         <FocusSelectedLead leads={leads} markers={markers.current} />
         {leads.map((lead) => (
           <Marker

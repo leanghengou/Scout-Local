@@ -7,6 +7,7 @@ import { apiFetch } from '@/lib/api';
 import { markCalled } from '@/app/action/local/markCalled';
 import Sidebar from '@/components/Sidebar/Sidebar';
 import LeadTable from '@/components/Lead/LeadTable/LeadTable';
+import MotivationalHomepage from '@/components/MotivationalHomepage/MotivationalHomepage';
 import { SavedLeadsProvider } from '@/components/Lead/LeadTable/SavedLeadsProvider';
 
 const LeadMap = dynamic(() => import('@/components/LeadMap/LeadMap'), { ssr: false });
@@ -37,7 +38,10 @@ export default function Home() {
       <main style={{ height: '100vh', display: 'flex' }}>
         <Sidebar />
 
-        <div className="flex min-w-0 flex-1 gap-4 p-4">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <MotivationalHomepage />
+
+        <div className="flex min-h-0 min-w-0 flex-1 gap-4 p-4">
           <div className="relative isolate min-w-0 flex-1 overflow-hidden rounded-2xl border border-neutral-200">
             {error && <p>{error}</p>}
             <LeadMap leads={leads} onCalled={onCalled} />
@@ -47,6 +51,7 @@ export default function Home() {
               <LeadTable leads={leads} />
             </Suspense>
           </div>
+        </div>
         </div>
       </main>
     </SavedLeadsProvider>

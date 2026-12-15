@@ -1,24 +1,27 @@
-/* Sidebar styling. The sidebar is 56px wide and expands to 140px on hover,
-   revealing the labels. Change the sizes and colours here. */
+/* Sidebar styling. The sidebar is 56px wide and expands to 161px on hover,
+   revealing the labels. The page beside it moves over to make room.
+   Change the sizes and colours here. */
+
+/* The shell takes up space in the page layout, so its width is what pushes the content. */
+.sidebar-shell {
+  width: 3.5rem;
+  transition: width 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-shell:hover {
+  width: 161px;
+}
 
 .sidebar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
-  width: 3.5rem;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   padding: 1rem 0.5rem;
   border-right: 1px solid #e5e5e5;
   background: #fff;
-  transition: width 500ms ease-in-out, box-shadow 500ms ease-in-out;
-}
-
-.sidebar:hover {
-  width: 140px;
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
 /* Brand */
@@ -112,7 +115,8 @@
   padding-right: 0.75rem;
   white-space: nowrap;
   opacity: 0;
-  transition: all 500ms ease-in-out;
+  /* Labels start fading in after the box has begun to widen, so the text never sits in a cramped space. */
+  transition: max-width 350ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease-out 100ms;
 }
 
 .sidebar:hover .sidebar-label {

@@ -12,7 +12,7 @@ router.get('/api/businesses', requireAuth, async (req, res) => {
 
   const [businesses, leads, logs] = await Promise.all([
     supabase.from('businesses').select('*').order('lead_score', { ascending: false }),
-    supabase.from('user_leads').select('business_id, status').eq('user_id', req.user.id),
+    supabase.from('user_leads').select('id, business_id, status').eq('user_id', req.user.id),
     supabase
       .from('contact_logs')
       .select('contacted_at, lead:user_leads(business_id)')
@@ -30,6 +30,7 @@ router.get('/api/businesses', requireAuth, async (req, res) => {
     const calls = logs.data.filter((log) => log.lead.business_id === business.id);
     return {
       ...business,
+      lead_id: lead?.id ?? null,
       status: lead?.status ?? 'not_contacted',
       called: calls.length > 0,
       call_count: calls.length,
