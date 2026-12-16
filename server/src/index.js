@@ -14,6 +14,7 @@ import getSaveLeadRouter from './routes/get-save-lead.js';
 import callReportSubmit from "./routes/call-report.js"
 import contactBox from "./routes/contactBox.js"
 import contactBoxDetail from "./routes/contactBoxDetail.js"
+import AIemailDraft from "./routes/aiEmailDraft.js"
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -33,6 +34,7 @@ app.use(getSaveLeadRouter);
 app.use(callReportSubmit);
 app.use(contactBox);
 app.use(contactBoxDetail);
+app.use(AIemailDraft)
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

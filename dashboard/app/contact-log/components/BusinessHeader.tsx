@@ -3,6 +3,7 @@ import type { Business } from '../constants';
 import { CONTACT_LOG_TEXT } from '../constants';
 import InitialsAvatar from './InitialsAvatar';
 import { PhoneIcon } from './icons';
+import AiDraftBox from './AiDraftBox';
 
 // Top bar of the right-hand panel: the selected business, its contact details, and its action buttons.
 export default function BusinessHeader({ business, details }: { business: Business; details: ThreadBusiness }) {
@@ -19,9 +20,6 @@ export default function BusinessHeader({ business, details }: { business: Busine
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <h2 className="truncate text-sm font-semibold text-neutral-900">{business.name}</h2>
-            <span className="shrink-0 rounded bg-[#FDE8E8] px-1.5 py-px text-[10px] font-medium text-[#B91C1C]">
-              {business.score}
-            </span>
           </div>
           <p className="truncate text-[11px] text-neutral-500">
             {items.map((item, i) => (
@@ -48,6 +46,7 @@ export default function BusinessHeader({ business, details }: { business: Busine
         >
           {CONTACT_LOG_TEXT.logCall}
         </button>
+        <AiDraftBox key={business.id} leadId={business.leadId} />
       </div>
     </header>
   );
