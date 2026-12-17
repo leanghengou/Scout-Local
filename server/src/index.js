@@ -15,6 +15,10 @@ import callReportSubmit from "./routes/call-report.js"
 import contactBox from "./routes/contactBox.js"
 import contactBoxDetail from "./routes/contactBoxDetail.js"
 import AIemailDraft from "./routes/aiEmailDraft.js"
+import getApiAuthGmail from "./routes/getApiAuthGmail.js"
+import ApiCallbackGoogle from "./routes/apiCallbackGoogle.js"
+import gmailConnection from "./routes/gmailConnection.js"
+import sendEmail from "./routes/sendEmail.js"
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -34,7 +38,11 @@ app.use(getSaveLeadRouter);
 app.use(callReportSubmit);
 app.use(contactBox);
 app.use(contactBoxDetail);
-app.use(AIemailDraft)
+app.use(AIemailDraft);
+app.use(getApiAuthGmail);
+app.use(ApiCallbackGoogle);
+app.use(gmailConnection);
+app.use(sendEmail);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

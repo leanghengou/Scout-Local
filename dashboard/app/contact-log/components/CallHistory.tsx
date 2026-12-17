@@ -14,13 +14,13 @@ function groupByDate(calls: CallEntry[]) {
   return groups;
 }
 
-// One call or email. Emails are shown full width with an envelope; calls sit on the right.
+// One call or email. Every message box is the same width (40%) and sits on the right.
 function CallCard({ call }: { call: CallEntry }) {
   const isEmail = call.method === 'email';
   const Icon = isEmail ? MailIcon : PhoneIcon;
   return (
     <article
-      className={`rounded-xl border border-neutral-200 bg-white px-4 py-3 ${isEmail ? 'w-full' : 'ml-auto max-w-[40%]'}`}
+      className="ml-auto w-[40%] rounded-xl border border-neutral-200 bg-white px-4 py-3"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
