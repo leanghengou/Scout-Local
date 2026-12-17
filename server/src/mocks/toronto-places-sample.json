@@ -1,0 +1,2247 @@
+{
+  "places": [
+    {
+      "id": "ChIJb_COykzL1IkR4AhJbbw5cu0",
+      "types": [
+        "beauty_salon",
+        "hair_salon",
+        "hair_care",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 961-0473",
+      "formattedAddress": "473 A Church St, Toronto, ON M4Y 2C5, Canada",
+      "location": {
+        "latitude": 43.6645246,
+        "longitude": -79.3802096
+      },
+      "rating": 4.9,
+      "googleMapsUri": "https://maps.google.com/?cid=17109801415784073440&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://www.bshtoronto.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 2,
+              "hour": 14,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 19,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 2:00 – 8:00 PM",
+          "Wednesday: 10:00 AM – 8:00 PM",
+          "Thursday: 10:00 AM – 8:00 PM",
+          "Friday: 10:00 AM – 7:00 PM",
+          "Saturday: 10:00 AM – 5:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 450,
+      "displayName": {
+        "text": "BSH Toronto",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJMUw8At80K4gR1AdcxnQvJy4",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "beauty_salon",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 979-1336",
+      "formattedAddress": "67 Portland St, Toronto, ON M5V 2M9, Canada",
+      "location": {
+        "latitude": 43.6436223,
+        "longitude": -79.399478
+      },
+      "rating": 4.5,
+      "googleMapsUri": "https://maps.google.com/?cid=3325679028427032532&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.studio67.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 18,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 10:00 AM – 8:00 PM",
+          "Wednesday: 10:00 AM – 8:00 PM",
+          "Thursday: 10:00 AM – 8:00 PM",
+          "Friday: 10:00 AM – 8:00 PM",
+          "Saturday: 10:00 AM – 6:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 302,
+      "displayName": {
+        "text": "STUDIO 67",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJKR6vbic1K4gRwgSNrmGP7-w",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "beauty_salon",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(647) 345-7049",
+      "formattedAddress": "40 Fort York Blvd, Toronto, ON M5V 3Z3, Canada",
+      "location": {
+        "latitude": 43.64022190000001,
+        "longitude": -79.39532690000001
+      },
+      "rating": 4.7,
+      "googleMapsUri": "https://maps.google.com/?cid=17073022362087916738&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.evolvesalon.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 2,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 11:00 AM – 8:00 PM",
+          "Wednesday: 11:00 AM – 8:00 PM",
+          "Thursday: 11:00 AM – 8:00 PM",
+          "Friday: 11:00 AM – 8:00 PM",
+          "Saturday: 10:00 AM – 5:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 649,
+      "displayName": {
+        "text": "Evolve Hair Studio",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJKVGcN-c0K4gR2uzFktF6C9U",
+      "types": [
+        "beauty_salon",
+        "barber_shop",
+        "hair_salon",
+        "hair_care",
+        "health",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 535-0202",
+      "formattedAddress": "1575 Dundas St W, Toronto, ON M6K 1T9, Canada",
+      "location": {
+        "latitude": 43.6496614,
+        "longitude": -79.43427109999999
+      },
+      "rating": 4.7,
+      "googleMapsUri": "https://maps.google.com/?cid=15351498795351665882&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.thelofttoronto.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 1,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 9,
+              "minute": 30
+            },
+            "close": {
+              "day": 2,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 9,
+              "minute": 30
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 9,
+              "minute": 30
+            },
+            "close": {
+              "day": 5,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 8:00 PM",
+          "Tuesday: 9:30 AM – 6:00 PM",
+          "Wednesday: 9:30 AM – 8:00 PM",
+          "Thursday: 10:00 AM – 8:00 PM",
+          "Friday: 9:30 AM – 8:00 PM",
+          "Saturday: 9:00 AM – 5:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 201,
+      "displayName": {
+        "text": "The Loft Toronto",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJs5AKV-E0K4gRgsJkCDr-bYc",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 997-0031",
+      "formattedAddress": "783 Queen St W F2, Toronto, ON M6J 1G1, Canada",
+      "location": {
+        "latitude": 43.646125999999995,
+        "longitude": -79.40820699999999
+      },
+      "rating": 4.8,
+      "googleMapsUri": "https://maps.google.com/?cid=9758735492784112258&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://www.hairbybanks.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 1,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 19,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 16,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 8:00 PM",
+          "Tuesday: 10:00 AM – 8:00 PM",
+          "Wednesday: 10:00 AM – 8:00 PM",
+          "Thursday: 10:00 AM – 8:00 PM",
+          "Friday: 10:00 AM – 7:00 PM",
+          "Saturday: 9:00 AM – 4:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 401,
+      "displayName": {
+        "text": "hair by banks & co.",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJVZg1JBpTV0ARFTTpGig5PmE",
+      "types": [
+        "hair_salon",
+        "beautician",
+        "hair_care",
+        "beauty_salon",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 941-9915",
+      "formattedAddress": "81 Jarvis St, Toronto, ON M5C 2H4, Canada",
+      "location": {
+        "latitude": 43.6518139,
+        "longitude": -79.3723444
+      },
+      "rating": 4.5,
+      "googleMapsUri": "https://maps.google.com/?cid=7007100914648036373&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://tonyshamas.ca/?utm_source=google&utm_medium=organic&utm_campaign=local",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 15,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 10:00 AM – 8:00 PM",
+          "Wednesday: 10:00 AM – 8:00 PM",
+          "Thursday: 10:00 AM – 8:00 PM",
+          "Friday: 10:00 AM – 8:00 PM",
+          "Saturday: 9:00 AM – 3:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 230,
+      "displayName": {
+        "text": "Tony Shamas Hair Salon Toronto",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJeT2XyTU1K4gRlRkQhqd3UXU",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 901-8680",
+      "formattedAddress": "1259 Dundas St W, Toronto, ON M6J 1X6, Canada",
+      "location": {
+        "latitude": 43.6492364,
+        "longitude": -79.4242161
+      },
+      "rating": 4.9,
+      "googleMapsUri": "https://maps.google.com/?cid=8453669536943577493&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.leftthiswaystudio.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 18,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: Closed",
+          "Wednesday: 9:00 AM – 6:00 PM",
+          "Thursday: 10:00 AM – 8:00 PM",
+          "Friday: 9:00 AM – 8:00 PM",
+          "Saturday: 9:00 AM – 6:00 PM",
+          "Sunday: 9:00 AM – 6:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 261,
+      "displayName": {
+        "text": "Left This Way Studio",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJ1WgHCzPL1IkRE-dRc5aqHQg",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "store",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 364-8808",
+      "formattedAddress": "105 Victoria street C-01 105, Victoria St C -01, Toronto, ON M5C 3B4, Canada",
+      "location": {
+        "latitude": 43.652142999999995,
+        "longitude": -79.3775825
+      },
+      "rating": 4.6,
+      "googleMapsUri": "https://maps.google.com/?cid=584811089784596243&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://oneofivehairsalonbeauty.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 19,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 19,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 19,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 19,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 19,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 19,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 19,
+              "minute": 30
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 7:30 PM",
+          "Tuesday: 10:00 AM – 7:30 PM",
+          "Wednesday: 10:00 AM – 7:30 PM",
+          "Thursday: 10:00 AM – 7:30 PM",
+          "Friday: 10:00 AM – 7:30 PM",
+          "Saturday: 10:00 AM – 7:30 PM",
+          "Sunday: 11:00 AM – 7:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T00:30:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 350,
+      "displayName": {
+        "text": "One O Five Hair Salon & Beauty",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJmy9clUXL1IkRBMJZnlIOEJI",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(647) 995-5467",
+      "formattedAddress": "200A Carlton St., Toronto, ON M5A 2L1, Canada",
+      "location": {
+        "latitude": 43.663951999999995,
+        "longitude": -79.3704786
+      },
+      "rating": 4.7,
+      "googleMapsUri": "https://maps.google.com/?cid=10524928077171638788&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://hairspa77.com/",
+      "regularOpeningHours": {
+        "openNow": false,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 15,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 16,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 10:00 AM – 6:00 PM",
+          "Wednesday: 10:00 AM – 5:00 PM",
+          "Thursday: 10:00 AM – 6:00 PM",
+          "Friday: 10:00 AM – 6:00 PM",
+          "Saturday: 10:00 AM – 4:00 PM",
+          "Sunday: 11:00 AM – 3:00 PM"
+        ],
+        "nextOpenTime": "2026-12-18T15:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 91,
+      "displayName": {
+        "text": "Hair Spa Salon & Nanoplastia Toronto",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJXdueAbI0K4gRwhzm9BKJlrI",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 832-2419",
+      "formattedAddress": "100 Harbord St, Toronto, ON M5G 1G6, Canada",
+      "location": {
+        "latitude": 43.662963,
+        "longitude": -79.4034537
+      },
+      "rating": 4.8,
+      "googleMapsUri": "https://maps.google.com/?cid=12868623699768908994&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.salonsolis.com/",
+      "regularOpeningHours": {
+        "openNow": false,
+        "periods": [
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 16,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 8,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 16,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: Closed",
+          "Wednesday: 11:00 AM – 4:00 PM",
+          "Thursday: 11:00 AM – 5:00 PM",
+          "Friday: 11:00 AM – 5:00 PM",
+          "Saturday: 8:00 AM – 4:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextOpenTime": "2026-12-18T16:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 713,
+      "displayName": {
+        "text": "Salon Solis torontos best hair salon",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJWeIhv900K4gR2MO8AKYwvNU",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "beauty_salon",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(647) 344-3132",
+      "formattedAddress": "Entrance On Portland, 577 Queen St W, Toronto, ON M5V 2B6, Canada",
+      "location": {
+        "latitude": 43.6475485,
+        "longitude": -79.4012157
+      },
+      "rating": 4.7,
+      "googleMapsUri": "https://maps.google.com/?cid=15401238315235328984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.thecabinetsalon.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 2,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 12:00 – 8:00 PM",
+          "Wednesday: 10:00 AM – 6:00 PM",
+          "Thursday: 12:00 – 8:00 PM",
+          "Friday: 10:00 AM – 6:00 PM",
+          "Saturday: 10:00 AM – 5:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 515,
+      "displayName": {
+        "text": "The Cabinet Salon",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJBR8GyCc1K4gRpwEeRklpAYo",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(647) 748-8820",
+      "formattedAddress": "643 Bay St., Toronto, ON M5G 1M7, Canada",
+      "location": {
+        "latitude": 43.6570162,
+        "longitude": -79.3839756
+      },
+      "rating": 4.4,
+      "googleMapsUri": "https://maps.google.com/?cid=9944345215640666535&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://www.n15salon.com/hair-salon-near-me/dundas?utm_source=google&utm_medium=wix_google_business_profile&utm_campaign=5115953745859306899",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 21,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 9:00 PM",
+          "Tuesday: 10:00 AM – 9:00 PM",
+          "Wednesday: 10:00 AM – 9:00 PM",
+          "Thursday: 10:00 AM – 9:00 PM",
+          "Friday: 10:00 AM – 9:00 PM",
+          "Saturday: 10:00 AM – 9:00 PM",
+          "Sunday: 10:00 AM – 9:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T02:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 752,
+      "displayName": {
+        "text": "N15 Hair Salon | Dundas & Bay",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJeZO43Vo0K4gRG6kRxUIk0ds",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "beauty_salon",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 535-5225",
+      "formattedAddress": "900 Dufferin St Unit 135, Toronto, ON M6H 4A9, Canada",
+      "location": {
+        "latitude": 43.654632899999996,
+        "longitude": -79.4357307
+      },
+      "rating": 4.4,
+      "googleMapsUri": "https://maps.google.com/?cid=15839481233631455515&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://lifehairstudio.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 21,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 9:00 PM",
+          "Tuesday: 10:00 AM – 9:00 PM",
+          "Wednesday: 10:00 AM – 9:00 PM",
+          "Thursday: 10:00 AM – 9:00 PM",
+          "Friday: 10:00 AM – 9:00 PM",
+          "Saturday: 10:00 AM – 9:00 PM",
+          "Sunday: 11:00 AM – 6:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T02:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 690,
+      "displayName": {
+        "text": "Life Hair Studio",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJXXDdyJM0K4gR92zd_KxwZ5U",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 488-8776",
+      "formattedAddress": "15 Wellesley St W Ste 216, Toronto, ON M4Y 0G7, Canada",
+      "location": {
+        "latitude": 43.6645395,
+        "longitude": -79.3854873
+      },
+      "rating": 4.5,
+      "googleMapsUri": "https://maps.google.com/?cid=10765697322531515639&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.canadastyles.com/salon",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 20,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 10:00 AM – 8:00 PM",
+          "Wednesday: 10:00 AM – 8:00 PM",
+          "Thursday: 10:00 AM – 8:00 PM",
+          "Friday: 10:00 AM – 8:00 PM",
+          "Saturday: 10:00 AM – 8:00 PM",
+          "Sunday: 10:00 AM – 8:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 150,
+      "displayName": {
+        "text": "Hair Salon Head Spa -Japanese Hairsalon",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJ_1qCr5M0K4gRQwPlE9WlxRQ",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 531-6127",
+      "formattedAddress": "771 Bathurst St, Toronto, ON M5S 0B7, Canada",
+      "location": {
+        "latitude": 43.664135699999996,
+        "longitude": -79.4106345
+      },
+      "rating": 4.7,
+      "googleMapsUri": "https://maps.google.com/?cid=1496784785750950723&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.clsalon.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 19,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 20,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 11:00 AM – 8:00 PM",
+          "Tuesday: 11:00 AM – 8:00 PM",
+          "Wednesday: 11:00 AM – 8:00 PM",
+          "Thursday: 11:00 AM – 8:00 PM",
+          "Friday: 11:00 AM – 7:00 PM",
+          "Saturday: 11:00 AM – 8:00 PM",
+          "Sunday: 11:00 AM – 8:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 441,
+      "displayName": {
+        "text": "CL Salon",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJ90286iU1K4gRgaZpRKFhUCE",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 615-0088",
+      "formattedAddress": "831 Bay St., Toronto, ON M5S 3M4, Canada",
+      "location": {
+        "latitude": 43.6619214,
+        "longitude": -79.3858008
+      },
+      "rating": 4.5,
+      "googleMapsUri": "https://maps.google.com/?cid=2400525946653877889&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://www.n15salon.com/?utm_source=google&utm_medium=wix_google_business_profile&utm_campaign=2872745860004881176",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 21,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 9:00 PM",
+          "Tuesday: 10:00 AM – 9:00 PM",
+          "Wednesday: 10:00 AM – 9:00 PM",
+          "Thursday: 10:00 AM – 9:00 PM",
+          "Friday: 10:00 AM – 9:00 PM",
+          "Saturday: 10:00 AM – 9:00 PM",
+          "Sunday: 10:00 AM – 9:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T02:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 684,
+      "displayName": {
+        "text": "N15 Hair Salon | College & Bay",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJOVQVqS41K4gRUrFQ5kJNeMw",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "beauty_salon",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(647) 348-2727",
+      "formattedAddress": "1715 St Clair Ave W, Toronto, ON M6N 1G8, Canada",
+      "location": {
+        "latitude": 43.6740932,
+        "longitude": -79.4597801
+      },
+      "rating": 4.7,
+      "googleMapsUri": "https://maps.google.com/?cid=14733611130669805906&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://twentyseventoronto.com/",
+      "regularOpeningHours": {
+        "openNow": false,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 9,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 12:00 – 8:00 PM",
+          "Wednesday: 12:00 – 8:00 PM",
+          "Thursday: 10:00 AM – 6:00 PM",
+          "Friday: 9:00 AM – 5:00 PM",
+          "Saturday: 10:00 AM – 5:00 PM",
+          "Sunday: 10:00 AM – 5:00 PM"
+        ],
+        "nextOpenTime": "2026-12-18T14:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 134,
+      "displayName": {
+        "text": "Twentyseven",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJFea2Rfk0K4gRt7w8fhNIl2E",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(647) 351-5652",
+      "formattedAddress": "200 Ossington Ave, Toronto, ON M6J 2Z7, Canada",
+      "location": {
+        "latitude": 43.6487438,
+        "longitude": -79.4206892
+      },
+      "rating": 4.7,
+      "googleMapsUri": "https://maps.google.com/?cid=7032168591721807031&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.lolasalon.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 20,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 19,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 18,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 6:00 PM",
+          "Tuesday: 10:00 AM – 8:00 PM",
+          "Wednesday: 10:00 AM – 8:00 PM",
+          "Thursday: 10:00 AM – 8:00 PM",
+          "Friday: 10:00 AM – 7:00 PM",
+          "Saturday: 10:00 AM – 6:00 PM",
+          "Sunday: 10:00 AM – 6:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T01:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 399,
+      "displayName": {
+        "text": "LOLA Salon",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJB6EaGak0K4gRV8FjNDnn-xM",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "beauty_salon",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(416) 278-7476",
+      "formattedAddress": "1360 Queen St E, Toronto, ON M4L 1C8, Canada",
+      "location": {
+        "latitude": 43.664456099999995,
+        "longitude": -79.3257958
+      },
+      "rating": 4.8,
+      "googleMapsUri": "https://maps.google.com/?cid=1439998738753110359&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://www.tatianahair.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 20,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 10:00 PM",
+          "Tuesday: 10:00 AM – 10:00 PM",
+          "Wednesday: 10:00 AM – 10:00 PM",
+          "Thursday: 10:00 AM – 10:00 PM",
+          "Friday: 10:00 AM – 10:00 PM",
+          "Saturday: 10:00 AM – 8:00 PM",
+          "Sunday: 10:00 AM – 6:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T03:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 367,
+      "displayName": {
+        "text": "TATIANA HAIR - Best Balayage & Blonde Salon Toronto",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJWS6WwrM0K4gRi6fvJ_KXp9s",
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "beauty_salon",
+        "store",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(647) 350-2888",
+      "formattedAddress": "840 A Church St, Toronto, ON M4Y 1E7, Canada",
+      "location": {
+        "latitude": 43.672568299999995,
+        "longitude": -79.38685319999999
+      },
+      "rating": 4.5,
+      "googleMapsUri": "https://maps.google.com/?cid=15827786481724794763&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.hairdistrict.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 19,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 19,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 19,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 19,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 19,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 10,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 19,
+              "minute": 30
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 10:00 AM – 7:30 PM",
+          "Wednesday: 10:00 AM – 7:30 PM",
+          "Thursday: 10:00 AM – 7:30 PM",
+          "Friday: 10:00 AM – 7:30 PM",
+          "Saturday: 10:00 AM – 7:30 PM",
+          "Sunday: 10:00 AM – 7:30 PM"
+        ],
+        "nextCloseTime": "2026-12-18T00:30:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 246,
+      "displayName": {
+        "text": "Hair District (Chemical Bar)",
+        "languageCode": "en"
+      }
+    }
+  ]
+}

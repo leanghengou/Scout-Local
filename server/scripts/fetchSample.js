@@ -15,7 +15,16 @@ const res = await fetch('https://places.googleapis.com/v1/places:searchText', {
     'X-Goog-Api-Key': process.env.GOOGLE_PLACES_API_KEY,
     'X-Goog-FieldMask': FIELDS,
   },
-  body: JSON.stringify({ textQuery: 'hair salons in Montreal', pageSize: 20 }),
+body: JSON.stringify({
+  textQuery: 'hair salons',
+  pageSize: 20,
+  locationRestriction: {
+    rectangle: {
+      low: { latitude: 43.581, longitude: -79.639 },
+      high: { latitude: 43.855, longitude: -79.116 },
+    },
+  },
+})
 });
 
 const data = await res.json();
@@ -25,5 +34,5 @@ if (!res.ok) {
 }
 
 await mkdir('src/mocks', { recursive: true });
-await writeFile('src/mocks/places-sample.json', JSON.stringify(data, null, 2));
-console.log(`Saved ${data.places?.length ?? 0} places to src/mocks/places-sample.json`);
+await writeFile('src/mocks/toronto-places-sample.json', JSON.stringify(data, null, 2));
+console.log(`Saved ${data.places?.length ?? 0} places to src/mocks/toronto-places-sample.json`);

@@ -15,14 +15,18 @@ import MapResize from './MapResize';
 import LeadPopup from './LeadPopup';
 import { pinEventHandlers } from './pinEvents';
 import FocusSelectedLead from './FocusSelectedLead';
+import FlyToCity from './FlyToCity';
 import LeadDetail from '../LeadDetail/LeadDetail';
+import type { City } from '@/app/action/getCities';
 
 export default function LeadMap({
   leads,
   onCalled,
+  selectedCity,
 }: {
   leads: Lead[];
   onCalled: (businessId: string, status: LeadStatus) => void;
+  selectedCity: City | null;
 }) {
   // Leaflet marker per lead, so the list can open a lead's popup.
   const markers = useRef(new Map<string, LeafletMarker>());
@@ -49,12 +53,11 @@ export default function LeadMap({
         center={[45.5019, -73.5674]}
         zoom={12}
         minZoom={11}
-        maxBounds={[[45.2, -74.2], [45.8, -73.2]]}
-         maxBoundsViscosity={1}
         style={{ height: '100%', width: '100%' }}
       >
         <Basemap />
         <MapResize />
+        <FlyToCity city={selectedCity} />
         <FocusSelectedLead leads={leads} markers={markers.current} />
         {leads.map((lead) => (
           <Marker

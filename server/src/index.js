@@ -19,6 +19,7 @@ import getApiAuthGmail from "./routes/getApiAuthGmail.js"
 import ApiCallbackGoogle from "./routes/apiCallbackGoogle.js"
 import gmailConnection from "./routes/gmailConnection.js"
 import sendEmail from "./routes/sendEmail.js"
+import getCitiesInfo from "./routes/getCitiesInfo.js"
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -43,6 +44,7 @@ app.use(getApiAuthGmail);
 app.use(ApiCallbackGoogle);
 app.use(gmailConnection);
 app.use(sendEmail);
+app.use(getCitiesInfo);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

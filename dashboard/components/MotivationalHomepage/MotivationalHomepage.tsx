@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import type { City } from '@/app/action/getCities';
 
-// Static top bar for the home page: market, industry filters, search and the user's greeting.
-// Fake data only. No API calls.
+// Top bar for the home page: market dropdown, industry filters, search and the user's greeting.
+// The cities and the selected city live in the parent page; this only renders them.
 
 const INDUSTRIES = [
   { label: 'All industries', count: 192 },
@@ -14,27 +15,74 @@ const INDUSTRIES = [
   { label: 'Fashion', count: 37 },
 ];
 
-const MARKET = 'Montreal';
 const GREETING = 'Hey there';
 
-export default function MotivationalHomepage() {
+export default function MotivationalHomepage({
+  cities,
+  citiesError,
+  selectedCity,
+  onSelectCity,
+}: {
+  cities: City[];
+  citiesError: boolean;
+  selectedCity: City | null;
+  onSelectCity: (city: City) => void;
+}) {
   const [activeIndustry, setActiveIndustry] = useState('Hair salons');
+  const [cityMenuOpen, setCityMenuOpen] = useState(false);
+
+  function selectCity(city: City) {
+    onSelectCity(city);
+    setCityMenuOpen(false);
+    console.log(`City selected: ${city.name} (id ${city.id})`, city);
+  }
 
   return (
     <div className="flex items-center gap-3 px-4 pt-4">
-      <button
-        type="button"
-        className="flex h-[33px] shrink-0 items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 text-sm font-semibold text-neutral-900"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
-          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-          <circle cx="12" cy="10" r="3" />
-        </svg>
-        {MARKET}
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3 text-neutral-400">
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </button>
+      <div className="relative shrink-0">
+        <button
+          type="button"
+          onClick={() => setCityMenuOpen((open) => !open)}
+          disabled={cities.length === 0}
+          aria-haspopup="listbox"
+          aria-expanded={cityMenuOpen}
+          className="flex h-[33px] shrink-0 items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 text-sm font-semibold text-neutral-900 disabled:opacity-60"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          {selectedCity?.name ?? (citiesError ? 'Cities unavailable' : 'Loading…')}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3 text-neutral-400">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+
+        {cityMenuOpen && (
+          <ul
+            role="listbox"
+            className="absolute left-0 top-full z-50 mt-1 max-h-72 w-56 overflow-auto rounded-lg border border-neutral-200 bg-white py-1 shadow-lg"
+          >
+            {cities.map((city) => {
+              const selected = city.id === selectedCity?.id;
+              return (
+                <li key={city.id} role="option" aria-selected={selected}>
+                  <button
+                    type="button"
+                    onClick={() => selectCity(city)}
+                    className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-neutral-50 ${
+                      selected ? 'font-semibold text-[#1f7a72]' : 'text-neutral-700'
+                    }`}
+                  >
+                    <span>{city.name}</span>
+                    <span className="text-xs text-neutral-400">{city.region}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
 
       <div className="h-6 w-px shrink-0 bg-neutral-200" />
 

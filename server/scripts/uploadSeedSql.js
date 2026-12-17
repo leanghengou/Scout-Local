@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { createClient } from '@supabase/supabase-js';
-import sample from '../src/mocks/places-sample.json' with { type: 'json' };
+import sample from '../src/mocks/toronto-places-sample.json' with { type: 'json' };
 const places = sample.places;
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -45,7 +45,7 @@ function toLead(p, industry) {
     lng: p.location.longitude,
     lead_score: scoreLead(p),
     last_fetched_at: new Date().toISOString(),
-    city_id:1
+    city_id:2
   };
 }
 
