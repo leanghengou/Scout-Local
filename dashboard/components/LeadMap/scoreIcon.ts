@@ -10,6 +10,6 @@ export function scoreIcon(score: number, called: boolean | null | undefined, sta
     iconSize: [28, 28],
     iconAnchor: [14, 14],
     popupAnchor: [0, -14],
-    html: `<div style="width:28px;height:28px;box-sizing:border-box;border-radius:9999px;border:2px solid ${color};background:#fff;color:${color};display:flex;align-items:center;justify-content:center;font:600 11px/1 system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.2)">${score}</div>`,
+    html: `<div class="lead-pin" style="width:28px;height:28px;box-sizing:border-box;border-radius:9999px;border:2px solid ${color};background:#fff;color:${color};display:flex;align-items:center;justify-content:center;font:600 11px/1 system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.2)">${score}</div>`,
   });
 }

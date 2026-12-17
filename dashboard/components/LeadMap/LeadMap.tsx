@@ -2,6 +2,7 @@
 
 import 'leaflet/dist/leaflet.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import './LeadPin.css';
 import { useRef } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { Marker as LeafletMarker } from 'leaflet';
@@ -12,6 +13,7 @@ import { scoreIcon } from './scoreIcon';
 import Basemap from './Basemap';
 import MapResize from './MapResize';
 import LeadPopup from './LeadPopup';
+import { pinEventHandlers } from './pinEvents';
 import FocusSelectedLead from './FocusSelectedLead';
 import LeadDetail from '../LeadDetail/LeadDetail';
 
@@ -46,6 +48,9 @@ export default function LeadMap({
         key={router.bfcacheId}
         center={[45.5019, -73.5674]}
         zoom={12}
+        minZoom={11}
+        maxBounds={[[45.2, -74.2], [45.8, -73.2]]}
+         maxBoundsViscosity={1}
         style={{ height: '100%', width: '100%' }}
       >
         <Basemap />
@@ -56,6 +61,7 @@ export default function LeadMap({
             key={lead.google_place_id}
             position={[lead.lat, lead.lng]}
             icon={scoreIcon(lead.lead_score, lead.called, lead.status)}
+            eventHandlers={pinEventHandlers}
             ref={(marker) => {
               if (marker) markers.current.set(lead.google_place_id, marker);
               else markers.current.delete(lead.google_place_id);

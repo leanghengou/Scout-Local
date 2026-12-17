@@ -14,7 +14,8 @@ export default function LeadPopup({
 }) {
   const map = useMap();
   return (
-    <Popup closeButton={false} className="store-card-popup" minWidth={300} maxWidth={300}>
+    // autoPan is off so that hovering a pin near the map edge doesn't pan the map.
+    <Popup closeButton={false} autoPan={false} className="store-card-popup" minWidth={300} maxWidth={300}>
       <StoreCard lead={lead} onClose={() => map.closePopup()} onCalled={onCalled} />
     </Popup>
   );

@@ -1,0 +1,33 @@
+/* Hover effect for the numbered lead pins: the ball jumps up a little, overshoots and settles.
+   It applies to the ball inside the marker, not the marker itself, because Leaflet positions the
+   marker with its own transform. */
+
+.lead-pin {
+  /* Going up: a spring-like overshoot, so the ball bounces up and settles. */
+  transition:
+    transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 240ms ease-out;
+}
+
+.lead-pin:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Coming back down: a plain ease-out, with no overshoot. */
+.lead-pin:not(:hover) {
+  transition:
+    transform 220ms ease-out,
+    box-shadow 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-pin,
+  .lead-pin:not(:hover) {
+    transition: none;
+  }
+
+  .lead-pin:hover {
+    transform: none;
+  }
+}
