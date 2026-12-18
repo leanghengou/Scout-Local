@@ -1,6 +1,7 @@
 'use client';
 import SaveButton from '../../SaveButton';
 import { getBadgeClasses } from '../../scoreBadge';
+import { scoreLead } from '@/lib/scoreLead';
 
 // Shape returned by GET /api/history (contact_logs joined to user_leads and businesses).
 export type ContactLog = {
@@ -22,7 +23,6 @@ export type ContactLog = {
       website: string | null;
       rating: number | null;
       review_count: number;
-      lead_score: number;
     } | null;
   } | null;
 };
@@ -51,7 +51,7 @@ export default function CallHistory({ logs, onSelect }: CallHistoryProps) {
     <>
       {logs.map((log) => {
         const business = log.user_lead?.business;
-        const score = business?.lead_score ?? 0;
+        const score = business ? scoreLead(business) : 0;
 
         const date = new Date(log.contacted_at);
         const tags = [

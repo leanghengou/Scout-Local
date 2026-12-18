@@ -1,6 +1,7 @@
 import type { Lead } from '../LeadMap/types';
 import Icon from '../StoreCard/Icon';
 import { ICONS } from '../StoreCard/icons';
+import { scoreLead } from '@/lib/scoreLead';
 
 // Score text color on a white badge.
 function getBadgeClasses(score: number): string {
@@ -14,9 +15,9 @@ export default function LeadHeader({ lead, onClose }: { lead: Lead; onClose: () 
   return (
     <div className="flex items-start gap-3 p-4">
       <div
-        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-sm font-semibold ${getBadgeClasses(lead.lead_score)}`}
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-sm font-semibold ${getBadgeClasses(scoreLead(lead))}`}
       >
-        {lead.lead_score}
+        {scoreLead(lead)}
       </div>
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm font-semibold text-white">{lead.name}</div>

@@ -1,6 +1,7 @@
 'use client';
 import type { Lead } from '@/components/LeadMap/types';
 import { getBadgeClasses } from '../../scoreBadge';
+import { scoreLead } from '@/lib/scoreLead';
 
 type SaveTabProps = {
   items: Lead[];
@@ -16,6 +17,7 @@ export default function SaveTab({ items, onSelect }: SaveTabProps) {
   return (
     <>
       {items.map((lead) => {
+        const score = scoreLead(lead);
         const tags = [
           !lead.website && 'No website',
           lead.review_count > 0 && `${lead.review_count} reviews`,
@@ -29,9 +31,9 @@ export default function SaveTab({ items, onSelect }: SaveTabProps) {
             className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-transparent px-2 py-2 transition-colors hover:bg-neutral-50"
           >
             <div
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(lead.lead_score)}`}
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(score)}`}
             >
-              {lead.lead_score}
+              {score}
             </div>
 
             <div className="min-w-0 flex-1">

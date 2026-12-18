@@ -15,7 +15,6 @@ export type FollowUpLead = {
     website: string | null;
     rating: number | null;
     review_count: number;
-    lead_score: number;
   } | null;
 };
 

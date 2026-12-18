@@ -14,7 +14,6 @@ type SavedRow = {
     website: string | null;
     rating: number | null;
     review_count: number;
-    lead_score: number;
   } | null;
 };
 
@@ -38,7 +37,6 @@ export async function getSaveLead(): Promise<Lead[]> {
       website: b?.website ?? null,
       rating: b?.rating ?? null,
       review_count: b?.review_count ?? 0,
-      lead_score: b?.lead_score ?? 0,
       lat: 0,
       lng: 0,
     };

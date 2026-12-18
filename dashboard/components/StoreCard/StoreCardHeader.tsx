@@ -2,6 +2,7 @@ import type { Lead } from '../LeadMap/types';
 import Icon from './Icon';
 import { ICONS } from './icons';
 import { getBadgeClasses } from './getBadgeClasses';
+import { scoreLead } from '@/lib/scoreLead';
 
 type StoreCardHeaderProps = {
   lead: Lead;
@@ -13,9 +14,9 @@ export default function StoreCardHeader({ lead, onClose }: StoreCardHeaderProps)
   return (
     <div className="flex items-start gap-3">
       <div
-        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-semibold ${getBadgeClasses(lead.lead_score)}`}
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-semibold ${getBadgeClasses(scoreLead(lead))}`}
       >
-        {lead.lead_score}
+        {scoreLead(lead)}
       </div>
       <div className="min-w-0 flex-1">
         <div className="text-[15px] font-semibold leading-tight">{lead.name}</div>

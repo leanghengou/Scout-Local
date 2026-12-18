@@ -1,5 +1,6 @@
 import type { Lead } from '@/components/LeadMap/types';
 import { getBadgeClasses } from '../scoreBadge';
+import { scoreLead } from '@/lib/scoreLead';
 import LeadRowInfo from './LeadRowInfo';
 import LeadRowActions from './LeadRowActions';
 
@@ -13,6 +14,7 @@ type LeadRowProps = {
 export default function LeadRow({ lead, selected, onSelect }: LeadRowProps) {
   // Only show the phone state when the API tells us it's missing.
   const noPhone = lead.phone === null;
+  const score = scoreLead(lead);
 
   return (
     <div
@@ -27,9 +29,9 @@ export default function LeadRow({ lead, selected, onSelect }: LeadRowProps) {
       }`}
     >
       <div
-        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(lead.lead_score)}`}
+        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(score)}`}
       >
-        {lead.lead_score}
+        {score}
       </div>
 
       <LeadRowInfo lead={lead} />

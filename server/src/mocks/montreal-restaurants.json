@@ -1,0 +1,2571 @@
+{
+  "places": [
+    {
+      "id": "ChIJRXSVJa4byUwR6ROf-6y93Dc",
+      "types": [
+        "vietnamese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 523-3466",
+      "formattedAddress": "1355 Rue Sainte-Catherine E, Montréal, QC H2L 2Y9, Canada",
+      "location": {
+        "latitude": 45.5201559,
+        "longitude": -73.5547972
+      },
+      "rating": 3.9,
+      "googleMapsUri": "https://maps.google.com/?cid=4025300717615911913&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 23,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 5:00 – 11:00 PM",
+          "Tuesday: 5:00 – 11:00 PM",
+          "Wednesday: 5:00 – 11:00 PM",
+          "Thursday: 5:00 – 11:00 PM",
+          "Friday: 5:00 – 11:00 PM",
+          "Saturday: 5:00 – 11:00 PM",
+          "Sunday: 5:00 – 11:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T04:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 204,
+      "displayName": {
+        "text": "Restaurant Fantasie",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJ4cr_GsUbyUwRo399zp_mtjA",
+      "types": [
+        "restaurant",
+        "bar",
+        "spanish_restaurant",
+        "european_restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(438) 925-5285",
+      "formattedAddress": "1326 Rue Sainte-Catherine E, Montréal, QC H2L 2H5, Canada",
+      "location": {
+        "latitude": 45.5195261,
+        "longitude": -73.5548811
+      },
+      "rating": 4.7,
+      "googleMapsUri": "https://maps.google.com/?cid=3510246533620400035&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://paella-montreal.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 16,
+              "minute": 30
+            },
+            "close": {
+              "day": 0,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 17,
+              "minute": 30
+            },
+            "close": {
+              "day": 1,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 0,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 0,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 5:30 – 10:00 PM",
+          "Tuesday: 5:00 – 11:00 PM",
+          "Wednesday: 5:00 – 11:00 PM",
+          "Thursday: 5:00 – 11:00 PM",
+          "Friday: 5:00 PM – 12:00 AM",
+          "Saturday: 5:00 PM – 12:00 AM",
+          "Sunday: 4:30 – 10:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T04:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 835,
+      "displayName": {
+        "text": "LA PAELLA",
+        "languageCode": "fr"
+      }
+    },
+    {
+      "id": "ChIJpaT2HSwbyUwRENn5JIWKCrY",
+      "types": [
+        "restaurant",
+        "bistro",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 528-7617",
+      "formattedAddress": "1237 R. Atateken, Montréal, QC H2L 3K9, Canada",
+      "location": {
+        "latitude": 45.5169826,
+        "longitude": -73.5556896
+      },
+      "rating": 4.8,
+      "googleMapsUri": "https://maps.google.com/?cid=13117449169125628176&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://restokeela.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 22,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 5:00 – 10:00 PM",
+          "Wednesday: 5:00 – 10:00 PM",
+          "Thursday: 5:00 – 10:00 PM",
+          "Friday: 5:00 – 10:00 PM",
+          "Saturday: 5:00 – 10:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T03:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 611,
+      "displayName": {
+        "text": "Keela",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJt-gXLa4byUwRuPZ-mcqMJOE",
+      "types": [
+        "italian_restaurant",
+        "family_restaurant",
+        "wine_bar",
+        "cocktail_bar",
+        "pizza_restaurant",
+        "seafood_restaurant",
+        "bar",
+        "american_restaurant",
+        "european_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 529-1319",
+      "formattedAddress": "1453 Rue Sainte-Catherine E, Montréal, QC H2L 2H8, Canada",
+      "location": {
+        "latitude": 45.520728,
+        "longitude": -73.5542722
+      },
+      "rating": 4.1,
+      "googleMapsUri": "https://maps.google.com/?cid=16223246559481886392&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://tororosso.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 23,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: Closed",
+          "Wednesday: 4:00 – 11:00 PM",
+          "Thursday: 4:00 – 11:00 PM",
+          "Friday: 4:00 – 11:00 PM",
+          "Saturday: 4:00 – 11:00 PM",
+          "Sunday: 4:00 – 11:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T04:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 761,
+      "displayName": {
+        "text": "Toro Rosso",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJ5fElXqUbyUwRD9bHXhSOI3g",
+      "types": [
+        "vietnamese_restaurant",
+        "asian_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 524-0101",
+      "formattedAddress": "metro Papineau, 1830 Rue Sainte-Catherine E, Montréal, QC H2K 2H3, Canada",
+      "location": {
+        "latitude": 45.5229284,
+        "longitude": -73.55190569999999
+      },
+      "rating": 3.8,
+      "googleMapsUri": "https://maps.google.com/?cid=8656919126876870159&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 21,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 12:00 – 2:00 PM",
+          "Tuesday: 12:00 – 2:00 PM",
+          "Wednesday: 12:00 – 2:00 PM, 5:00 – 9:00 PM",
+          "Thursday: 12:00 – 2:00 PM, 5:00 – 9:00 PM",
+          "Friday: 12:00 – 2:00 PM, 5:00 – 9:00 PM",
+          "Saturday: 5:00 – 9:00 PM",
+          "Sunday: 5:00 – 9:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T02:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 259,
+      "displayName": {
+        "text": "Pho An Nam Restaurant...fine cuisine asiatique",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJ4zrSJLIbyUwR_SHXqHHI4WY",
+      "types": [
+        "sushi_restaurant",
+        "japanese_izakaya_restaurant",
+        "cocktail_bar",
+        "hawaiian_restaurant",
+        "bar",
+        "american_restaurant",
+        "japanese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 379-3699",
+      "formattedAddress": "1101 Boul. de Maisonneuve E, Montréal, QC H2L 3L2, Canada",
+      "location": {
+        "latitude": 45.5183731,
+        "longitude": -73.5586106
+      },
+      "rating": 4.2,
+      "googleMapsUri": "https://maps.google.com/?cid=7413426852118077949&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://www.leblossom.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 22,
+              "minute": 30
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 5:00 – 10:00 PM",
+          "Wednesday: 5:00 – 10:00 PM",
+          "Thursday: 5:00 – 10:00 PM",
+          "Friday: 5:00 – 10:30 PM",
+          "Saturday: 5:00 – 10:30 PM",
+          "Sunday: 5:00 – 10:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T03:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 1045,
+      "displayName": {
+        "text": "Le Blossom — Village | Sushi & Cocktails à Montréal",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJ0zisza8byUwREdTJfGwLHt0",
+      "types": [
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 529-9624",
+      "formattedAddress": "1470 Rue Sainte-Catherine E, Montréal, QC H2L 2J1, Canada",
+      "location": {
+        "latitude": 45.520841,
+        "longitude": -73.5536769
+      },
+      "rating": 3.8,
+      "googleMapsUri": "https://maps.google.com/?cid=15933185092261368849&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://en.rebelbrasserieurbaine.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 4,
+              "hour": 15,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 15,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 15,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 23,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: Closed",
+          "Wednesday: Closed",
+          "Thursday: 3:00 – 11:00 PM",
+          "Friday: 3:00 – 11:00 PM",
+          "Saturday: 3:00 – 11:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T04:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 271,
+      "displayName": {
+        "text": "Rebel Brasserie Urbaine",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJqV526w0ZyUwRrZIHAVaw-3I",
+      "types": [
+        "african_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 619-9482",
+      "formattedAddress": "1694 Rue Sainte-Catherine E, Montréal, QC H2L 2J4, Canada",
+      "location": {
+        "latitude": 45.522286699999995,
+        "longitude": -73.5524777
+      },
+      "rating": 4.1,
+      "googleMapsUri": "https://maps.google.com/?cid=8285409822909108909&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://restobar30juin.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 1,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 12,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 1,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 12:00 – 10:00 PM",
+          "Tuesday: 12:00 – 10:00 PM",
+          "Wednesday: 12:00 – 11:00 PM",
+          "Thursday: 12:00 – 11:00 PM",
+          "Friday: 12:00 PM – 1:00 AM",
+          "Saturday: 12:00 PM – 1:00 AM",
+          "Sunday: 12:00 – 11:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T04:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 748,
+      "displayName": {
+        "text": "Restaurant 30 Juin",
+        "languageCode": "fr"
+      }
+    },
+    {
+      "id": "ChIJM6w1Ha4byUwR7F6Yx2i4KbE",
+      "types": [
+        "vietnamese_restaurant",
+        "fast_food_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(438) 386-3979",
+      "formattedAddress": "1263 Rue Sainte-Catherine E, Montréal, QC H2L 2H3, Canada",
+      "location": {
+        "latitude": 45.519158999999995,
+        "longitude": -73.555769
+      },
+      "rating": 4.1,
+      "googleMapsUri": "https://maps.google.com/?cid=12765937378923142892&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://www.facebook.com/lamaisondebanhmi",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 21,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 11:00 AM – 9:00 PM",
+          "Tuesday: 11:00 AM – 9:00 PM",
+          "Wednesday: 11:00 AM – 9:00 PM",
+          "Thursday: 11:00 AM – 9:00 PM",
+          "Friday: 11:00 AM – 9:00 PM",
+          "Saturday: 11:00 AM – 9:00 PM",
+          "Sunday: 11:00 AM – 9:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T02:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 363,
+      "displayName": {
+        "text": "La maison de Banh Mi",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJb9bMdLIbyUwR7y0rRXxDZN8",
+      "types": [
+        "pizza_restaurant",
+        "pizza_delivery",
+        "meal_delivery",
+        "food_delivery",
+        "italian_restaurant",
+        "european_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 526-2244",
+      "formattedAddress": "1101 Rue Sainte-Catherine E, Montréal, QC H2L 2G6, Canada",
+      "location": {
+        "latitude": 45.517692,
+        "longitude": -73.5571061
+      },
+      "rating": 4.1,
+      "googleMapsUri": "https://maps.google.com/?cid=16097065169144458735&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://lapiazzetta.ca/restaurants/sainte-catherine/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 0,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 1,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 2,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 3,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 4,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 6,
+              "hour": 0,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 0,
+              "hour": 0,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 11:30 AM – 10:00 PM",
+          "Tuesday: 11:30 AM – 10:00 PM",
+          "Wednesday: 11:30 AM – 10:00 PM",
+          "Thursday: 11:30 AM – 10:30 PM",
+          "Friday: 11:30 AM – 12:00 AM",
+          "Saturday: 11:30 AM – 12:00 AM",
+          "Sunday: 11:30 AM – 10:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T03:30:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 1570,
+      "displayName": {
+        "text": "Restaurant La Piazzetta Sainte-Catherine",
+        "languageCode": "fr"
+      }
+    },
+    {
+      "id": "ChIJgYd3N6YbyUwRsLB6vXrfe80",
+      "types": [
+        "mexican_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(438) 410-2278",
+      "formattedAddress": "1371 Rue Sainte-Catherine E, Montréal, QC H2L 2H7, Canada",
+      "location": {
+        "latitude": 45.5202886,
+        "longitude": -73.55465749999999
+      },
+      "rating": 4.3,
+      "googleMapsUri": "https://maps.google.com/?cid=14806673918168576176&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://chilangataqueria.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 21,
+              "minute": 30
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 4:00 – 9:00 PM",
+          "Tuesday: 4:00 – 9:00 PM",
+          "Wednesday: 4:00 – 9:00 PM",
+          "Thursday: 4:00 – 9:00 PM",
+          "Friday: 4:00 – 9:00 PM",
+          "Saturday: 11:00 AM – 9:30 PM",
+          "Sunday: 11:00 AM – 9:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T02:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 670,
+      "displayName": {
+        "text": "Chilanga Taquería",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJAS669LEbyUwRSBH_z_aMQgU",
+      "types": [
+        "vietnamese_restaurant",
+        "pub",
+        "bar",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 439-7006",
+      "formattedAddress": "1201 Boul. de Maisonneuve E, Montréal, QC H2X 2A1, Canada",
+      "location": {
+        "latitude": 45.519204599999995,
+        "longitude": -73.55783389999999
+      },
+      "rating": 4.3,
+      "googleMapsUri": "https://maps.google.com/?cid=379020310331986248&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://leredtiger.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 1,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 23,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 5:00 – 10:00 PM",
+          "Tuesday: 5:00 – 10:00 PM",
+          "Wednesday: 5:00 – 10:00 PM",
+          "Thursday: 5:00 – 10:00 PM",
+          "Friday: 5:00 – 11:00 PM",
+          "Saturday: 5:00 – 11:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T03:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 1449,
+      "displayName": {
+        "text": "Le Red Tiger — Le Village | Restaurant vietnamien à Montréal",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJW47qfa0byUwR1v--PAxCapo",
+      "types": [
+        "vietnamese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 849-0429",
+      "formattedAddress": "1280 Rue Saint-André, Montréal, QC H2L 3S9, Canada",
+      "location": {
+        "latitude": 45.5160556,
+        "longitude": -73.5576028
+      },
+      "rating": 4.4,
+      "googleMapsUri": "https://maps.google.com/?cid=11126778449698422742&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://www.cafesaigon.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 3,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 4,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 21,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 21,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 21,
+              "minute": 30
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 5:00 – 9:00 PM",
+          "Wednesday: 11:30 AM – 2:00 PM, 5:00 – 9:00 PM",
+          "Thursday: 11:30 AM – 2:00 PM, 5:00 – 9:00 PM",
+          "Friday: 5:00 – 9:30 PM",
+          "Saturday: 5:00 – 9:30 PM",
+          "Sunday: Closed"
+        ],
+        "nextCloseTime": "2026-12-18T02:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 1057,
+      "displayName": {
+        "text": "Café Saigon",
+        "languageCode": "fr"
+      }
+    },
+    {
+      "id": "ChIJ43l7SIEbyUwR3QT1XXMQhbc",
+      "types": [
+        "mexican_restaurant",
+        "latin_american_restaurant",
+        "taco_restaurant",
+        "meal_takeaway",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(438) 531-9066",
+      "formattedAddress": "959 Bd René-Lévesque E, Montréal, QC H2L 4R2, Canada",
+      "location": {
+        "latitude": 45.5158155,
+        "longitude": -73.5557808
+      },
+      "rating": 4.5,
+      "googleMapsUri": "https://maps.google.com/?cid=13223993968526951645&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://www.morenamiamtl.com/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 0,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 16,
+              "minute": 30
+            },
+            "close": {
+              "day": 3,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 16,
+              "minute": 30
+            },
+            "close": {
+              "day": 4,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 16,
+              "minute": 30
+            },
+            "close": {
+              "day": 5,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 6,
+              "hour": 23,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: Closed",
+          "Wednesday: 4:30 – 11:00 PM",
+          "Thursday: 4:30 – 11:00 PM",
+          "Friday: 4:30 – 11:00 PM",
+          "Saturday: 11:30 AM – 11:00 PM",
+          "Sunday: 11:30 AM – 10:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T04:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 543,
+      "displayName": {
+        "text": "Morena Mía Mtl",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJXdIug0MbyUwRZPfxfOX9Yb4",
+      "types": [
+        "hamburger_restaurant",
+        "american_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 527-7773",
+      "formattedAddress": "1302 Rue Sainte-Catherine E, Montréal, QC H2L 2H5, Canada",
+      "location": {
+        "latitude": 45.5193033,
+        "longitude": -73.555246
+      },
+      "rating": 4.1,
+      "googleMapsUri": "https://maps.google.com/?cid=13718525102032811876&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://notreboeufdegrace.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 0,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 0,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 0,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 11:00 AM – 11:00 PM",
+          "Tuesday: 11:00 AM – 11:00 PM",
+          "Wednesday: 11:00 AM – 11:00 PM",
+          "Thursday: 11:00 AM – 12:00 AM",
+          "Friday: 11:00 AM – 12:00 AM",
+          "Saturday: 11:00 AM – 12:00 AM",
+          "Sunday: 11:00 AM – 10:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T05:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 1366,
+      "displayName": {
+        "text": "Notre-Boeuf-De-Grâce",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJ8duDIa4byUwRMXZhuR4OaHo",
+      "types": [
+        "indian_restaurant",
+        "diner",
+        "wine_bar",
+        "meal_delivery",
+        "food_delivery",
+        "meal_takeaway",
+        "bar",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 523-6464",
+      "formattedAddress": "1329 Rue Sainte-Catherine E, Montréal, QC H2L 2H4, Canada",
+      "location": {
+        "latitude": 45.5198605,
+        "longitude": -73.5550849
+      },
+      "rating": 4.1,
+      "googleMapsUri": "https://maps.google.com/?cid=8820315395327096369&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://tablamtl.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 2,
+              "hour": 14,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 3,
+              "hour": 14,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 4,
+              "hour": 14,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 11,
+              "minute": 30
+            },
+            "close": {
+              "day": 5,
+              "hour": 14,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 23,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 23,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 11:30 AM – 2:30 PM, 5:00 – 10:30 PM",
+          "Wednesday: 11:30 AM – 2:30 PM, 5:00 – 10:30 PM",
+          "Thursday: 11:30 AM – 2:30 PM, 5:00 – 10:30 PM",
+          "Friday: 11:30 AM – 2:30 PM, 5:00 – 11:00 PM",
+          "Saturday: 4:00 – 11:00 PM",
+          "Sunday: 4:00 – 11:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T03:30:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 587,
+      "displayName": {
+        "text": "Restaurant Tabla",
+        "languageCode": "fr"
+      }
+    },
+    {
+      "id": "ChIJlZk45bIbyUwReeyeDkJ_hiI",
+      "types": [
+        "chinese_restaurant",
+        "chinese_noodle_restaurant",
+        "cantonese_restaurant",
+        "meal_delivery",
+        "food_delivery",
+        "chicken_restaurant",
+        "meal_takeaway",
+        "asian_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 844-3688",
+      "formattedAddress": "845 Rue Sainte-Catherine E R-203, Montréal, QC H2L 4L8, Canada",
+      "location": {
+        "latitude": 45.515952,
+        "longitude": -73.5586843
+      },
+      "rating": 3.3,
+      "googleMapsUri": "https://maps.google.com/?cid=2487815765858643065&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://tikiming.com/?utm_source=G&utm_medium=LPM&utm_campaign=MTY",
+      "regularOpeningHours": {
+        "openNow": false,
+        "periods": [
+          {
+            "open": {
+              "day": 1,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 18,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 11:00 AM – 6:00 PM",
+          "Tuesday: 11:00 AM – 6:00 PM",
+          "Wednesday: 11:00 AM – 6:00 PM",
+          "Thursday: 11:00 AM – 6:00 PM",
+          "Friday: 11:00 AM – 6:00 PM",
+          "Saturday: 11:00 AM – 5:00 PM",
+          "Sunday: Closed"
+        ],
+        "nextOpenTime": "2026-12-18T16:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 78,
+      "displayName": {
+        "text": "Tiki-Ming",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJV4Q3WLEbyUwRMNOlrn0hCdk",
+      "types": [
+        "japanese_restaurant",
+        "sushi_restaurant",
+        "meal_takeaway",
+        "chinese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 528-8228",
+      "formattedAddress": "1799 R. Atateken, Montréal, QC H2L 3L7, Canada",
+      "location": {
+        "latitude": 45.519574,
+        "longitude": -73.561362
+      },
+      "rating": 4.5,
+      "googleMapsUri": "https://maps.google.com/?cid=15639068004705489712&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://uchiresto.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 21,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 21,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 21,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 21,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 11,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 14,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 22,
+              "minute": 30
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: Closed",
+          "Tuesday: 11:00 AM – 2:00 PM, 5:00 – 9:30 PM",
+          "Wednesday: 11:00 AM – 2:00 PM, 5:00 – 9:30 PM",
+          "Thursday: 11:00 AM – 2:00 PM, 5:00 – 9:30 PM",
+          "Friday: 11:00 AM – 2:00 PM, 5:00 – 10:30 PM",
+          "Saturday: 5:00 – 10:30 PM",
+          "Sunday: 5:00 – 9:30 PM"
+        ],
+        "nextCloseTime": "2026-12-18T02:30:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 977,
+      "displayName": {
+        "text": "Uchi",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJl_6uykwayUwRIkBqUxNStqk",
+      "types": [
+        "mediterranean_restaurant",
+        "family_restaurant",
+        "moroccan_restaurant",
+        "vegetarian_restaurant",
+        "halal_restaurant",
+        "middle_eastern_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 842-3717",
+      "formattedAddress": "361 Rue Émery, Montréal, QC H2X 1J2, Canada",
+      "location": {
+        "latitude": 45.5148022,
+        "longitude": -73.5636565
+      },
+      "rating": 4.2,
+      "googleMapsUri": "https://maps.google.com/?cid=12229052081128488994&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "http://mentheetcouscous.ca/",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 22,
+              "minute": 30
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 0,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 16,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 0,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 4:00 – 10:30 PM",
+          "Tuesday: 4:00 – 10:30 PM",
+          "Wednesday: 4:00 – 10:30 PM",
+          "Thursday: 4:00 – 10:30 PM",
+          "Friday: 4:00 PM – 12:00 AM",
+          "Saturday: 4:00 PM – 12:00 AM",
+          "Sunday: 4:00 – 10:30 PM"
+        ],
+        "nextCloseTime": "2026-12-18T03:30:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 2384,
+      "displayName": {
+        "text": "Menthe et couscous",
+        "languageCode": "en"
+      }
+    },
+    {
+      "id": "ChIJCZnTCQcbyUwRGDhLYektRNc",
+      "types": [
+        "restaurant",
+        "tapas_restaurant",
+        "cocktail_bar",
+        "bar",
+        "spanish_restaurant",
+        "european_restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "nationalPhoneNumber": "(514) 392-3608",
+      "formattedAddress": "250 Boul. René-Lévesque Ouest, Montréal, QC H2Z 1M1, Canada",
+      "location": {
+        "latitude": 45.505980799999996,
+        "longitude": -73.5638436
+      },
+      "rating": 4.3,
+      "googleMapsUri": "https://maps.google.com/?cid=15511573496953780248&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "websiteUri": "https://www.restaurantlapalma.ca/?lang=en",
+      "regularOpeningHours": {
+        "openNow": true,
+        "periods": [
+          {
+            "open": {
+              "day": 0,
+              "hour": 7,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 12,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 0,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 0,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 6,
+              "minute": 30
+            },
+            "close": {
+              "day": 1,
+              "hour": 11,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 1,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 1,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 6,
+              "minute": 30
+            },
+            "close": {
+              "day": 2,
+              "hour": 11,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 2,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 2,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 6,
+              "minute": 30
+            },
+            "close": {
+              "day": 3,
+              "hour": 11,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 3,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 3,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 6,
+              "minute": 30
+            },
+            "close": {
+              "day": 4,
+              "hour": 11,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 4,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 4,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 6,
+              "minute": 30
+            },
+            "close": {
+              "day": 5,
+              "hour": 11,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 5,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 5,
+              "hour": 22,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 7,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 12,
+              "minute": 0
+            }
+          },
+          {
+            "open": {
+              "day": 6,
+              "hour": 17,
+              "minute": 0
+            },
+            "close": {
+              "day": 6,
+              "hour": 22,
+              "minute": 0
+            }
+          }
+        ],
+        "weekdayDescriptions": [
+          "Monday: 6:30 – 11:00 AM, 5:00 – 10:00 PM",
+          "Tuesday: 6:30 – 11:00 AM, 5:00 – 10:00 PM",
+          "Wednesday: 6:30 – 11:00 AM, 5:00 – 10:00 PM",
+          "Thursday: 6:30 – 11:00 AM, 5:00 – 10:00 PM",
+          "Friday: 6:30 – 11:00 AM, 5:00 – 10:00 PM",
+          "Saturday: 7:00 AM – 12:00 PM, 5:00 – 10:00 PM",
+          "Sunday: 7:00 AM – 12:00 PM, 5:00 – 10:00 PM"
+        ],
+        "nextCloseTime": "2026-12-18T03:00:00Z"
+      },
+      "businessStatus": "OPERATIONAL",
+      "userRatingCount": 51,
+      "displayName": {
+        "text": "La Palma",
+        "languageCode": "en"
+      }
+    }
+  ]
+}

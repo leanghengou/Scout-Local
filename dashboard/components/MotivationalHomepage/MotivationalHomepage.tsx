@@ -2,33 +2,67 @@
 
 import { useState } from 'react';
 import type { City } from '@/app/action/getCities';
+import type { Industry } from '@/app/action/getIndustries';
 
 // Top bar for the home page: market dropdown, industry filters, search and the user's greeting.
-// The cities and the selected city live in the parent page; this only renders them.
-
-const INDUSTRIES = [
-  { label: 'All industries', count: 192 },
-  { label: 'Hair salons', count: 42 },
-  { label: 'Bike shops', count: 24 },
-  { label: 'Restaurants', count: 58 },
-  { label: 'Electronics', count: 31 },
-  { label: 'Fashion', count: 37 },
-];
+// The cities, industries and selected filters live in the parent page; this only renders them.
 
 const GREETING = 'Hey there';
+
+// One industry filter chip: label and count. Same styles as before the counts came from the database.
+function IndustryChip({
+  label,
+  count,
+  active,
+  onClick,
+}: {
+  label: string;
+  count: number;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`flex h-[33px] shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors ${
+        active
+          ? 'border-[#1f7a72] bg-[#1f7a72] text-white'
+          : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50'
+      }`}
+    >
+      {label}
+      <span
+        className={`rounded px-1.5 text-[11px] font-semibold leading-5 ${
+          active ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-500'
+        }`}
+      >
+        {count}
+      </span>
+    </button>
+  );
+}
 
 export default function MotivationalHomepage({
   cities,
   citiesError,
   selectedCity,
   onSelectCity,
+  industries,
+  industryTotal,
+  selectedIndustry,
+  onSelectIndustry,
 }: {
   cities: City[];
   citiesError: boolean;
   selectedCity: City | null;
   onSelectCity: (city: City) => void;
+  industries: Industry[];
+  industryTotal: number;
+  // Industry id to filter by, or null for All industries.
+  selectedIndustry: number | null;
+  onSelectIndustry: (industryId: number | null) => void;
 }) {
-  const [activeIndustry, setActiveIndustry] = useState('Hair salons');
   const [cityMenuOpen, setCityMenuOpen] = useState(false);
 
   function selectCity(city: City) {
@@ -87,30 +121,21 @@ export default function MotivationalHomepage({
       <div className="h-6 w-px shrink-0 bg-neutral-200" />
 
       <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
-        {INDUSTRIES.map((industry) => {
-          const active = industry.label === activeIndustry;
-          return (
-            <button
-              key={industry.label}
-              type="button"
-              onClick={() => setActiveIndustry(industry.label)}
-              className={`flex h-[33px] shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors ${
-                active
-                  ? 'border-[#1f7a72] bg-[#1f7a72] text-white'
-                  : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50'
-              }`}
-            >
-              {industry.label}
-              <span
-                className={`rounded px-1.5 text-[11px] font-semibold leading-5 ${
-                  active ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-500'
-                }`}
-              >
-                {industry.count}
-              </span>
-            </button>
-          );
-        })}
+        <IndustryChip
+          label="All industries"
+          count={industryTotal}
+          active={selectedIndustry === null}
+          onClick={() => onSelectIndustry(null)}
+        />
+        {industries.map((industry) => (
+          <IndustryChip
+            key={industry.id}
+            label={industry.name}
+            count={industry.count}
+            active={industry.id === selectedIndustry}
+            onClick={() => onSelectIndustry(industry.id)}
+          />
+        ))}
 
         <button
           type="button"

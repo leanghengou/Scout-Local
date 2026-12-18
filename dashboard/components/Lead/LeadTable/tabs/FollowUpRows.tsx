@@ -1,6 +1,7 @@
 import type { FollowUpLead } from '@/app/action/followUps';
 import SaveButton from '../../SaveButton';
 import { getBadgeClasses } from '../../scoreBadge';
+import { scoreLead } from '@/lib/scoreLead';
 
 function PhoneIcon() {
   return (
@@ -37,7 +38,7 @@ export default function FollowUpRows({ items, onSelect }: FollowUpRowsProps) {
     <>
       {items.map((item) => {
         const business = item.business;
-        const score = business?.lead_score ?? 0;
+        const score = business ? scoreLead(business) : 0;
         const when = whenLabel(item.follow_up_date);
 
         return (

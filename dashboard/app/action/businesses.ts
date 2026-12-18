@@ -6,7 +6,10 @@ export type BusinessRow = {
   name: string;
   address: string | null;
   phone: string | null;
-  lead_score: number;
+  website: string | null;
+  rating: number | null;
+  review_count: number;
+  has_hours: boolean;
   lead_id: string | null; // user_leads.id, passed to the call thread route
   status: string; // user_leads.status: not_contacted | called | interested | not_interested | closed
   call_count: number;

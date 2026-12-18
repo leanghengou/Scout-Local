@@ -8,11 +8,14 @@ export type Lead = {
   website: string | null;
   rating: number | null;
   review_count: number;
-  lead_score: number;
   lat: number;
   lng: number;
   // Optional until the API provides them. Missing = unknown, so nothing is shown.
   phone?: string | null;
+  // The business's industry (industries.id), used by the industry chips to filter leads.
+  industry_id?: number | null;
+  // True if the business has opening hours. Only GET /api/businesses returns it. Used by scoreLead.
+  has_hours?: boolean | null;
   status?: LeadStatus;
   // Opening and closing time as "HH:MM". Not stored yet, so they're usually missing.
   open_time?: string | null;

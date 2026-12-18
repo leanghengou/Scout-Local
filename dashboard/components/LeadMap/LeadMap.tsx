@@ -10,6 +10,7 @@ import { MapContainer, Marker } from 'react-leaflet';
 import type { Lead, LeadStatus } from './types';
 import { LEGEND } from './colors';
 import { scoreIcon } from './scoreIcon';
+import { scoreLead } from '@/lib/scoreLead';
 import Basemap from './Basemap';
 import MapResize from './MapResize';
 import LeadPopup from './LeadPopup';
@@ -63,7 +64,7 @@ export default function LeadMap({
           <Marker
             key={lead.google_place_id}
             position={[lead.lat, lead.lng]}
-            icon={scoreIcon(lead.lead_score, lead.called, lead.status)}
+            icon={scoreIcon(scoreLead(lead), lead.called, lead.status)}
             eventHandlers={pinEventHandlers}
             ref={(marker) => {
               if (marker) markers.current.set(lead.google_place_id, marker);
