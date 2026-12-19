@@ -15,12 +15,17 @@ export default function ZoneToolbar({
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
   }
 
+  function pick(next: ZoneShape) {
+    console.log(`[zone] shape switched: ${shape} → ${next}`);
+    onShapeChange(next);
+  }
+
   return (
     <div className="flex items-center gap-1 rounded-lg border border-neutral-200 bg-white p-1 text-[13px] shadow-sm">
-      <ShapeButton label="Circle" active={shape === 'circle'} onClick={() => onShapeChange('circle')}>
+      <ShapeButton label="Circle" active={shape === 'circle'} onClick={() => pick('circle')}>
         <circle cx="12" cy="12" r="9" />
       </ShapeButton>
-      <ShapeButton label="Square" active={shape === 'square'} onClick={() => onShapeChange('square')}>
+      <ShapeButton label="Square" active={shape === 'square'} onClick={() => pick('square')}>
         <rect x="4" y="4" width="16" height="16" />
       </ShapeButton>
       <span className="mx-1 h-5 w-px bg-neutral-200" />

@@ -15,6 +15,8 @@ import {
   beginHorizontalResize,
   lengthKm,
   lengthLabel,
+  logZone,
+  maxRadius,
   measure,
   offsets,
 } from './zoneGeometry';
@@ -52,6 +54,7 @@ export default function ZoneCircle({
   const map = useMapEvents({
     mousedown(e) {
       if (tool !== 'zone') return;
+      logZone('draw started', shape, e.latlng, 0);
       previous.current = { center, radius };
       map.dragging.disable();
       setCenter(e.latlng);
@@ -61,8 +64,11 @@ export default function ZoneCircle({
     mousemove(e) {
       if (!drawing || !center) return;
       // No button held: the release was missed, so finish the drawing instead of following the pointer.
-      if (e.originalEvent.buttons === 0) return endDrawing(map, setDrawing, previous, onDrawn);
-      setRadius(measure(shape, center, e.latlng, map));
+      if (e.originalEvent.buttons === 0) {
+        logZone('drawn', shape, center, radius);
+        return endDrawing(map, setDrawing, previous, onDrawn);
+      }
+      setRadius(Math.min(maxRadius(shape), measure(shape, center, e.latlng, map)));
     },
     mouseup() {
       if (drawing) endDrawing(map, setDrawing, previous, onDrawn);
@@ -70,12 +76,16 @@ export default function ZoneCircle({
   });
 
   // A release anywhere on the page ends the drawing, not only one over the map.
+  // This runs before the map's own mouseup, so the "drawn" log is written here, once.
   useEffect(() => {
     if (!drawing) return;
-    const release = () => endDrawing(map, setDrawing, previous, onDrawn);
+    const release = () => {
+      logZone('drawn', shape, center, radius);
+      endDrawing(map, setDrawing, previous, onDrawn);
+    };
     window.addEventListener('mouseup', release, true);
     return () => window.removeEventListener('mouseup', release, true);
-  }, [drawing, map, onDrawn]);
+  }, [drawing, map, onDrawn, shape, center, radius]);
 
   // Escape: while drawing, cancel back to the zone from before; otherwise remove the zone.
   // Capture phase: Leaflet stops Escape when a popup is open (it closes the popup), so a
@@ -85,9 +95,11 @@ export default function ZoneCircle({
       if (event.key !== 'Escape') return;
       map.dragging.enable();
       if (drawing && previous.current) {
+        logZone('cancelled (Escape): back to the zone before', shape, previous.current.center, previous.current.radius);
         setCenter(previous.current.center);
         setRadius(previous.current.radius);
       } else {
+        if (center) logZone('cleared (Escape / Cancel)', shape, center, radius);
         setCenter(null);
         setRadius(0);
       }
@@ -96,7 +108,7 @@ export default function ZoneCircle({
     }
     window.addEventListener('keydown', handleKey, true);
     return () => window.removeEventListener('keydown', handleKey, true);
-  }, [map, drawing, setCenter, setRadius]);
+  }, [map, drawing, setCenter, setRadius, shape, center, radius]);
 
   // Crosshair while drawing a zone; the default cursor otherwise.
   useEffect(() => {
@@ -182,14 +194,22 @@ export default function ZoneCircle({
             position={center}
             icon={CENTRE_HANDLE}
             draggable
-            eventHandlers={{ drag: (e) => setCenter((e.target as L.Marker).getLatLng()) }}
+            eventHandlers={{
+              drag: (e) => setCenter((e.target as L.Marker).getLatLng()),
+              dragend: (e) => logZone('moved', 'circle', (e.target as L.Marker).getLatLng(), radius),
+            }}
           />
           {/* Side handle, not draggable: a draggable marker follows the pointer while React snaps it back
               to the edge, which made it flicker. Press and drag sideways to resize instead. */}
           <Marker
             position={geometry.edge}
             icon={EDGE_HANDLE}
-            eventHandlers={{ mousedown: (e) => beginHorizontalResize(e, map, radius, setRadius) }}
+            eventHandlers={{
+              mousedown: (e) =>
+                beginHorizontalResize(e, map, radius, maxRadius('circle'), setRadius, (r) =>
+                  logZone('resized', 'circle', center, r),
+                ),
+            }}
           />
           <Marker position={geometry.edge} icon={lengthLabel(lengthKm('circle', radius))} interactive={false} />
         </>

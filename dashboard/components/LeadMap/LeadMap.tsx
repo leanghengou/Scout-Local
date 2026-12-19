@@ -31,10 +31,13 @@ export default function LeadMap({
   leads,
   onCalled,
   selectedCity,
+  onZoneScanned,
 }: {
   leads: Lead[];
   onCalled: (businessId: string, status: LeadStatus) => void;
   selectedCity: City | null;
+  // Runs after a zone scan, so the page reloads its leads (new pins appear).
+  onZoneScanned?: () => void;
 }) {
   // Leaflet marker per lead, so the list can open a lead's popup.
   const markers = useRef(new Map<string, LeafletMarker>());
@@ -108,7 +111,12 @@ export default function LeadMap({
       {/* Zone panel at the top-right, once a zone exists */}
       {zone.center && (
         <div className="absolute bottom-5 right-2 top-5 z-[1000] w-[360px] max-w-full">
-          <ZonePanel zone={zone} onClose={zone.clear} />
+          <ZonePanel
+            zone={zone}
+            cityId={selectedCity?.id ?? null}
+            onClose={zone.clear}
+            onScanned={onZoneScanned}
+          />
         </div>
       )}
 

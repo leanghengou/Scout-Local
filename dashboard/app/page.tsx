@@ -56,7 +56,12 @@ export default function Home() {
           <div className="flex min-h-0 min-w-0 flex-1 gap-4 p-4">
             <div className="relative isolate min-w-0 flex-1 overflow-hidden rounded-2xl border border-neutral-200">
               {error && <p>{error}</p>}
-              <LeadMap leads={visibleLeads} onCalled={onCalled} selectedCity={selectedCity} />
+              <LeadMap
+                leads={visibleLeads}
+                onCalled={onCalled}
+                selectedCity={selectedCity}
+                onZoneScanned={onMarketAdded}
+              />
             </div>
             <div className="flex min-h-0 w-[440px] shrink-0 flex-col">
               <Suspense fallback={null}>

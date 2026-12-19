@@ -39,20 +39,18 @@ async function findBusinesses(keywords, city, count, cityId, industryId) {
 }
 
 
+// Inserts new businesses and skips ones already stored. With ignoreDuplicates the upsert is
+// ON CONFLICT DO NOTHING, so .select('id') returns only the rows actually inserted.
 async function saveBusinesses(rows) {
   if (rows.length === 0) return 0;
-  const { data: existing, error: checkError } = await supabaseAdmin
-    .from('businesses')
-    .select('google_place_id')
-    .in('google_place_id', rows.map((row) => row.google_place_id));
-  if (checkError) throw new HttpError(500, 'Could not check businesses');
 
-  const { error } = await supabaseAdmin
+  const { data, error } = await supabaseAdmin
     .from('businesses')
-    .upsert(rows, { onConflict: 'google_place_id', ignoreDuplicates: true });
+    .upsert(rows, { onConflict: 'google_place_id', ignoreDuplicates: true })
+    .select('id');
   if (error) throw new HttpError(500, 'Could not save businesses');
 
-  return rows.length - existing.length;
+  return data.length;
 }
 
 

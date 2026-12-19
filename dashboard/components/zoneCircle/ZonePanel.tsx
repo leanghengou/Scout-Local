@@ -2,22 +2,67 @@
 
 import { useState, type AnimationEvent } from 'react';
 import { useMarketIndustries } from '../MarketSearchPopup/functions/useMarketIndustries';
+import { zoneScan } from '@/app/action/zoneScan';
 import type { Zone } from './useZone';
+import { MAX_SIZE_KM } from './zoneGeometry';
 import './ZonePanel.css';
 
 const MIN_KM = 0.2;
-const MAX_KM = 2;
+const MAX_KM = MAX_SIZE_KM; // same 3 km limit as drawing and the side handle
 const COUNT_OPTIONS = [20, 40, 60] as const;
 
 // Side panel for the drawn zone: radius, business types, count, and the scan button.
 // Opens and closes with the same slide as the lead detail panel.
-export default function ZonePanel({ zone, onClose }: { zone: Zone; onClose: () => void }) {
+// cityId: the city the map is on (the scan saves businesses under it).
+// onScanned: runs after a scan, so the page can reload its leads and pins.
+export default function ZonePanel({
+  zone,
+  cityId,
+  onClose,
+  onScanned,
+}: {
+  zone: Zone;
+  cityId: number | null;
+  onClose: () => void;
+  onScanned?: () => void;
+}) {
   const { industries, loading, error } = useMarketIndustries();
   const [selected, setSelected] = useState<number[]>([]);
   const [count, setCount] = useState<(typeof COUNT_OPTIONS)[number]>(20);
   const [closing, setClosing] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const [scanMessage, setScanMessage] = useState<string | null>(null);
 
   if (!zone.center) return null;
+
+  // One request per ticked business type, one after another, using its search term as the keyword.
+  async function handleScan() {
+    if (!zone.center || !cityId || selected.length === 0) return;
+    // The server searches only inside this zone. radius is a circle's radius, or half a square's side.
+    const area = { lat: zone.center.lat, lng: zone.center.lng, radius: zone.radius, shape: zone.shape };
+
+    setScanning(true);
+    setScanMessage(null);
+    let found = 0;
+    let added = 0;
+    try {
+      for (const industry of industries.filter((i) => selected.includes(i.id))) {
+        const input = { city_id: cityId, industry_id: industry.id, keywords: [industry.search_term], count, area };
+        console.log('[zone] scan request', industry.name, input);
+        const result = await zoneScan(input);
+        console.log('[zone] scan result', industry.name, result);
+        found += result.found;
+        added += result.added;
+      }
+      setScanMessage(`Found ${found}, added ${added} new`);
+    } catch (err) {
+      console.error('[zone] scan failed', err);
+      setScanMessage(err instanceof Error ? err.message : 'Scan failed');
+    } finally {
+      setScanning(false);
+      onScanned?.();
+    }
+  }
 
   // A square's side is twice its stored half-side radius; the panel shows and sets the side.
   const factor = zone.shape === 'square' ? 2 : 1;
@@ -122,15 +167,17 @@ export default function ZonePanel({ zone, onClose }: { zone: Zone; onClose: () =
           </select>
         </div>
 
-        {/* No zone scan endpoint yet: the button is shown, and it stays disabled until one exists. */}
+        {/* Needs a city and at least one business type; disabled while a scan runs. */}
         <button
           type="button"
-          disabled
-          title={`Zone scans are not connected yet (${selected.length} types, ${count} each)`}
+          onClick={handleScan}
+          disabled={!cityId || selected.length === 0 || scanning}
+          title={selected.length === 0 ? 'Pick at least one business type' : undefined}
           className="w-full rounded-lg bg-neutral-900 py-2 text-sm font-medium text-white disabled:opacity-40"
         >
-          Scan this zone
+          {scanning ? 'Scanning…' : 'Scan this zone'}
         </button>
+        {scanMessage && <p className="text-center text-xs text-neutral-500">{scanMessage}</p>}
       </div>
     </div>
   );

@@ -14,6 +14,8 @@ import {
   beginHorizontalResize,
   lengthKm,
   lengthLabel,
+  logZone,
+  maxRadius,
   squareBounds,
 } from './zoneGeometry';
 
@@ -79,13 +81,21 @@ export default function ZoneSquare({ zone, tool, drawing }: { zone: Zone; tool: 
             position={center}
             icon={CENTRE_HANDLE}
             draggable
-            eventHandlers={{ drag: (e) => setCenter((e.target as L.Marker).getLatLng()) }}
+            eventHandlers={{
+              drag: (e) => setCenter((e.target as L.Marker).getLatLng()),
+              dragend: (e) => logZone('moved', 'square', (e.target as L.Marker).getLatLng(), radius),
+            }}
           />
           {/* Side handle, not draggable (that made it flicker): press and drag sideways to resize. */}
           <Marker
             position={edge}
             icon={EDGE_HANDLE}
-            eventHandlers={{ mousedown: (e) => beginHorizontalResize(e, map, radius, setRadius) }}
+            eventHandlers={{
+              mousedown: (e) =>
+                beginHorizontalResize(e, map, radius, maxRadius('square'), setRadius, (r) =>
+                  logZone('resized', 'square', center, r),
+                ),
+            }}
           />
           <Marker position={edge} icon={lengthLabel(lengthKm('square', radius))} interactive={false} />
         </>
