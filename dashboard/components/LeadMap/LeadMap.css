@@ -1,0 +1,46 @@
+/* Zoom buttons sit at the bottom-left, just above the "Lead score" legend,
+   and line up with its left edge (legend: bottom 16px, left 16px, about 34px tall). */
+.lead-map .leaflet-bottom.leaflet-left {
+  bottom: 50px;
+  left: 6px;
+}
+
+/* Hide the attribution strip (bottom-right). The control still exists, only it isn't shown. */
+.lead-map .leaflet-control-attribution {
+  display: none;
+}
+
+/* Zoom buttons styled like the Move/Zone toolbar: white card, light grey border,
+   soft shadow, rounded 32px buttons. Replaces Leaflet's dark border and shadow. */
+.lead-map .leaflet-control-zoom.leaflet-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e5e5e5; /* neutral-200 */
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); /* shadow-sm */
+}
+
+.lead-map .leaflet-control-zoom.leaflet-bar a {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  font-size: 18px;
+  color: #737373; /* neutral-500 */
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  transition: background-color 150ms, color 150ms;
+}
+
+.lead-map .leaflet-control-zoom.leaflet-bar a:hover {
+  background: #f5f5f5; /* neutral-100 */
+  color: #171717; /* neutral-900 */
+}
+
+.lead-map .leaflet-control-zoom.leaflet-bar a.leaflet-disabled {
+  color: #d4d4d4; /* neutral-300 */
+  background: transparent;
+}

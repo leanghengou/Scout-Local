@@ -26,7 +26,6 @@ export default function Basemap() {
     map.whenReady(() => {
       if (cancelled) return;
       layer = maplibreGL({ style: BASEMAP_STYLE }).addTo(map);
-      map.attributionControl.addAttribution('&copy; OpenStreetMap contributors');
     });
 
     return () => {

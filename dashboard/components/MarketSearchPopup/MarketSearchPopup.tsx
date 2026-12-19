@@ -1,5 +1,4 @@
 'use client';
-
 import { createPortal } from 'react-dom';
 import type { ScanRequest } from '@/app/action/scanMarket';
 import './custom.css';

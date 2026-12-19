@@ -1,0 +1,27 @@
+/* Zone panel: same slide-in and slide-out as the lead detail panel. */
+
+@keyframes zone-panel-slide {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes zone-panel-slide-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.zone-panel-slide {
+  animation: zone-panel-slide 500ms ease-in-out;
+}
+
+/* Close: slide out and stay off-screen until the panel is removed. */
+.zone-panel-slide-out {
+  animation: zone-panel-slide-out 500ms ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zone-panel-slide,
+  .zone-panel-slide-out {
+    animation: none;
+  }
+}

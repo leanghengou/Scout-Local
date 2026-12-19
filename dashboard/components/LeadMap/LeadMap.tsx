@@ -3,10 +3,11 @@
 import 'leaflet/dist/leaflet.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './LeadPin.css';
+import './LeadMap.css';
 import { useRef } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { Marker as LeafletMarker } from 'leaflet';
-import { MapContainer, Marker } from 'react-leaflet';
+import { MapContainer, Marker, ZoomControl } from 'react-leaflet';
 import type { Lead, LeadStatus } from './types';
 import { LEGEND } from './colors';
 import { scoreIcon } from './scoreIcon';
@@ -19,6 +20,12 @@ import FocusSelectedLead from './FocusSelectedLead';
 import FlyToCity from './FlyToCity';
 import LeadDetail from '../LeadDetail/LeadDetail';
 import type { City } from '@/app/action/getCities';
+import ZoneCircle from '../zoneCircle/zoneCircle';
+import MapToolbar from '../zoneCircle/MapToolbar';
+import { useMapTool } from '../zoneCircle/useMapTool';
+import { useZone } from '../zoneCircle/useZone';
+import ZoneToolbar from '../zoneCircle/ZoneToolbar';
+import ZonePanel from '../zoneCircle/ZonePanel';
 
 export default function LeadMap({
   leads,
@@ -38,6 +45,10 @@ export default function LeadMap({
   const searchParams = useSearchParams();
   const detailLead = leads.find((l) => l.google_place_id === searchParams.get('detail')) ?? null;
 
+  // Map tool: move (V or A) or zone (O). A finished zone drawing switches back to move.
+  const { tool, setTool } = useMapTool();
+  const zone = useZone();
+
   const closeDetail = () => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete('detail');
@@ -46,7 +57,7 @@ export default function LeadMap({
   };
 
   return (
-    <div className="relative h-full w-full">
+    <div className="lead-map relative h-full w-full">
       {/* Keyed on bfcacheId: Leaflet can't reuse a container Next hid when you left the page,
           so a new bfcacheId (a fresh navigation to the page) gets a brand-new map. */}
       <MapContainer
@@ -54,12 +65,18 @@ export default function LeadMap({
         center={[45.5019, -73.5674]}
         zoom={12}
         minZoom={11}
+        zoomControl={false}
         style={{ height: '100%', width: '100%' }}
       >
+        {/* Zoom buttons at the bottom-left, above the legend (see LeadMap.css) */}
+        <ZoomControl position="bottomleft" />
         <Basemap />
         <MapResize />
+
         <FlyToCity city={selectedCity} />
+        <ZoneCircle zone={zone} tool={tool} onDrawn={() => setTool('move')} />
         <FocusSelectedLead leads={leads} markers={markers.current} />
+
         {leads.map((lead) => (
           <Marker
             key={lead.google_place_id}
@@ -75,6 +92,25 @@ export default function LeadMap({
           </Marker>
         ))}
       </MapContainer>
+
+      {/* Map tools at the top-left (the zoom buttons moved to the bottom-left) */}
+      <div className="absolute left-4 top-4 z-[1000]">
+        <MapToolbar tool={tool} onChange={setTool} />
+      </div>
+
+      {/* Zone bar at the top-centre, only in drawing mode: clicking the arrow (Move) closes it */}
+      {tool === 'zone' && (
+        <div className="absolute left-1/2 top-3 z-[1000] -translate-x-1/2">
+          <ZoneToolbar shape={zone.shape} onShapeChange={zone.setShape} />
+        </div>
+      )}
+
+      {/* Zone panel at the top-right, once a zone exists */}
+      {zone.center && (
+        <div className="absolute bottom-5 right-2 top-5 z-[1000] w-[360px] max-w-full">
+          <ZonePanel zone={zone} onClose={zone.clear} />
+        </div>
+      )}
 
       {/* Legend */}
       <div

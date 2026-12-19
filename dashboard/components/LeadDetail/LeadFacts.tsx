@@ -39,7 +39,7 @@ export default function LeadFacts({ lead }: { lead: Lead }) {
           <div>No website</div>
         )}
       </div>
-      <div>
+      <div className="col-span-2">
         <div className={LABEL}>Rating</div>
         <div>
           {lead.rating != null ? `★ ${lead.rating}` : 'No rating'}

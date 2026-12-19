@@ -9,7 +9,7 @@ export default function LeadActions({ lead }: { lead: Lead }) {
       {lead.phone ? (
         <a
           href={`tel:${lead.phone}`}
-          className="flex flex-1 items-center justify-center rounded-md bg-neutral-900 px-3 py-2 text-xs font-medium text-white hover:bg-neutral-800"
+          className="flex flex-1 items-center justify-center rounded-lg bg-black px-3 py-2.5 text-[13px] font-medium text-white hover:bg-neutral-800"
         >
           Call {lead.phone}
         </a>
@@ -26,7 +26,7 @@ export default function LeadActions({ lead }: { lead: Lead }) {
         href={mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-3 py-2 text-xs font-medium text-white backdrop-blur-sm hover:bg-white/20"
+        className="flex items-center justify-center rounded-lg border border-white/30 bg-white/10 px-3 py-2.5 text-[13px] font-medium text-white backdrop-blur-sm hover:bg-white/20"
       >
         Google Maps
       </a>

@@ -41,15 +41,15 @@ export default function LeadDetail({ lead, onClose }: LeadDetailProps) {
         tabIndex={-1}
         autoFocus
         onAnimationEnd={handleAnimationEnd}
-        className={`absolute inset-y-2 right-2 z-1200 flex w-90 max-w-full flex-col overflow-y-auto rounded-2xl border border-neutral-200 bg-white font-sans text-neutral-900 shadow-xl outline-none ${
+        className={`absolute bottom-5 right-2 top-5 z-1200 flex w-[360px] max-w-full flex-col overflow-y-auto rounded-2xl bg-white font-sans text-neutral-900 shadow-xl outline-none ${
           closing ? 'lead-detail-slide-out' : 'lead-detail-slide'
         }`}
       >
         <div
-          className="relative m-2 overflow-hidden rounded-xl bg-neutral-200 bg-cover bg-center bg-no-repeat"
+          className="relative shrink-0 overflow-hidden rounded-t-2xl bg-neutral-900 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: 'url(/detail-header-bg.svg)' }}
         >
-          <div className="absolute inset-0 bg-neutral-900/60" aria-hidden="true" />
+          <div className="absolute inset-0 bg-neutral-950/85" aria-hidden="true" />
           <div className="relative">
             <LeadHeader lead={lead} onClose={close} />
             <LeadActions lead={lead} />
