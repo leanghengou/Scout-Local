@@ -2,7 +2,7 @@ import "dotenv/config"
 import express from 'express';
 import cors from 'cors';
 import healthRouter from './routes/health.js';
-import scansRouter from './routes/scans.js';
+import addMarketRouter from './routes/add-market.js';
 import meRouter from './routes/me.js';
 import testingRouter from './routes/testing.js';
 import businessesRouter from './routes/businesses.js';
@@ -28,7 +28,7 @@ app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json());
 
 app.use(healthRouter);
-app.use(scansRouter);
+app.use(addMarketRouter);
 app.use(meRouter);
 app.use(testingRouter);
 app.use(businessesRouter);

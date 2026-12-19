@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import type { City } from '@/app/action/getCities';
 import type { Industry } from '@/app/action/getIndustries';
+import { scanMarket, type ScanRequest } from '@/app/action/scanMarket';
+import MarketSearchPopup from '@/components/MarketSearchPopup/MarketSearchPopup';
 
 // Top bar for the home page: market dropdown, industry filters, search and the user's greeting.
 // The cities, industries and selected filters live in the parent page; this only renders them.
@@ -52,6 +54,7 @@ export default function MotivationalHomepage({
   industryTotal,
   selectedIndustry,
   onSelectIndustry,
+  onMarketAdded,
 }: {
   cities: City[];
   citiesError: boolean;
@@ -62,8 +65,22 @@ export default function MotivationalHomepage({
   // Industry id to filter by, or null for All industries.
   selectedIndustry: number | null;
   onSelectIndustry: (industryId: number | null) => void;
+  // Called after new markets were scanned, so the parent can reload its data.
+  onMarketAdded: () => void;
 }) {
   const [cityMenuOpen, setCityMenuOpen] = useState(false);
+  const [marketPopupOpen, setMarketPopupOpen] = useState(false);
+
+  // Runs the scans one after another. Refreshes the data even if one fails, since earlier ones were saved.
+  async function runMarketScans(requests: ScanRequest[]) {
+    try {
+      for (const request of requests) {
+        await scanMarket(request);
+      }
+    } finally {
+      onMarketAdded();
+    }
+  }
 
   function selectCity(city: City) {
     onSelectCity(city);
@@ -139,11 +156,21 @@ export default function MotivationalHomepage({
 
         <button
           type="button"
+          onClick={() => setMarketPopupOpen(true)}
           className="flex h-[33px] shrink-0 items-center gap-1 rounded-lg border border-neutral-200 bg-white px-3 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
         >
           <span className="text-sm leading-none">+</span>
           Add market
         </button>
+
+        {marketPopupOpen && (
+          <MarketSearchPopup
+            onClose={() => setMarketPopupOpen(false)}
+            cityId={selectedCity?.id ?? null}
+            cityName={selectedCity?.name ?? ''}
+            onSearch={runMarketScans}
+          />
+        )}
       </div>
 
       <div className="relative ml-auto w-[187px] shrink-0">
