@@ -1,16 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { CityCardData } from '../constants';
+import type { CityCardData } from '../types';
 import { STATUS_COLORS } from '@/lib/statusColors';
 
-// Cards per view: 4 by default, 5 once the screen is wide enough (2xl breakpoint).
 const WIDE_QUERY = '(min-width: 1536px)';
-const CARDS_NARROW = 4;
-const CARDS_WIDE = 5;
 
-// True while the screen matches the wide breakpoint. Starts false so server and first render agree.
-function useWideScreen(): boolean {
+const COLORS = [STATUS_COLORS.called, STATUS_COLORS.interested, STATUS_COLORS.not_interested, STATUS_COLORS.closed];
+const NAV_BUTTON =
+  'flex h-7 w-7 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50 disabled:opacity-40';
+
+
+function useWideScreen() {
   const [wide, setWide] = useState(false);
   useEffect(() => {
     const query = window.matchMedia(WIDE_QUERY);
@@ -22,42 +23,24 @@ function useWideScreen(): boolean {
   return wide;
 }
 
-// Stacked bar for one card: called, interested, not interested, closed, then the rest of the total.
-// Segments are separated by a 2px surface gap so adjacent fills stay distinct.
-function StatusBar({ card }: { card: CityCardData }) {
-  const [called, interested, notInterested, closed] = card.stats.map((s) => s.value ?? 0);
-  const segments = [
-    { color: STATUS_COLORS.called, value: called },
-    { color: STATUS_COLORS.interested, value: interested },
-    { color: STATUS_COLORS.not_interested, value: notInterested },
-    { color: STATUS_COLORS.closed, value: closed },
-  ];
-
+function Chevron({ d }: { d: string }) {
   return (
-    <div className="flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full bg-neutral-100">
-      {segments.map((segment, i) =>
-        segment.value > 0 ? (
-          <div
-            key={i}
-            style={{ width: `${(segment.value / card.total) * 100}%`, background: segment.color }}
-          />
-        ) : null
-      )}
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+function Figure({ value, label }: { value: string | number; label: string }) {
+  return (
+    <div>
+      <p className="text-2xl font-semibold tabular-nums text-neutral-900">{value}</p>
+      <p className="text-xs text-neutral-500">{label}</p>
     </div>
   );
 }
 
-function CityCard({
-  card,
-  selected,
-  onSelect,
-}: {
-  card: CityCardData;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  const dotColors = [STATUS_COLORS.called, STATUS_COLORS.interested, STATUS_COLORS.not_interested, STATUS_COLORS.closed];
-
+function CityCard({ card, selected, onSelect }: { card: CityCardData; selected: boolean; onSelect: () => void }) {
   return (
     <button
       type="button"
@@ -70,9 +53,7 @@ function CityCard({
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-2 text-sm font-semibold">
           <span
-            className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-              selected ? 'border-[#1F7A72]' : 'border-neutral-300'
-            }`}
+            className={`flex h-4 w-4 items-center justify-center rounded-full border ${selected ? 'border-[#1F7A72]' : 'border-neutral-300'}`}
             aria-hidden="true"
           >
             {selected && <span className="h-2 w-2 rounded-full bg-[#1F7A72]" />}
@@ -85,17 +66,18 @@ function CityCard({
         </span>
       </div>
 
-      <StatusBar card={card} />
+      <div className="flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full bg-neutral-100">
+        {card.stats.map((stat, i) => {
+          const share = card.total > 0 ? ((stat.value ?? 0) / card.total) * 100 : 0;
+          return share > 0 ? <div key={stat.label} style={{ width: `${share}%`, background: COLORS[i] }} /> : null;
+        })}
+      </div>
 
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
         {card.stats.map((stat, i) => (
           <div key={stat.label} className="flex items-center justify-between gap-2">
             <dt className="flex items-center gap-1.5 text-neutral-500">
-              <span
-                className="h-2 w-2 rounded-sm"
-                style={{ background: dotColors[i] }}
-                aria-hidden="true"
-              />
+              <span className="h-2 w-2 rounded-sm" style={{ background: COLORS[i] }} aria-hidden="true" />
               {stat.label}
             </dt>
             <dd className="font-medium tabular-nums text-neutral-900">{stat.value ?? '—'}</dd>
@@ -104,23 +86,14 @@ function CityCard({
       </dl>
 
       <div className="mt-auto grid grid-cols-2 gap-4">
-        <div>
-          <p className="text-2xl font-semibold tabular-nums text-neutral-900">
-            {card.interestRate === null ? '—' : `${card.interestRate}%`}
-          </p>
-          <p className="text-xs text-neutral-500">interest rate</p>
-        </div>
-        <div>
-          <p className="text-2xl font-semibold tabular-nums text-neutral-900">{card.industries ?? '—'}</p>
-          <p className="text-xs text-neutral-500">industries</p>
-        </div>
+        <Figure value={card.interestRate === null ? '—' : `${card.interestRate}%`} label="interest rate" />
+        <Figure value={card.industries ?? '—'} label="industries" />
       </div>
-
     </button>
   );
 }
 
-// Sliding carousel of city cards. The arrows move one card at a time and the track slides to match.
+// Sliding carousel of city cards. The arrows move one card at a time.
 export default function CityCards({
   cards,
   selectedId,
@@ -130,19 +103,14 @@ export default function CityCards({
   selectedId: string;
   onSelect: (id: string) => void;
 }) {
-  const wide = useWideScreen();
-  const perView = wide ? CARDS_WIDE : CARDS_NARROW;
-  const total = cards.length;
-
-  // Cell count the track is sized to. Each cell is one card slot, with its gap inside the padding.
-  const slots = Math.max(total, perView);
-  const maxStart = Math.max(0, total - perView);
-
+  const perView = useWideScreen() ? 5 : 4;
+  const maxStart = Math.max(0, cards.length - perView);
   const [requestedStart, setStart] = useState(0);
-  // Clamp here, so a resize that shrinks the view can't leave the track past its end.
+  // Clamped, so a resize that shrinks the view can't leave the track past its end.
   const start = Math.min(requestedStart, maxStart);
-
-  const shown = Math.min(start + perView, total);
+  const shown = Math.min(start + perView, cards.length);
+  // Track size in card slots. Never smaller than one view, so a short list still fills the row.
+  const slots = Math.max(cards.length, perView);
 
   return (
     <section className="flex min-h-0 flex-1 flex-col">
@@ -150,41 +118,22 @@ export default function CityCards({
         <h2 className="text-sm font-semibold">Cities</h2>
         <div className="flex items-center gap-2 text-xs text-neutral-500">
           <span className="tabular-nums">
-            {total === 0 ? '0' : `${start + 1}–${shown}`} of {total}
+            {cards.length === 0 ? 0 : `${start + 1}–${shown}`} of {cards.length}
           </span>
-          <button
-            type="button"
-            onClick={() => setStart((s) => Math.max(0, Math.min(s, maxStart) - 1))}
-            disabled={start === 0}
-            aria-label="Previous cities"
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50 disabled:opacity-40"
-          >
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
+          <button type="button" onClick={() => setStart(start - 1)} disabled={start === 0} aria-label="Previous cities" className={NAV_BUTTON}>
+            <Chevron d="M15 18l-6-6 6-6" />
           </button>
-          <button
-            type="button"
-            onClick={() => setStart((s) => Math.min(maxStart, Math.min(s, maxStart) + 1))}
-            disabled={start >= maxStart}
-            aria-label="Next cities"
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50 disabled:opacity-40"
-          >
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M9 18l6-6-6-6" />
-            </svg>
+          <button type="button" onClick={() => setStart(start + 1)} disabled={start >= maxStart} aria-label="Next cities" className={NAV_BUTTON}>
+            <Chevron d="M9 18l6-6-6-6" />
           </button>
         </div>
       </div>
 
-      {/* Viewport: clips the track. The -mx-2 cancels the cell padding so card edges line up with the section. */}
+      {/* The viewport clips the track. -mx-2 cancels the card padding so the edges line up with the section. */}
       <div className="-mx-2 min-h-56 flex-1 overflow-hidden">
         <div
           className="flex h-full transition-transform duration-500 ease-in-out motion-reduce:transition-none"
-          style={{
-            width: `${(slots / perView) * 100}%`,
-            transform: `translateX(-${(start * 100) / slots}%)`,
-          }}
+          style={{ width: `${(slots / perView) * 100}%`, transform: `translateX(-${(start * 100) / slots}%)` }}
         >
           {cards.map((card) => (
             <div key={card.id} className="h-full px-2" style={{ width: `${100 / slots}%` }}>

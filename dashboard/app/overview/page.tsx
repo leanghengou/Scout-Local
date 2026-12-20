@@ -2,26 +2,24 @@
 
 import { useEffect, useState } from 'react';
 import Sidebar from '@/components/Sidebar/Sidebar';
-import { getOverview, getOverviewMarkets } from '@/app/action/getOverview';
+import { getOverview } from '@/app/action/getOverview';
 import CallsByDayChart from '@/components/Overview/CallsByDayChart';
 import CityCards from './components/CityCards';
 import FadeUp from './components/FadeUp';
 import MyMarkets from './components/MyMarkets';
-import { ALL_CITIES_ID, type CityCardData, type MarketRow } from './constants';
-import { buildMarkets, buildOverview } from './mapOverview';
+import type { CityCardData } from './types';
+import { buildOverview } from './mapOverview';
 
-// Overview: city cards, the markets of one city beside its calls by day chart.
-// Cities come from /api/overview and the markets table from /api/overview/markets (loaded per city).
-// Removing a market only changes local state until it's saved.
 export default function OverviewPage() {
   const [cards, setCards] = useState<CityCardData[]>([]);
-  const [selectedId, setSelectedId] = useState<string>(ALL_CITIES_ID);
+  const [selectedId, setSelectedId] = useState<string>('all');
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [markets, setMarkets] = useState<Record<string, MarketRow[]>>({});
+  // The markets table follows the selected card. 'all' is All cities, which the route reads from the view's NULL-city rows.
+  const marketCityId = selectedId;
+  const selectedCard = cards.find((c) => c.id === selectedId);
+  const chartCity = selectedCard && selectedCard.id !== 'all' ? { id: selectedCard.id, name: selectedCard.name } : null;
 
-  // Load the cities once. Montreal is selected when it's there, else the first city.
-  // In dev, React runs this effect twice. The cancel flag makes the first run's result ignored,
-  // so a failed first request can't flash the error after a good second one.
+  // ----------fetching overview route-------------
   useEffect(() => {
     let cancelled = false;
     getOverview()
@@ -29,9 +27,6 @@ export default function OverviewPage() {
         if (cancelled) return;
         const built = buildOverview(rows);
         setCards(built.cards);
-        const start =
-          built.cards.find((c) => c.name === 'Montreal') ?? built.cards.find((c) => c.id !== ALL_CITIES_ID);
-        setSelectedId(start?.id ?? ALL_CITIES_ID);
         setLoadState('ready');
       })
       .catch((error) => {
@@ -42,30 +37,6 @@ export default function OverviewPage() {
       cancelled = true;
     };
   }, []);
-
-  // "All cities" has no markets of its own, so the markets table shows the first city.
-  const firstCityId = cards.find((c) => c.id !== ALL_CITIES_ID)?.id ?? '';
-  const marketCityId = selectedId === ALL_CITIES_ID ? firstCityId : selectedId;
-
-  // Load the markets of the city in the table whenever that city changes.
-  useEffect(() => {
-    if (!marketCityId) return;
-    let cancelled = false;
-    getOverviewMarkets(marketCityId)
-      .then((rows) => {
-        if (!cancelled) setMarkets((prev) => ({ ...prev, [marketCityId]: buildMarkets(rows) }));
-      })
-      .catch((error) => console.error(error));
-    return () => {
-      cancelled = true;
-    };
-  }, [marketCityId]);
-
-  const cityMarkets = markets[marketCityId] ?? [];
-
-  // The calls chart follows the selected card. All cities is passed as null.
-  const selectedCard = cards.find((c) => c.id === selectedId);
-  const chartCity = selectedCard && selectedCard.id !== ALL_CITIES_ID ? { id: selectedCard.id, name: selectedCard.name } : null;
 
   return (
     <main style={{ height: '100vh', display: 'flex' }}>
@@ -89,7 +60,6 @@ export default function OverviewPage() {
                 cities={cards}
                 cityId={marketCityId}
                 onCityChange={setSelectedId}
-                markets={cityMarkets}
               />
             </FadeUp>
             <FadeUp index={2} className="flex min-w-0 flex-2 flex-col">

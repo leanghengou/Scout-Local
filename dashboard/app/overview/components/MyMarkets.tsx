@@ -1,46 +1,49 @@
 'use client';
 
-import type { CityCardData, MarketRow } from '../constants';
+import { useEffect, useState } from 'react';
+import { getOverviewMarkets, type OverviewMarketRow } from '@/app/action/getOverview';
+import type { CityCardData } from '../types';
 
-// One contact rate cell: a thin bar with the percentage of businesses contacted.
-function ContactRate({ contacted, businesses }: { contacted: number | null; businesses: number }) {
-  // No contact count for this industry: show "—" instead of an empty bar.
-  if (contacted === null) {
-    return <span className="text-xs text-neutral-400">—</span>;
-  }
-  const percent = businesses === 0 ? 0 : Math.round((contacted / businesses) * 100);
+// Contact rate: a thin bar with the percentage of businesses contacted (the percent comes from the view).
+function ContactRate({ percent }: { percent: number | null }) {
+  if (percent === null) return <span className="text-xs text-neutral-400">—</span>;
   return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3">
       <div className="h-2 w-56 overflow-hidden rounded-full bg-neutral-100">
         <div className="h-full rounded-full bg-[#00897b]" style={{ width: `${percent}%` }} />
       </div>
       <span className="w-12 text-right text-sm font-medium tabular-nums text-neutral-900">{percent}%</span>
-      </div>
     </div>
   );
 }
 
-// Success rate: interested as a share of contacted, the same formula as the city cards' interest rate.
-function successRate(row: MarketRow): string {
-  if (row.contacted === null || row.interested === null || row.contacted === 0) return '—';
-  return `${Math.round((row.interested / row.contacted) * 100)}%`;
-}
-
-// Markets for the selected city: each industry's contact rate and outcomes.
+// Markets for the selected city (or All cities). Loads them whenever cityId changes.
 export default function MyMarkets({
   cities,
   cityId,
   onCityChange,
-  markets,
 }: {
   cities: CityCardData[];
   cityId: string;
   onCityChange: (id: string) => void;
-  markets: MarketRow[];
 }) {
-  const cityOptions = cities.filter((c) => c.id !== 'all');
-  const cityName = cityOptions.find((c) => c.id === cityId)?.name ?? '';
+  const [marketsByCity, setMarketsByCity] = useState<Record<string, OverviewMarketRow[]>>({});
+
+  useEffect(() => {
+    if (!cityId) return;
+    let cancelled = false;
+    getOverviewMarkets(cityId)
+      .then((rows) => {
+        if (!cancelled) setMarketsByCity((prev) => ({ ...prev, [cityId]: rows }));
+      })
+      .catch((error) => console.error(error));
+    return () => {
+      cancelled = true;
+    };
+  }, [cityId]);
+
+  const markets = marketsByCity[cityId] ?? [];
+  const cityName = cities.find((c) => c.id === cityId)?.name ?? '';
 
   return (
     <section className="flex flex-1 flex-col rounded-2xl border border-neutral-200 bg-white">
@@ -52,7 +55,7 @@ export default function MyMarkets({
           onChange={(e) => onCityChange(e.target.value)}
           className="h-8 rounded-lg border border-neutral-200 bg-white px-3 text-xs font-medium text-neutral-900 outline-none focus:border-[#1F7A72]"
         >
-          {cityOptions.map((city) => (
+          {cities.map((city) => (
             <option key={city.id} value={city.id}>
               {city.name}
             </option>
@@ -78,13 +81,15 @@ export default function MyMarkets({
               <tr key={row.industry} className="border-b border-neutral-100 last:border-0">
                 <td className="py-3 pr-4 font-medium text-neutral-900">{row.industry}</td>
                 <td className="py-3 pr-4 text-right tabular-nums">{row.businesses}</td>
-                <td className="py-3 pr-4 text-right font-medium tabular-nums">{row.contacted ?? '—'}</td>
+                <td className="py-3 pr-4 text-right font-medium tabular-nums">{row.contacted}</td>
                 <td className="py-3 pl-4">
-                  <ContactRate contacted={row.contacted} businesses={row.businesses} />
+                  <ContactRate percent={row.contact_rate} />
                 </td>
-                <td className="py-3 pr-4 text-right tabular-nums">{row.interested ?? '—'}</td>
-                <td className="py-3 pr-4 text-right font-medium tabular-nums">{successRate(row)}</td>
-                <td className="py-3 pr-4 text-right tabular-nums">{row.closed ?? '—'}</td>
+                <td className="py-3 pr-4 text-right tabular-nums">{row.interested}</td>
+                <td className="py-3 pr-4 text-right font-medium tabular-nums">
+                  {row.success_rate === null ? '—' : `${row.success_rate}%`}
+                </td>
+                <td className="py-3 pr-4 text-right tabular-nums">{row.closed}</td>
               </tr>
             ))}
             {markets.length === 0 && (

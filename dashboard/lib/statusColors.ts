@@ -5,5 +5,3 @@ export const STATUS_COLORS = {
   not_interested: '#F97316',
   closed: '#16A34A',
 } as const;
-
-export type StatusKey = keyof typeof STATUS_COLORS;
