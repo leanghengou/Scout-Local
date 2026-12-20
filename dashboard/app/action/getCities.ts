@@ -5,6 +5,7 @@ export type City = {
   id: number;
   name: string;
   region: string;
+  country_code: string;
   lat: number;
   lng: number;
   zoom: number;

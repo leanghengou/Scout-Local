@@ -12,13 +12,13 @@ export default function LeadRowInfo({ lead }: { lead: Lead }) {
   return (
     <div className="min-w-0 flex-1">
       <div className="flex min-w-0 items-center gap-1.5">
-        <span className="truncate text-[13px] font-semibold">{lead.name}</span>
+        <span className="truncate text-[15px] font-semibold">{lead.name}</span>
         {lead.status && <StatusPill status={lead.status} />}
       </div>
       {tags.length > 0 && (
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-1.5 flex flex-wrap gap-1.5">
           {tags.map((tag) => (
-            <span key={tag} className="rounded bg-neutral-100 px-1.5 py-px text-[10px] text-neutral-600">
+            <span key={tag} className="rounded bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">
               {tag}
             </span>
           ))}

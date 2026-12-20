@@ -17,6 +17,8 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  /* Standard body text size for the whole site. Elements with their own text-xs/text-sm/etc. keep theirs. */
+  font-size: 14px;
 }
 
 /* Show a pointer on every clickable button. Disabled buttons keep the default cursor. */

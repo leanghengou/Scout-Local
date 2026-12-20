@@ -5,11 +5,11 @@ export default function StatusPill({ status }: { status: NonNullable<Lead['statu
   const called = status === 'called';
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-px text-[10px] ${
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded px-2 py-0.5 text-xs ${
         called ? 'bg-[#E8F0FE] text-[#1D4ED8]' : 'bg-neutral-100 text-neutral-600'
       }`}
     >
-      <span className={`h-1 w-1 rounded-full ${called ? 'bg-[#3B82F6]' : 'bg-neutral-400'}`} />
+      <span className={`h-1.5 w-1.5 rounded-full ${called ? 'bg-[#3B82F6]' : 'bg-neutral-400'}`} />
       {called ? 'Called' : 'Not contacted'}
     </span>
   );

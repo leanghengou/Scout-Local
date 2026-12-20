@@ -14,6 +14,8 @@ export type Lead = {
   phone?: string | null;
   // The business's industry (industries.id), used by the industry chips to filter leads.
   industry_id?: number | null;
+  // The city the business was scanned in (cities.id). Comes with GET /api/businesses.
+  city_id?: number | null;
   // True if the business has opening hours. Only GET /api/businesses returns it. Used by scoreLead.
   has_hours?: boolean | null;
   status?: LeadStatus;

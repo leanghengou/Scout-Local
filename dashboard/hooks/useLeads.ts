@@ -43,5 +43,5 @@ export function useLeads(selectedIndustry: number | null) {
     [leads, selectedIndustry]
   );
 
-  return { visibleLeads, error, loadLeads, onCalled };
+  return { leads, visibleLeads, error, loadLeads, onCalled };
 }

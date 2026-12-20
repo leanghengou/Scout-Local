@@ -63,33 +63,33 @@ export default function CallHistory({ logs, onSelect }: CallHistoryProps) {
           <div
             key={log.id}
             onClick={() => business && onSelect(business.google_place_id)}
-            className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-transparent px-2 py-2 transition-colors hover:bg-neutral-50"
+            className="flex cursor-pointer items-center gap-3 rounded-lg border border-transparent px-3 py-3 transition-colors hover:bg-neutral-50"
           >
             <div
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(score)}`}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-sm font-semibold ${getBadgeClasses(score)}`}
             >
               {score}
             </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex min-w-0 items-center gap-1.5">
-                <span className="truncate text-xs font-semibold">{business?.name ?? 'Unknown business'}</span>
-                <span className="inline-flex shrink-0 items-center gap-1 px-1.5 py-px text-[10px] capitalize text-[#1D4ED8]">
-                  <span className="h-1 w-1 rounded-full bg-[#3B82F6]" />
+                <span className="truncate text-[15px] font-semibold">{business?.name ?? 'Unknown business'}</span>
+                <span className="inline-flex shrink-0 items-center gap-1.5 px-2 py-0.5 text-xs capitalize text-[#1D4ED8]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
                   {log.method}
                 </span>
               </div>
-              <div className="mt-1 flex flex-wrap gap-1">
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {tags.map((tag) => (
-                  <span key={tag} className="rounded bg-neutral-100 px-1.5 py-px text-[10px] capitalize text-neutral-600">
+                  <span key={tag} className="rounded bg-neutral-100 px-2 py-0.5 text-xs capitalize text-neutral-600">
                     {tag}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#E8F0FE] text-[#1D4ED8]">
-              <Icon d={PHONE} />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#E8F0FE] text-[#1D4ED8]">
+              <Icon d={PHONE} className="h-4 w-4" />
             </div>
 
             <SaveButton leadId={business?.id} />

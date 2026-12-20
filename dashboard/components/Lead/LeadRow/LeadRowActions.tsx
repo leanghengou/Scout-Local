@@ -18,7 +18,7 @@ export default function LeadRowActions({ leadId, noPhone }: LeadRowActionsProps)
           type="button"
           disabled
           onClick={(e) => e.stopPropagation()}
-          className="shrink-0 rounded-md bg-neutral-100 px-2.5 py-1.5 text-[11px] text-neutral-500"
+          className="shrink-0 rounded-md bg-neutral-100 px-3 py-2 text-xs text-neutral-500"
         >
           No phone
         </button>
@@ -26,9 +26,9 @@ export default function LeadRowActions({ leadId, noPhone }: LeadRowActionsProps)
         <button
           type="button"
           onClick={(e) => e.stopPropagation()}
-          className="flex shrink-0 items-center gap-1 rounded-md bg-[#111] px-2.5 py-1.5 text-[11px] font-medium text-white transition-transform hover:bg-neutral-800 active:scale-95"
+          className="flex shrink-0 items-center gap-1.5 rounded-md bg-[#111] px-3 py-2 text-xs font-medium text-white transition-transform hover:bg-neutral-800 active:scale-95"
         >
-          <Icon d={PHONE} className="h-3 w-3" />
+          <Icon d={PHONE} className="h-3.5 w-3.5" />
           Call
         </button>
       )}

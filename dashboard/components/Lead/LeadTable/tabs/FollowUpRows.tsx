@@ -5,7 +5,7 @@ import { scoreLead } from '@/lib/scoreLead';
 
 function PhoneIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
     </svg>
   );
@@ -45,22 +45,22 @@ export default function FollowUpRows({ items, onSelect }: FollowUpRowsProps) {
           <div
             key={item.id}
             onClick={() => business && onSelect(business.google_place_id)}
-            className={`flex items-center gap-2.5 rounded-lg border px-2 py-2 ${
+            className={`flex items-center gap-3 rounded-lg border px-3 py-3 ${
               when.overdue ? 'border-[#F9D3CF] bg-[#FDF0EE]' : 'border-transparent'
             }`}
           >
             <div
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${getBadgeClasses(score)}`}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-sm font-semibold ${getBadgeClasses(score)}`}
             >
               {score}
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="truncate text-xs font-semibold">{business?.name ?? 'Unknown business'}</div>
-              <div className="truncate text-[10px] text-neutral-500">{item.notes ?? business?.address ?? ''}</div>
+              <div className="truncate text-[15px] font-semibold">{business?.name ?? 'Unknown business'}</div>
+              <div className="mt-1 truncate text-xs text-neutral-500">{item.notes ?? business?.address ?? ''}</div>
             </div>
 
-            <span className={`shrink-0 text-[11px] font-medium ${when.overdue ? 'text-[#B42318]' : 'text-neutral-700'}`}>
+            <span className={`shrink-0 text-sm font-medium ${when.overdue ? 'text-[#B42318]' : 'text-neutral-700'}`}>
               {when.text}
             </span>
 
@@ -68,7 +68,7 @@ export default function FollowUpRows({ items, onSelect }: FollowUpRowsProps) {
               type="button"
               aria-label={`Call ${business?.name ?? 'lead'}`}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50"
             >
               <PhoneIcon />
             </button>

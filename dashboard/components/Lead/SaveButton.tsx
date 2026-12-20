@@ -55,8 +55,8 @@ export default function SaveButton({ leadId, showLabel = false }: SaveButtonProp
       aria-label={saved ? 'Saved' : 'Save'}
       disabled={pending}
       onClick={saveLeadOnClick}
-      className={`flex h-7 shrink-0 items-center justify-center gap-1 rounded-md border px-2 transition-colors disabled:opacity-60 ${
-        showLabel ? '' : 'w-7'
+      className={`flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2.5 transition-colors disabled:opacity-60 ${
+        showLabel ? '' : 'w-8'
       } ${
         saved
           ? 'border-[#B5DCD6] bg-[#E9F5F3] text-[#0F766E]'
@@ -75,7 +75,7 @@ export default function SaveButton({ leadId, showLabel = false }: SaveButtonProp
       >
         <path d={BOOKMARK} />
       </svg>
-      {showLabel && <span className="text-[11px] font-medium">{saved ? 'Saved' : 'Save'}</span>}
+      {showLabel && <span className="text-xs font-medium">{saved ? 'Saved' : 'Save'}</span>}
     </button>
   );
 }

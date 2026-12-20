@@ -22,6 +22,7 @@ import sendEmail from "./routes/sendEmail.js"
 import getCitiesInfo from "./routes/getCitiesInfo.js"
 import industriesRouter from "./routes/industries.js"
 import zoneScan from "./routes/zone-scan.js"
+import overviewStat from "./routes/overview-stat.js"
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -49,6 +50,7 @@ app.use(sendEmail);
 app.use(getCitiesInfo);
 app.use(industriesRouter);
 app.use(zoneScan);
+app.use(overviewStat);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
