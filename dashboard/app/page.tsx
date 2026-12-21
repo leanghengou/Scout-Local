@@ -14,12 +14,10 @@ import { useLeads } from '@/hooks/useLeads';
 const LeadMap = dynamic(() => import('@/components/LeadMap/LeadMap'), { ssr: false });
 
 export default function Home() {
-  // Industry id to filter by, or null for All industries.
   const [selectedIndustry, setSelectedIndustry] = useState<number | null>(null);
   const { industries, industryTotal, loadIndustries } = useIndustries();
   const { leads, visibleLeads, error, loadLeads, onCalled } = useLeads(selectedIndustry);
 
-  // City change: reset the industry chip to All industries and load that city's industries.
   const onCityChosen = useCallback(
     (city: City) => {
       setSelectedIndustry(null);
@@ -29,8 +27,7 @@ export default function Home() {
   );
   const { cities, citiesError, selectedCity, chooseCityFromMenu } = useCitySelection(onCityChosen);
 
-  // The lead table shows only the selected city's businesses (and the industry chip narrows them further).
-  // cityBusinessIds covers every industry in the city, so follow-ups and history are filtered by city only.
+
   const cityId = selectedCity?.id ?? null;
   const tableLeads = useMemo(
     () => visibleLeads.filter((lead) => lead.city_id === cityId),
@@ -41,7 +38,6 @@ export default function Home() {
     [leads, cityId]
   );
 
-  // After a market is scanned: reload the city's industry counts and the businesses list.
   const onMarketAdded = useCallback(() => {
     if (selectedCity) loadIndustries(selectedCity.id);
     loadLeads();

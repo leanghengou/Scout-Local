@@ -11,23 +11,24 @@ import { useSavedLeads } from './SavedLeadsProvider';
 import { callHistory } from '@/app/action/callHistory';
 import { followUps, type FollowUpLead } from '@/app/action/followUps';
 import type { City } from '@/app/action/getCities';
-import { cityClock } from '@/lib/callWindow';
+import { cityClock } from './cityClock';
 
 type LeadTableProps = {
   leads: Lead[];
-  // The city on the map, shown as the table's title (name, then region and country code).
   city: City | null;
-  // All cities, for the city dropdown on the title. onSelectCity is the same as the homepage's city menu.
   cities: City[];
   onSelectCity: (city: City) => void;
-  // Business ids in the city. Follow-ups and history are kept to these.
   cityBusinessIds: Set<string>;
 };
+
+// True if the business is in the selected city. Follow-ups and history use this to drop other cities.
+function isInCity(business: { id: string } | null | undefined, cityIds: Set<string>): boolean {
+  return !!business && cityIds.has(business.id);
+}
 
 export default function LeadTable({ leads, city, cities, onSelectCity, cityBusinessIds }: LeadTableProps) {
   const [cityMenuOpen, setCityMenuOpen] = useState(false);
 
-  // The clock for the city's local time. Starts empty so the server and browser render the same first frame.
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
     setNow(new Date());
@@ -45,27 +46,23 @@ export default function LeadTable({ leads, city, cities, onSelectCity, cityBusin
   const [history, setHistory] = useState<ContactLog[]>([]);
   const [followUpItems, setFollowUpItems] = useState<FollowUpLead[]>([]);
 
-  // URL state, so refresh and back keep it:
-  // ?business=<id> selects a lead for the map and the list highlight.
   const selectedId = searchParams.get('business');
 
   const selectLead = (id: string | null) => {
     router.push(id ? `${pathname}?business=${encodeURIComponent(id)}` : pathname, { scroll: false });
   };
 
-  // Load follow-ups and call history up front so the counts are right before the tabs open.
   useEffect(() => {
     followUps().then(setFollowUpItems).catch(console.error);
     callHistory().then(setHistory).catch(console.error);
   }, []);
 
-  // Follow-ups and history only count businesses in the selected city.
   const cityFollowUps = useMemo(
-    () => followUpItems.filter((item) => item.business && cityBusinessIds.has(item.business.id)),
+    () => followUpItems.filter((item) => cityBusinessIds.has(item.business_id)),
     [followUpItems, cityBusinessIds]
   );
   const cityHistory = useMemo(
-    () => history.filter((log) => log.user_lead?.business && cityBusinessIds.has(log.user_lead.business.id)),
+    () => history.filter((log) => isInCity(log.user_lead?.business, cityBusinessIds)),
     [history, cityBusinessIds]
   );
 
@@ -143,7 +140,6 @@ export default function LeadTable({ leads, city, cities, onSelectCity, cityBusin
           mode={mode}
           onModeChange={(tab) => {
             setMode(tab.key);
-            // Saved is loaded when its tab opens, so the list is fresh.
             if (tab.key === 'saved') loadSaved();
           }}
           countFor={(m) => counts[m]}

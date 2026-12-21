@@ -11,16 +11,12 @@ function PhoneIcon() {
   );
 }
 
-// Turns a YYYY-MM-DD due date into a label and an overdue flag.
-function whenLabel(dateStr: string): { text: string; overdue: boolean } {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const due = new Date(`${dateStr}T00:00:00`);
-  const days = Math.round((due.getTime() - today.getTime()) / 86400000);
-
+// The label comes from days_left (computed in SQL). Only the date text is formatted here.
+function whenLabel(item: FollowUpLead): { text: string; overdue: boolean } {
+  const days = item.days_left;
   if (days < 0) return { text: `${-days} day${days === -1 ? '' : 's'} overdue`, overdue: true };
   if (days === 0) return { text: 'Today', overdue: false };
-  return { text: due.toLocaleDateString(), overdue: false };
+  return { text: new Date(`${item.follow_up_date}T00:00:00`).toLocaleDateString(), overdue: false };
 }
 
 type FollowUpRowsProps = {
@@ -37,14 +33,13 @@ export default function FollowUpRows({ items, onSelect }: FollowUpRowsProps) {
   return (
     <>
       {items.map((item) => {
-        const business = item.business;
-        const score = business ? scoreLead(business) : 0;
-        const when = whenLabel(item.follow_up_date);
+        const score = scoreLead(item);
+        const when = whenLabel(item);
 
         return (
           <div
             key={item.id}
-            onClick={() => business && onSelect(business.google_place_id)}
+            onClick={() => onSelect(item.google_place_id)}
             className={`flex items-center gap-3 rounded-lg border px-3 py-3 ${
               when.overdue ? 'border-[#F9D3CF] bg-[#FDF0EE]' : 'border-transparent'
             }`}
@@ -56,8 +51,8 @@ export default function FollowUpRows({ items, onSelect }: FollowUpRowsProps) {
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[15px] font-semibold">{business?.name ?? 'Unknown business'}</div>
-              <div className="mt-1 truncate text-xs text-neutral-500">{item.notes ?? business?.address ?? ''}</div>
+              <div className="truncate text-[15px] font-semibold">{item.name}</div>
+              <div className="mt-1 truncate text-xs text-neutral-500">{item.notes ?? item.address ?? ''}</div>
             </div>
 
             <span className={`shrink-0 text-sm font-medium ${when.overdue ? 'text-[#B42318]' : 'text-neutral-700'}`}>
@@ -66,14 +61,14 @@ export default function FollowUpRows({ items, onSelect }: FollowUpRowsProps) {
 
             <button
               type="button"
-              aria-label={`Call ${business?.name ?? 'lead'}`}
+              aria-label={`Call ${item.name}`}
               onClick={(e) => e.stopPropagation()}
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50"
             >
               <PhoneIcon />
             </button>
 
-            <SaveButton leadId={business?.id} />
+            <SaveButton leadId={item.business_id} />
           </div>
         );
       })}

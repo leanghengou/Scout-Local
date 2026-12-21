@@ -7,9 +7,6 @@ type LeadRowActionsProps = {
   leadId: string;
   noPhone: boolean;
 };
-
-// Call button (or a disabled "No phone" state) and the Save toggle.
-// Clicks stop here so they don't also select the row.
 export default function LeadRowActions({ leadId, noPhone }: LeadRowActionsProps) {
   return (
     <>
