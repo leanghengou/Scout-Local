@@ -1,12 +1,9 @@
 type CallLogFooterProps = {
   saving: boolean;
   saveDisabled: boolean;
-  // True once the lead is in the Saved list: the Save button shows "Saved" and is grayed out.
   savedLead: boolean;
   onCancel: () => void;
-  // Saves the lead to the Saved list, without logging a call.
   onSaveLead: () => void;
-  // Logs the call (needs an outcome).
   onSave: () => void;
 };
 

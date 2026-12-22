@@ -1,10 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { City } from '@/app/action/getCities';
 import type { Industry } from '@/app/action/getIndustries';
 import { scanMarket, type ScanRequest } from '@/app/action/scanMarket';
 import MarketSearchPopup from '@/components/MarketSearchPopup/MarketSearchPopup';
+import {getOverview, type OverviewCityRow} from "@/app/action/getOverview"
+import { cityClock } from '@/components/Lead/LeadTable/cityClock';
 
 // Top bar for the home page: market dropdown, industry filters, search and the user's greeting.
 // The cities, industries and selected filters live in the parent page; this only renders them.
@@ -55,6 +57,9 @@ export default function MotivationalHomepage({
   selectedIndustry,
   onSelectIndustry,
   onMarketAdded,
+  
+  
+
 }: {
   cities: City[];
   citiesError: boolean;
@@ -70,6 +75,22 @@ export default function MotivationalHomepage({
 }) {
   const [cityMenuOpen, setCityMenuOpen] = useState(false);
   const [marketPopupOpen, setMarketPopupOpen] = useState(false);
+  const [cityDetail, setcityDetail]= useState<OverviewCityRow[]>([])
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setNow(new Date());
+    const timer = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
+
+
+  useEffect(()=>{
+
+    getOverview().then(setcityDetail).catch(console.error)
+  }, [])
+
+  console.log("cityDetail", cityDetail)
 
   // Runs the scans one after another. Refreshes the data even if one fails, since earlier ones were saved.
   async function runMarketScans(requests: ScanRequest[]) {
@@ -85,7 +106,11 @@ export default function MotivationalHomepage({
   function selectCity(city: City) {
     onSelectCity(city);
     setCityMenuOpen(false);
+    
     console.log(`City selected: ${city.name} (id ${city.id})`, city);
+
+
+
   }
 
   return (
@@ -112,27 +137,72 @@ export default function MotivationalHomepage({
         {cityMenuOpen && (
           <ul
             role="listbox"
-            className="absolute left-0 top-full z-50 mt-1 max-h-72 w-56 overflow-auto rounded-lg border border-neutral-200 bg-white py-1 shadow-lg"
+            className="absolute left-0 top-full z-50 mt-1 max-h-72 w-56 overflow-auto rounded-lg border border-neutral-200 bg-white p-2 shadow-lg"
           >
             {cities.map((city) => {
+              const clock = city && now ? cityClock(city?.region, now) : null;
+
               const selected = city.id === selectedCity?.id;
+              const calledBar = cityDetail?.find((row)=>row.city_id === city.id)
+             
               return (
                 <li key={city.id} role="option" aria-selected={selected}>
                   <button
                     type="button"
                     onClick={() => selectCity(city)}
-                    className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-neutral-50 ${
-                      selected ? 'font-semibold text-[#1f7a72]' : 'text-neutral-700'
+                    className={`flex w-full items-center justify-between px-3 py-2 my-1 text-left text-sm hover:bg-[#EAF6F5] hover:rounded-lg ${
+                      selected ? 'font-semibold bg-[#EAF6F5] text-[#1E7C79] rounded-lg' : 'text-neutral-700'
                     }`}
                   >
-                    <span>{city.name}</span>
-                    <span className="text-xs text-neutral-400">{city.region}</span>
+
+                    <div  className=" w-full overflow-hidden">
+                      <p className="text-sm font-medium text-neutral-900">{city.name}</p>
+                      <p className="text-xs text-neutral-500">
+                      {city.region} · {clock?.time}
+                      </p>
+
+                    
+                    </div>
+
+
+                  <div className="w-full">
+                     <p className='text-right text-xs'> {calledBar?.contacted} / {calledBar?.businesses}</p>
+                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
+                     
+                      <div 
+                      className="h-full rounded-full bg-[#2B9C9A]"
+                      style={{ width: `${(calledBar?.contacted / calledBar?.businesses) * 100}%` }}
+                      >
+                </div>
+
+                      </div>
+                  
+                      </div>
+
+
+
                   </button>
                 </li>
               );
             })}
+
+
+          
+
+            {/* ------add city btn------ */}
+
+ <button type='button' className='flex w-full overflow-x-hidden items-center gap-2 rounded-lg border border-dashed border-[#2B9C9A]/60 bg-[#F3FAF9] p-3 text-sm font-semibold text-[#1E7C79] transition-colors hover:bg-[#EAF6F5] mt-1'>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              Add new city
+            </button>
+
           </ul>
+
+          
         )}
+   
       </div>
 
       <div className="h-6 w-px shrink-0 bg-neutral-200" />
