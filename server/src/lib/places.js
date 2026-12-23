@@ -21,11 +21,9 @@ const FIELD_MASK = [
   "nextPageToken",
 ].join(",");
 const PAGE_SIZE = 20;
-const PAGE_DELAY_MS = 1500; // Google needs a moment before a next-page token works
+const PAGE_DELAY_MS = 1500; 
 
-// Unique places for one keyword, following Google's pages. Stops at `count` places, when there is
-// no next page, or when a page adds nothing new (Google sometimes repeats a page).
-// With a zone, only places inside it are kept.
+
 export async function searchKeyword(keyword, city, count, area) {
   const places = new Map();
   const seen = new Set(); // every id Google returned, inside the zone or not, to spot repeated pages

@@ -40,7 +40,22 @@ export default function OverviewPage() {
 
   return (
     <main style={{ height: '100vh', display: 'flex' }}>
+
+
+
+
+
+
+
+
+
+
+
       <Sidebar />
+
+
+
+
 
       <div className="flex min-w-0 flex-1 flex-col overflow-y-auto p-6">
         <h1 className="mb-4 text-xl font-semibold tracking-tight text-neutral-900">Overview</h1>
@@ -67,6 +82,17 @@ export default function OverviewPage() {
             </FadeUp>
           </div>
         </div>
+
+
+
+
+
+
+
+
+
+
+        
       </div>
     </main>
   );

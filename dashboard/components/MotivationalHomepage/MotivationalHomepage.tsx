@@ -7,6 +7,8 @@ import { scanMarket, type ScanRequest } from '@/app/action/scanMarket';
 import MarketSearchPopup from '@/components/MarketSearchPopup/MarketSearchPopup';
 import {getOverview, type OverviewCityRow} from "@/app/action/getOverview"
 import { cityClock } from '@/components/Lead/LeadTable/cityClock';
+import CommandMenu from './addCityPopup';
+import CityCommand from './addCityPopup';
 
 // Top bar for the home page: market dropdown, industry filters, search and the user's greeting.
 // The cities, industries and selected filters live in the parent page; this only renders them.
@@ -182,6 +184,7 @@ export default function MotivationalHomepage({
 
 
                   </button>
+
                 </li>
               );
             })}
@@ -191,12 +194,16 @@ export default function MotivationalHomepage({
 
             {/* ------add city btn------ */}
 
- <button type='button' className='flex w-full overflow-x-hidden items-center gap-2 rounded-lg border border-dashed border-[#2B9C9A]/60 bg-[#F3FAF9] p-3 text-sm font-semibold text-[#1E7C79] transition-colors hover:bg-[#EAF6F5] mt-1'>
+            <button type='button' className='flex w-full content-center overflow-x-hidden items-center gap-2 rounded-lg border border-dashed border-[#2B9C9A]/60 bg-[#F3FAF9] p-3 text-sm font-semibold text-[#1E7C79] transition-colors hover:bg-[#EAF6F5] mt-1'>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                   <path d="M12 5v14M5 12h14" />
                 </svg>
               Add new city
             </button>
+
+
+      
+
 
           </ul>
 
