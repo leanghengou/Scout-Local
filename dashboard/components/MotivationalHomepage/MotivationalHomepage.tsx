@@ -8,7 +8,6 @@ import MarketSearchPopup from '@/components/MarketSearchPopup/MarketSearchPopup'
 import {getOverview, type OverviewCityRow} from "@/app/action/getOverview"
 import { cityClock } from '@/components/Lead/LeadTable/cityClock';
 import CommandMenu from './addCityPopup';
-import CityCommand from './addCityPopup';
 
 // Top bar for the home page: market dropdown, industry filters, search and the user's greeting.
 // The cities, industries and selected filters live in the parent page; this only renders them.
@@ -76,6 +75,12 @@ export default function MotivationalHomepage({
   onMarketAdded: () => void;
 }) {
   const [cityMenuOpen, setCityMenuOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(true);
+  const [cityQuery, setCityQuery] = useState('');
+  const visibleCities = cities.filter((city) => {
+    const q = cityQuery.trim().toLowerCase();
+    return !q || city.name.toLowerCase().includes(q) || city.region.toLowerCase().includes(q);
+  });
   const [marketPopupOpen, setMarketPopupOpen] = useState(false);
   const [cityDetail, setcityDetail]= useState<OverviewCityRow[]>([])
   const [now, setNow] = useState<Date | null>(null);
@@ -117,6 +122,7 @@ export default function MotivationalHomepage({
 
   return (
     <div className="flex items-center gap-3 px-4 pt-4">
+        
       <div className="relative shrink-0">
         <button
           type="button"
@@ -137,27 +143,50 @@ export default function MotivationalHomepage({
         </button>
 
         {cityMenuOpen && (
+          <div className="absolute left-0 top-full z-50 mt-2 flex h-[460px] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl">
+          <div className="flex min-h-0 w-[290px] flex-col border-r border-neutral-200">
+            <div className="px-3 pt-2 pb-3">
+              <input
+                type="search"
+                value={cityQuery}
+                onChange={(e) => setCityQuery(e.target.value)}
+                placeholder="Find a city"
+                aria-label="Find a city"
+                className="h-9 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1f7a72]/30"
+              />
+            </div>
+            <p className="px-5 pt-2 pb-2 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">Your cities</p>
           <ul
             role="listbox"
-            className="absolute left-0 top-full z-50 mt-1 max-h-72 w-56 overflow-auto rounded-lg border border-neutral-200 bg-white p-2 shadow-lg"
+            className="min-h-0 flex-1 overflow-auto px-2 pb-2"
           >
-            {cities.map((city) => {
+            {visibleCities.map((city) => {
               const clock = city && now ? cityClock(city?.region, now) : null;
 
               const selected = city.id === selectedCity?.id;
               const calledBar = cityDetail?.find((row)=>row.city_id === city.id)
+              const contacted = calledBar?.contacted ?? 0;
+              const businesses = calledBar?.businesses ?? 0;
+              const percent = businesses > 0 ? (contacted / businesses) * 100 : 0;
              
               return (
                 <li key={city.id} role="option" aria-selected={selected}>
                   <button
                     type="button"
                     onClick={() => selectCity(city)}
-                    className={`flex w-full items-center justify-between px-3 py-2 my-1 text-left text-sm hover:bg-[#EAF6F5] hover:rounded-lg ${
-                      selected ? 'font-semibold bg-[#EAF6F5] text-[#1E7C79] rounded-lg' : 'text-neutral-700'
+                    className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
+                      selected ? 'bg-[#EAF6F5]' : 'hover:bg-neutral-100'
                     }`}
                   >
 
-                    <div  className=" w-full overflow-hidden">
+                    <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[#0F766E]">
+                      {selected && (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
+                          <path d="m5 12 5 5 9-10" />
+                        </svg>
+                      )}
+                    </span>
+                    <div className="min-w-0 flex-1 overflow-hidden">
                       <p className="text-sm font-medium text-neutral-900">{city.name}</p>
                       <p className="text-xs text-neutral-500">
                       {city.region} · {clock?.time}
@@ -167,13 +196,13 @@ export default function MotivationalHomepage({
                     </div>
 
 
-                  <div className="w-full">
-                     <p className='text-right text-xs'> {calledBar?.contacted} / {calledBar?.businesses}</p>
+                  <div className="w-20 shrink-0">
+                     <p className="text-right text-xs font-medium text-neutral-700">{contacted}/{businesses}</p>
                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
                      
                       <div 
                       className="h-full rounded-full bg-[#2B9C9A]"
-                      style={{ width: `${(calledBar?.contacted / calledBar?.businesses) * 100}%` }}
+                      style={{ width: `${percent}%` }}
                       >
                 </div>
 
@@ -192,9 +221,12 @@ export default function MotivationalHomepage({
 
           
 
-            {/* ------add city btn------ */}
+          </ul>
 
-            <button type='button' className='flex w-full content-center overflow-x-hidden items-center gap-2 rounded-lg border border-dashed border-[#2B9C9A]/60 bg-[#F3FAF9] p-3 text-sm font-semibold text-[#1E7C79] transition-colors hover:bg-[#EAF6F5] mt-1'>
+          {!addOpen && (
+          <div className="flex justify-end border-t border-neutral-200 p-3">
+
+            <button type="button" onClick={() => setAddOpen(true)} className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[#2B9C9A]/60 bg-[#F3FAF9] py-2.5 text-sm font-semibold text-[#1E7C79] transition-colors hover:bg-[#EAF6F5]">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                   <path d="M12 5v14M5 12h14" />
                 </svg>
@@ -205,7 +237,46 @@ export default function MotivationalHomepage({
       
 
 
-          </ul>
+          </div>
+          )}
+        </div>
+        {addOpen && (
+          <div className="flex min-h-0 w-[370px] flex-col">
+            <div className="flex items-center justify-between px-5 pt-4 pb-3">
+              <h3 className="text-[15px] font-semibold text-neutral-900">Add a new city</h3>
+              <button
+                type="button"
+                onClick={() => setAddOpen(false)}
+                aria-label="Close"
+                className="flex h-7 w-7 items-center justify-center rounded-md text-lg text-neutral-500 hover:bg-neutral-100"
+              >
+                ×
+              </button>
+            </div>
+            <div className="flex min-h-0 flex-1 flex-col">
+              <CommandMenu />
+            </div>
+            <div className="mt-auto flex justify-end gap-2 border-t border-neutral-200 p-3">
+              <button
+                type="button"
+                onClick={() => setAddOpen(false)}
+                className="rounded-lg px-4 py-2 text-sm font-medium text-neutral-600 hover:bg-neutral-100"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="flex items-center gap-2 rounded-lg bg-[#111] px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" className="h-3.5 w-3.5" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Add new city
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
 
           
         )}
@@ -270,7 +341,7 @@ export default function MotivationalHomepage({
         />
       </div>
 
-      <div className="h-6 w-px shrink-0 bg-neutral-200" />
+
 
       <div className="flex shrink-0 items-center gap-2.5">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 text-neutral-500">
@@ -286,6 +357,8 @@ export default function MotivationalHomepage({
           </button>
         </div>
       </div>
+
+
     </div>
   );
 }

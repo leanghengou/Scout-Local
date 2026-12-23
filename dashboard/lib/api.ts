@@ -3,7 +3,10 @@ import { supabaseClientData } from "./supabase/client";
 export async function apiFetch(path: string, options: RequestInit = {}) {
 const supabase = supabaseClientData();
 
+
+
 const { data: { session } } = await supabase.auth.getSession();
+
  const requestOptions: RequestInit = {
     ...options,
     headers: {

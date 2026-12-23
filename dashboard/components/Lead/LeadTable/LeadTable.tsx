@@ -12,7 +12,6 @@ import { callHistory } from '@/app/action/callHistory';
 import { followUps, type FollowUpLead } from '@/app/action/followUps';
 import type { City } from '@/app/action/getCities';
 import { cityClock } from './cityClock';
-import CommandMenu from '@/components/MotivationalHomepage/addCityPopup';
 
 type LeadTableProps = {
   leads: Lead[];
@@ -77,7 +76,6 @@ export default function LeadTable({ leads, city, cities, onSelectCity, cityBusin
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white font-sans text-neutral-900">
        <div className="absolute left-0 top-full z-50 mt-1 w-72 rounded-lg border border-neutral-200 bg-white p-2 shadow-lg">
-    <CommandMenu />
   </div>
       
       
