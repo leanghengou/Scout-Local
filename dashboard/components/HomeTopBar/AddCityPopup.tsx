@@ -2,9 +2,8 @@ import { Command } from 'cmdk'
 import { useState, useEffect } from 'react'
 import { googleSearch, googleCityAdd, type CitySuggestion } from '@/app/action/googleSearch'
 
-const CommandMenu = () => {
+const AddCityPopup = () => {
   const [search, setSearch] = useState('')
-  const [pages, setPages] = useState([])
   const [citiesData, setCitiesData] = useState<CitySuggestion[]>([])
 
   useEffect(() => {
@@ -18,7 +17,6 @@ const CommandMenu = () => {
     })
   }, [search])
 
-  console.log(citiesData, 'pagessss')
 
   return (
     <Command
@@ -26,7 +24,6 @@ const CommandMenu = () => {
       onKeyDown={(e) => {
         if (e.key === 'Escape' || (e.key === 'Backspace' && !search)) {
           e.preventDefault()
-          setPages((pages) => pages.slice(0, -1))
         }
       }}
     >
@@ -98,4 +95,4 @@ const CommandMenu = () => {
   )
 }
 
-export default CommandMenu
+export default AddCityPopup

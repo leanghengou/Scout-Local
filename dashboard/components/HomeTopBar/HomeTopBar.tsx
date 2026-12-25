@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react';
 import type { City } from '@/app/action/getCities';
 import type { Industry } from '@/app/action/getIndustries';
-import { scanMarket, type ScanRequest } from '@/app/action/scanMarket';
-import MarketSearchPopup from '@/components/MarketSearchPopup/MarketSearchPopup';
 import {getOverview, type OverviewCityRow} from "@/app/action/getOverview"
 import { cityClock } from '@/components/Lead/LeadTable/cityClock';
-import CommandMenu from './addCityPopup';
+import { scanMarket, type ScanRequest } from '@/app/action/scanMarket';
+import MarketSearchPopup from '@/components/MarketSearchPopup/MarketSearchPopup';
+import AddCityPopup from './AddCityPopup';
 
 // Top bar for the home page: market dropdown, industry filters, search and the user's greeting.
 // The cities, industries and selected filters live in the parent page; this only renders them.
@@ -48,7 +48,7 @@ function IndustryChip({
   );
 }
 
-export default function MotivationalHomepage({
+export default function HomeTopBar({
   cities,
   citiesError,
   selectedCity,
@@ -58,8 +58,6 @@ export default function MotivationalHomepage({
   selectedIndustry,
   onSelectIndustry,
   onMarketAdded,
-  
-  
 
 }: {
   cities: City[];
@@ -68,36 +66,33 @@ export default function MotivationalHomepage({
   onSelectCity: (city: City) => void;
   industries: Industry[];
   industryTotal: number;
-  // Industry id to filter by, or null for All industries.
   selectedIndustry: number | null;
   onSelectIndustry: (industryId: number | null) => void;
-  // Called after new markets were scanned, so the parent can reload its data.
   onMarketAdded: () => void;
 }) {
   const [cityMenuOpen, setCityMenuOpen] = useState(false);
+  const [marketPopupOpen, setMarketPopupOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(true);
   const [cityQuery, setCityQuery] = useState('');
   const visibleCities = cities.filter((city) => {
     const q = cityQuery.trim().toLowerCase();
     return !q || city.name.toLowerCase().includes(q) || city.region.toLowerCase().includes(q);
   });
-  const [marketPopupOpen, setMarketPopupOpen] = useState(false);
-  const [cityDetail, setcityDetail]= useState<OverviewCityRow[]>([])
-  const [now, setNow] = useState<Date | null>(null);
+  const [cityStats, setCityStats]= useState<OverviewCityRow[]>([])
+  const [currentTime, setCurrentTime] = useState<Date | null>(null);
 
   useEffect(() => {
-    setNow(new Date());
-    const timer = setInterval(() => setNow(new Date()), 60_000);
+    setCurrentTime(new Date());
+    const timer = setInterval(() => setCurrentTime(new Date()), 60_000);
     return () => clearInterval(timer);
   }, []);
 
 
   useEffect(()=>{
 
-    getOverview().then(setcityDetail).catch(console.error)
+    getOverview().then(setCityStats).catch(console.error)
   }, [])
 
-  console.log("cityDetail", cityDetail)
 
   // Runs the scans one after another. Refreshes the data even if one fails, since earlier ones were saved.
   async function runMarketScans(requests: ScanRequest[]) {
@@ -114,7 +109,7 @@ export default function MotivationalHomepage({
     onSelectCity(city);
     setCityMenuOpen(false);
     
-    console.log(`City selected: ${city.name} (id ${city.id})`, city);
+
 
 
 
@@ -161,10 +156,10 @@ export default function MotivationalHomepage({
             className="min-h-0 flex-1 overflow-auto px-2 pb-2"
           >
             {visibleCities.map((city) => {
-              const clock = city && now ? cityClock(city?.region, now) : null;
+              const clock = city && currentTime ? cityClock(city?.region, currentTime) : null;
 
               const selected = city.id === selectedCity?.id;
-              const calledBar = cityDetail?.find((row)=>row.city_id === city.id)
+              const calledBar = cityStats?.find((row)=>row.city_id === city.id)
               const contacted = calledBar?.contacted ?? 0;
               const businesses = calledBar?.businesses ?? 0;
               const percent = businesses > 0 ? (contacted / businesses) * 100 : 0;
@@ -254,7 +249,7 @@ export default function MotivationalHomepage({
               </button>
             </div>
             <div className="flex min-h-0 flex-1 flex-col">
-              <CommandMenu />
+              <AddCityPopup />
             </div>
             <div className="mt-auto flex justify-end gap-2 border-t border-neutral-200 p-3">
               <button
@@ -319,6 +314,7 @@ export default function MotivationalHomepage({
             onSearch={runMarketScans}
           />
         )}
+
       </div>
 
       <div className="relative ml-auto w-[187px] shrink-0">

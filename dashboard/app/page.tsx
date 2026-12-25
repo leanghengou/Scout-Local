@@ -5,7 +5,7 @@ import { Suspense, useCallback, useMemo, useState } from 'react';
 import type { City } from '@/app/action/getCities';
 import Sidebar from '@/components/Sidebar/Sidebar';
 import LeadTable from '@/components/Lead/LeadTable/LeadTable';
-import MotivationalHomepage from '@/components/MotivationalHomepage/MotivationalHomepage';
+import HomeTopBar from '@/components/HomeTopBar/HomeTopBar';
 import { SavedLeadsProvider } from '@/components/Lead/LeadTable/SavedLeadsProvider';
 import { useCitySelection } from '@/hooks/useCitySelection';
 import { useIndustries } from '@/hooks/useIndustries';
@@ -49,7 +49,7 @@ export default function Home() {
         <Sidebar />
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <MotivationalHomepage
+          <HomeTopBar
             cities={cities}
             citiesError={citiesError}
             selectedCity={selectedCity}
